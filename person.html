@@ -165,7 +165,7 @@
   $('[data-na]').innerHTML = NA.map(function(x, i){ return '<div class="row group' + (i > 2 ? ' hidden' : '') + '" data-na-row>'
     + '<div class="flex items-start gap-3" data-na-body><span class="w-[20px] shrink-0 flex justify-center pt-[3px]"><span class="mb-rk nm-rank-text" style="font-size:14px">' + (i + 1) + '</span></span><div class="flex-1 min-w-0"><div class="rt">' + e(x[0]) + '</div><div class="rm">' + e(x[1]) + '</div></div>'
     + '<span class="shrink-0 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity"><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-brand-600 hover:bg-brand-50 w-6 h-6" title="Useful">' + NA_THUMB + '</button><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-6 h-6" data-na-x title="Dismiss for you">' + NA_X + '</button></span></div>'
-    + '<div class="hidden items-center gap-2 text-[12px] text-slate-400" data-na-gone><span class="flex-1">Dismissed for you. Sarah still sees it.</span><button type="button" class="underline hover:text-slate-700" data-na-undo>Undo</button></div></div>'; }).join('');
+    + '<div class="hidden items-center gap-2 text-[12px] text-slate-400" data-na-gone><span class="flex-1">Dismissed for you · <span class="text-slate-500" data-dz-why></span>. Sarah still sees it.</span><button type="button" class="underline hover:text-slate-700" data-na-undo>Undo</button></div></div>'; }).join('');
   // ── Actions: the same rows as the Actions tab on Screen 3 (tick, title, one line, date, priority, source)
   var PRI = {Critical:'bg-rose-50 text-rose-700', High:'bg-amber-50 text-amber-700', Medium:'bg-slate-100 text-slate-600', Low:'bg-slate-50 text-slate-500'};
   var CHEV = '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
@@ -204,9 +204,9 @@
       + '<span class="w-4 h-4 shrink-0 rounded-full bg-gradient-to-br ' + w[1] + ' inline-flex items-center justify-center text-white text-[7.5px] font-semibold" title="' + w[0] + '">' + a[0] + '</span>'
       + '<span class="whitespace-nowrap">' + e(a[2]) + '</span><span class="text-slate-300">·</span>'
       + '<a class="truncate text-slate-500 hover:text-slate-900 hover:underline decoration-slate-300 underline-offset-[3px] cursor-pointer"' + (isMeet ? ' data-goto-m="' + a[3] + '"' : '') + ' title="' + e(SRC[a[3]][1]) + '">' + e(SRC[a[3]][0]) + '</a>'
-      + '<span class="ml-auto shrink-0 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity"><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-brand-600 hover:bg-brand-50 w-6 h-6" title="Useful">' + THUMB + '</button>'
+      + '<span class="ml-auto shrink-0 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">'
       + '<button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-6 h-6" data-act-x title="Dismiss">' + XI + '</button></span>'
-      + '</div></div></div><div class="hidden items-center gap-2 text-[12px] text-slate-400" data-zlgone><span class="flex-1">Dismissed</span><button type="button" class="underline hover:text-slate-700" data-act-undo>Undo</button></div></div>';
+      + '</div></div></div><div class="hidden items-center gap-2 text-[12px] text-slate-400" data-zlgone><span class="flex-1">Dismissed · <span class="text-slate-500" data-dz-why></span></span><button type="button" class="underline hover:text-slate-700" data-act-undo>Undo</button></div></div>';
   }
   $$('[data-acts]').forEach(function(box){
     var full = box.hasAttribute('data-full');
@@ -330,15 +330,38 @@
 
   // ── Wiring
   function tab(t){ $$('[data-ptabs] .tab').forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-t') === t); }); $$('[data-pane]').forEach(function(p){ p.classList.toggle('hidden', p.getAttribute('data-pane') !== t); }); }
+  // ── Dismiss with reason (Screen 3 menu)
+  var DZ = {act:['Completed','Not relevant','No longer relevant','Wrong'], na:['Not for this meeting','No longer true','Not important','Wrong','Don\u2019t suggest items like this']};
+  function dzClose(){ document.querySelectorAll('.dz-menu').forEach(function(m){ m.remove(); }); }
+  function dzOpen(btn, row, kind){
+    dzClose();
+    var m = document.createElement('div'); m.className = 'dz-menu';
+    m.innerHTML = '<div class="dz-menu-h">' + (kind === 'na' ? 'Why dismiss this for you?' : 'Why dismiss this?') + '</div>' + DZ[kind].map(function(r){ return '<button type="button" data-dzr>' + r + '</button>'; }).join('');
+    m._row = row; m._kind = kind; document.body.appendChild(m);
+    var br = btn.getBoundingClientRect(), top = br.bottom + 4;
+    if (top + m.offsetHeight > window.innerHeight) top = br.top - m.offsetHeight - 4;
+    m.style.top = Math.max(4, top) + 'px'; m.style.left = Math.max(4, br.right - m.offsetWidth) + 'px';
+  }
+  function dzApply(row, kind, why){
+    row.querySelector('[data-dz-why]').textContent = why;
+    if (kind === 'act') { row.classList.add('is-gone'); return; }
+    row.querySelector('[data-na-body]').classList.add('hidden'); var g = row.querySelector('[data-na-gone]'); g.classList.remove('hidden'); g.classList.add('flex');
+  }
+  document.addEventListener('click', function(ev){
+    var r = ev.target.closest('.dz-menu [data-dzr]'); if (r) { var m = r.closest('.dz-menu'); dzApply(m._row, m._kind, r.textContent); dzClose(); return; }
+    if (!ev.target.closest('.dz-menu') && !ev.target.closest('[data-act-x],[data-na-x]')) dzClose();
+  });
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') dzClose(); });
+  window.addEventListener('scroll', dzClose, {passive:true});
   sec.addEventListener('click', function(ev){
     if (ev.target.closest('[data-pmore]')) { $('[data-pmoremenu]').classList.toggle('hidden'); return; }
     if (ev.target.closest('[data-pmenu-item]')) { $('[data-pmoremenu]').classList.add('hidden'); return; }
     if (!ev.target.closest('[data-pmorewrap]')) $('[data-pmoremenu]').classList.add('hidden');
     if (ev.target.closest('[data-mtopicbtn]')) { $('[data-mtopicmenu]').classList.toggle('hidden'); return; }
     if (!ev.target.closest('[data-mtopicwrap]')) $('[data-mtopicmenu]').classList.add('hidden');
-    var nx = ev.target.closest('[data-na-x]'); if (nx) { var r = nx.closest('[data-na-row]'); r.querySelector('[data-na-body]').classList.add('hidden'); var g = r.querySelector('[data-na-gone]'); g.classList.remove('hidden'); g.classList.add('flex'); return; }
+    var nx = ev.target.closest('[data-na-x]'); if (nx) { dzOpen(nx, nx.closest('[data-na-row]'), 'na'); return; }
     var nu = ev.target.closest('[data-na-undo]'); if (nu) { var r3 = nu.closest('[data-na-row]'); r3.querySelector('[data-na-body]').classList.remove('hidden'); var g3 = r3.querySelector('[data-na-gone]'); g3.classList.add('hidden'); g3.classList.remove('flex'); return; }
-    var ax = ev.target.closest('[data-act-x]'); if (ax) { ax.closest('[data-zlrow]').classList.add('is-gone'); return; }
+    var ax = ev.target.closest('[data-act-x]'); if (ax) { dzOpen(ax, ax.closest('[data-zlrow]'), 'act'); return; }
     var au = ev.target.closest('[data-act-undo]'); if (au) { au.closest('[data-zlrow]').classList.remove('is-gone'); return; }
     if (ev.target.closest('.is-gone')) return;
     var gm = ev.target.closest('[data-goto-m]'); if (gm) { setTopic('all'); st.m = gm.getAttribute('data-goto-m'); st.mtab = 'notes'; tab('meetings'); mlist(); history.replaceState(null, '', '#meetings'); return; }
