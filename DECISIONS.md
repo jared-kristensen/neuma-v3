@@ -108,3 +108,4 @@ File: `contexts.html`
 | Nov 18 | Action rows on a People Context show no due dates. | Jared's call. | Decided | Medium |
 | Nov 18 | "You and Sarah" on Needs attention has a padlock, like "Only you" on Might be useful. | Jared's call. | Decided | Low |
 | Nov 18 | The meeting detail header is Zoom and the date. Under the title: the topic as a grey chip, then action and decision counts. | The single meta line did not look finished. | Decided | Low |
+| Nov 18 | On a People Context, the Issues, Actions and Decisions tabs hold only what was said in a meeting or email. Items Neuma works out itself go to Needs attention, not the tabs. | The tabs are a record. Neuma items showed twice, and an inferred issue about one person reads as fact to both. | Decided | Important |
