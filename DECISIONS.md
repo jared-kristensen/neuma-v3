@@ -103,5 +103,8 @@ File: `contexts.html`
 | Nov 18 | Assumed: Sarah's AI answers only from this People Context. | Jared did not answer. Safest choice, and it removes the conflict with "Only the two people can open their People Context". | Option | Critical |
 | Nov 18 | Assumed: the meeting button is Draft follow-up. It drafts a recap email to Sarah with decisions and next actions, for review before sending. | Jared did not answer. | Option | Medium |
 | Nov 18 | Needs attention keeps the "suggested by Neuma" label. | Jared's call. | Decided | Low |
-| Nov 18 | An action has a due date only when someone said one in a meeting or email ("by the fifteenth"). Neuma never guesses one. Only those actions show Due today or late. | Jared asked how Neuma would know the date. Most actions have none. | Decided | Important |
-| Nov 18 | Meeting list rows show only the date, title and summary. Action and decision counts show in the meeting header on the right. | Jared's call. Too much in the list. | Decided | Low |
+| Nov 18 | An action has a due date only when someone said one in a meeting or email ("by the fifteenth"). Neuma never guesses one. Only those actions show Due today or late. | Jared asked how Neuma would know the date. Most actions have none. | Superseded | Important |
+| Nov 18 | Meeting list rows show only the date, title and summary. Topic and counts show in the meeting detail. | Jared's call. Too much in the list. | Decided | Low |
+| Nov 18 | Action rows on a People Context show no due dates. | Jared's call. | Decided | Medium |
+| Nov 18 | "You and Sarah" on Needs attention has a padlock, like "Only you" on Might be useful. | Jared's call. | Decided | Low |
+| Nov 18 | The meeting detail header is Zoom and the date. Under the title: the topic as a grey chip, then action and decision counts. | The single meta line did not look finished. | Decided | Low |
