@@ -94,7 +94,7 @@
         <div data-pane="summary" class="mt-6 grid grid-cols-[1fr_360px] gap-6 items-start">
           <div class="space-y-5 min-w-0">
             <div class="card mb-card">
-              <div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Needs attention</span><span class="text-[11px] font-semibold nm-rank-text">for your 1:1 on Thu, Nov 19</span><span class="who">You and Sarah</span></div>
+              <div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Needs attention</span><span class="text-[11px] font-semibold nm-rank-text">suggested by Neuma</span><span class="who">You and Sarah</span></div>
               <div data-na></div>
               <div class="border-t border-slate-100 px-4 py-2.5"><button type="button" class="text-[12px] text-brand-600 font-medium" data-na-more>Show 2 more</button></div>
             </div>
@@ -180,7 +180,7 @@
   var ACTS = {open:[
       ['JK', 'Send the Q1 targets draft', '5 days ago', 'm1', 'na', 'Due today'],
       ['SM', 'Write the Initech handover plan', '1 week ago', 'm2', 'na', '2 days late'],
-      ['JK', 'Reply on the Pendo renewal quote', '3 days ago', 'e1', '', 'Due today'],
+      ['JK', 'Reply on the Pendo renewal quote', '3 days ago', 'e1'],
       ['SM', 'Book of business numbers for Q4', '4 days ago', 'e2'],
       ['SM', 'Chase Pendo on the renewal date', '5 days ago', 'm1'],
       ['JK', 'Put a date on Sarah’s promotion case', '5 days ago', 'm1'],
@@ -228,7 +228,7 @@
       ['Globex waited 3 weeks on a lead decision last quarter. The renewal slipped a month.', 'Globex · Account', 'Sep 2'],
       ['Mia R. wants promotion cases in by Dec 5. That leaves 2 weeks to set a date.', 'Weekly leadership sync · Meeting', 'Nov 9']],
     actions:[
-      ['Both late actions came from the Sales standup. Its actions get no due date.', 'Sales standup · Meeting', 'Nov 10'],
+      ['Both late actions came from the Sales standup. Nobody follows up on them there.', 'Sales standup · Meeting', 'Nov 10'],
       ['Initech is still waiting on the onboarding answer. They asked again on Nov 11.', 'Initech · Account', 'Nov 11'],
       ['Finance closes Q4 numbers on Dec 1. The book of business numbers feed it.', 'Finance · Team', 'Nov 12']],
     decisions:[
@@ -306,12 +306,12 @@
   function mlist(){
     var ms = MEET.filter(function(m){ return st.topic === 'all' || m.topic === st.topic; });
     if (!ms.some(function(m){ return m.id === st.m; })) st.m = ms[0].id;
-    $('[data-mlist]').innerHTML = ms.map(function(m){ return '<div class="li' + (m.id === st.m ? ' on' : '') + '" data-m="' + m.id + '"><div class="lm">' + m.date + (m.actions.length ? ' · ' + m.actions.length + (m.actions.length === 1 ? ' action' : ' actions') : '') + (m.decisions.length ? ' · ' + m.decisions.length + (m.decisions.length === 1 ? ' decision' : ' decisions') : '') + '</div><div class="lt">' + e(m.title) + '</div><div class="ls">' + e(m.sum) + '</div></div>'; }).join('');
+    $('[data-mlist]').innerHTML = ms.map(function(m){ return '<div class="li' + (m.id === st.m ? ' on' : '') + '" data-m="' + m.id + '"><div class="lm">' + m.date + '</div><div class="lt">' + e(m.title) + '</div><div class="ls">' + e(m.sum) + '</div></div>'; }).join('');
     mdetail();
   }
   function mdetail(){
     var m = MEET.filter(function(x){ return x.id === st.m; })[0];
-    var h = '<div class="px-7 pt-6"><div class="flex items-center gap-2 text-[13px] text-slate-500"><span class="w-2 h-2 rounded-full" style="background:#2D8CFF"></span>' + m.tool + '<span class="text-slate-300">·</span>' + m.day + '<span class="text-slate-300">·</span>' + e(m.topic)
+    var h = '<div class="px-7 pt-6"><div class="flex items-center gap-2 text-[13px] text-slate-500"><span class="w-2 h-2 rounded-full" style="background:#2D8CFF"></span>' + m.tool + '<span class="text-slate-300">·</span>' + m.day + '<span class="text-slate-300">·</span>' + e(m.topic) + (m.actions.length ? '<span class="text-slate-300">·</span>' + m.actions.length + (m.actions.length === 1 ? ' action' : ' actions') : '') + (m.decisions.length ? '<span class="text-slate-300">·</span>' + m.decisions.length + (m.decisions.length === 1 ? ' decision' : ' decisions') : '')
       + '<button type="button" class="btn-out ml-auto inline-flex items-center gap-1.5" data-fu><svg width="13" height="13" viewBox="0 0 24 24" fill="#6c7aff"><path d="M10 2l1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8z"/></svg>Draft follow-up</button></div>'
       + '<h3 class="mt-3 text-[18px] font-semibold tracking-tight text-slate-900">' + e(m.title) + '</h3>'
       + (m.shared ? '<div class="mt-2 text-[12px] text-slate-500">A shared meeting. You see only what involves you and Sarah.</div>' : '')
