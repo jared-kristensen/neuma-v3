@@ -113,3 +113,6 @@ File: `contexts.html`
 | Nov 18 | Actions and Decisions have a Suggested card in the right column, above Might be useful. Each item has Add and Dismiss. Nothing joins the list until a person adds it, and it then shows as Added by that person. | Jared's call. Neuma can propose rows without writing to the record itself. | Decided | Important |
 | Nov 18 | Assumed: only you see your Suggested items. Once added, both people see the row. | Jared did not answer. Keeps an inferred item about one person from reaching the other unless someone chose to add it. | Option | Critical |
 | Nov 18 | Issue rows on a People Context drop "Said by". Only Neuma's observed issues carry a label. | Jared's call. | Decided | Low |
+| Nov 18 | Needs attention has no "You and Sarah" label. | Jared's call. | Decided | Low |
+| Nov 18 | On issue rows, "Identified by Neuma" comes after the time and priority. | With Said by gone, a label at the front of only one row looked off. | Decided | Low |
+| Nov 18 | People Context list cards are titled Issues, Actions and Decisions, not "Detected". | Jared's call. "Detected" no longer fits: issues include observed ones and rows can be added. Screen 3 still says Detected. | Decided | Low |
