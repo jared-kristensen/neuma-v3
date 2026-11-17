@@ -53,7 +53,7 @@
       <div class="eyebrow">Screen 13</div>
       <h2 class="text-[22px] font-semibold tracking-tight mt-1">People Context · Sarah M.</h2>
     </div>
-    <div class="text-sm text-slate-500 max-w-[860px] text-right">A People Context is made automatically between two people. Only the two of them can open it. Summary leads with Needs attention, which both people see, like an agenda made ahead of time. Items have no tick: Neuma clears one when what is behind it changes. Dismiss hides an item for you only. It shows 3 of up to 5, with Show 2 more. Under it, Actions shows each owner’s initials and skips anything already in Needs attention. Issues, Actions and Decisions use the Screen 3 rows. Might be useful is different for each person: it draws on other Contexts that person can open, and only they see it. Each item opens its source and can be dismissed. Meetings has its own tab. Emails feed the items and show as their source; there is no Emails tab. A shared meeting shows only what involves both people. Ask opens a panel that answers as Sarah’s AI. <span class="rounded-md bg-amber-50 px-2 py-0.5 text-[11.5px] font-medium text-amber-700 ring-1 ring-inset ring-amber-200 whitespace-nowrap">Open</span> What Sarah’s AI can draw on is not decided. This mock uses what both people can open.</div>
+    <div class="text-sm text-slate-500 max-w-[860px] text-right">A People Context is made automatically between two people. Only the two of them can open it. Summary leads with Needs attention, which both people see, like an agenda made ahead of time. Items have no tick: Neuma clears one when what is behind it changes. Dismiss hides an item for you only. It shows 3 of up to 5, with Show 2 more. Under it, Actions shows each owner’s initials and skips anything already in Needs attention. Issues, Actions and Decisions use the Screen 3 rows. Might be useful is different for each person: it draws on other Contexts that person can open, and only they see it. Each item opens its source and can be dismissed. Meetings has its own tab. Emails feed the items and show as their source; there is no Emails tab. A shared meeting shows only what involves both people. Ask opens a panel that answers as Sarah’s AI. <span class="rounded-md bg-amber-50 px-2 py-0.5 text-[11.5px] font-medium text-amber-700 ring-1 ring-inset ring-amber-200 whitespace-nowrap">Assumed</span> Sarah’s AI draws only on this People Context. Draft follow-up writes a recap email.</div>
   </div>
 
   <div class="relative rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-card">
@@ -94,7 +94,7 @@
         <div data-pane="summary" class="mt-6 grid grid-cols-[1fr_360px] gap-6 items-start">
           <div class="space-y-5 min-w-0">
             <div class="card mb-card">
-              <div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Needs attention</span><span class="text-[11px] font-semibold nm-rank-text">suggested by Neuma</span><span class="who">You and Sarah</span></div>
+              <div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Needs attention</span><span class="text-[11px] font-semibold nm-rank-text">for your 1:1 on Thu, Nov 19</span><span class="who">You and Sarah</span></div>
               <div data-na></div>
               <div class="border-t border-slate-100 px-4 py-2.5"><button type="button" class="text-[12px] text-brand-600 font-medium" data-na-more>Show 2 more</button></div>
             </div>
@@ -102,16 +102,17 @@
           </div>
           <div class="card mb-card sm">
             <div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Might be useful</span><span class="text-[11px] font-semibold nm-rank-text">found by Neuma</span><span class="who" title="Only you see this"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you</span></div>
-            <div data-useful></div>
+            <div data-useful data-uk="summary"></div>
             <div class="px-4 py-2.5 border-t border-slate-100 text-[11px] leading-[1.45] text-slate-400">From other Contexts you can open. Sarah has her own list.</div>
           </div>
         </div>
 
-        <div data-pane="issues" class="hidden mt-6 grid grid-cols-[1fr_360px] gap-6 items-start"><div data-s3-mirror class="min-w-0" data-issues></div></div>
+        <div data-pane="issues" class="hidden mt-6 grid grid-cols-[1fr_360px] gap-6 items-start"><div data-s3-mirror class="min-w-0" data-issues></div><div class="card mb-card sm"><div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Might be useful</span><span class="text-[11px] font-semibold nm-rank-text">found by Neuma</span><span class="who" title="Only you see this"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you</span></div><div data-useful data-uk="issues"></div><div class="px-4 py-2.5 border-t border-slate-100 text-[11px] leading-[1.45] text-slate-400">From other Contexts you can open. Sarah has her own list.</div></div></div>
         <div data-pane="actions" class="hidden mt-6 grid grid-cols-[1fr_360px] gap-6 items-start">
           <div data-s3-mirror class="min-w-0" data-acts data-full></div>
+          <div class="card mb-card sm"><div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Might be useful</span><span class="text-[11px] font-semibold nm-rank-text">found by Neuma</span><span class="who" title="Only you see this"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you</span></div><div data-useful data-uk="actions"></div><div class="px-4 py-2.5 border-t border-slate-100 text-[11px] leading-[1.45] text-slate-400">From other Contexts you can open. Sarah has her own list.</div></div>
         </div>
-        <div data-pane="decisions" class="hidden mt-6 grid grid-cols-[1fr_360px] gap-6 items-start"><div data-s3-mirror class="min-w-0" data-decs></div></div>
+        <div data-pane="decisions" class="hidden mt-6 grid grid-cols-[1fr_360px] gap-6 items-start"><div data-s3-mirror class="min-w-0" data-decs></div><div class="card mb-card sm"><div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Might be useful</span><span class="text-[11px] font-semibold nm-rank-text">found by Neuma</span><span class="who" title="Only you see this"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you</span></div><div data-useful data-uk="decisions"></div><div class="px-4 py-2.5 border-t border-slate-100 text-[11px] leading-[1.45] text-slate-400">From other Contexts you can open. Sarah has her own list.</div></div></div>
 
         <!-- Meetings -->
         <div data-pane="meetings" class="hidden mt-6 grid grid-cols-[340px_1fr] gap-5 items-start">
@@ -137,7 +138,7 @@
         <div class="flex-1 overflow-y-auto px-6 py-5 space-y-4" data-ask-log></div>
         <div class="px-6 pb-3 flex flex-wrap gap-2" data-ask-chips></div>
         <div class="px-6 pb-4"><div class="flex items-center gap-2 border border-slate-300 rounded-lg px-3 py-2 focus-within:border-brand-400"><input data-ask-in type="text" placeholder="Where does Sarah stand on the Pendo renewal?" class="flex-1 text-[13.5px] outline-none bg-transparent"><button type="button" data-ask-send class="btn-out" style="padding:3px 12px;font-size:12.5px;background:#0f172a;color:#fff;border-color:#0f172a">Ask</button></div>
-        <div class="mt-2 text-[11.5px] leading-[1.5] text-slate-400">Answers come from what Sarah said and wrote in Contexts you can both open.</div></div>
+        <div class="mt-2 text-[11.5px] leading-[1.5] text-slate-400">Answers come only from this People Context: your meetings and emails with Sarah.</div></div>
       </aside>
     </div>
   </div>
@@ -177,13 +178,13 @@
   var SRC = {m1:['Weekly 1:1', 'Weekly 1:1 Sarah / Jared: Q1 targets and Initech'], m2:['Sales standup', 'Sales team standup: Initech handover'], m3:['Weekly 1:1', 'Weekly 1:1 Sarah / Jared: promotion case'], m4:['Weekly 1:1', 'Weekly 1:1 Sarah / Jared: Pendo and Figma renewals'], m5:['Sales standup', 'Sales team standup: Initech onboarding question'],
     e1:['Email', 'Pendo renewal quote'], e2:['Email', 'Book of business numbers'], e3:['Email', 'January offsite'], e4:['Email', 'Pendo champion contact']};
   var ACTS = {open:[
-      ['JK', 'Send the Q1 targets draft', '5 days ago', 'm1', 'na'],
-      ['SM', 'Initech handover plan', '1 week ago', 'm2', 'na'],
-      ['JK', 'Reply on the Pendo renewal quote', '3 days ago', 'e1'],
+      ['JK', 'Send the Q1 targets draft', '5 days ago', 'm1', 'na', 'Due today'],
+      ['SM', 'Write the Initech handover plan', '1 week ago', 'm2', 'na', '2 days late'],
+      ['JK', 'Reply on the Pendo renewal quote', '3 days ago', 'e1', '', 'Due today'],
       ['SM', 'Book of business numbers for Q4', '4 days ago', 'e2'],
       ['SM', 'Chase Pendo on the renewal date', '5 days ago', 'm1'],
       ['JK', 'Put a date on Sarah’s promotion case', '5 days ago', 'm1'],
-      ['SM', 'Answer Initech on onboarding time', '3 weeks ago', 'm5'],
+      ['SM', 'Answer Initech on onboarding time', '3 weeks ago', 'm5', '', '3 weeks late'],
       ['JK', 'Add Sarah to the January offsite invite', '6 days ago', 'e3'],
       ['SM', 'Send the Figma renewal health check', '3 weeks ago', 'm4']],
     done:[
@@ -195,15 +196,15 @@
   function head(title, n, full, tab){ return '<div class="flex items-center gap-2 px-4 py-2.5 border-b border-slate-100">' + (full ? SPARK : '') + '<span class="text-[13px] font-semibold text-slate-900">' + title + '</span><span class="ml-1 num font-mono text-[11px] text-slate-400">' + n + '</span>' + (full ? TOOLS : '<a class="ml-auto text-[12px] text-brand-600 font-medium cursor-pointer" data-t="' + tab + '">See all →</a>') + '</div>'; }
   function hiddenBtn(n, word){ return '<button type="button" class="w-full flex items-center gap-1 px-4 py-1.5 border-t border-slate-100 text-[11.5px] font-medium text-slate-500 hover:bg-slate-50" data-done-toggle data-word="' + word + '">' + n + ' ' + word + ' hidden <span class="text-brand-600 ml-1">Show</span></button>'; }
   var XI = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
-  function actRow(a, done){
-    var w = WHO[a[0]], isMeet = a[3].charAt(0) === 'm';
+  function actRow(a, done, noSrc){
+    var w = WHO[a[0]], isMeet = a[3].charAt(0) === 'm', due = !done && a[5] ? '<span class="text-slate-300">·</span><span class="whitespace-nowrap font-medium ' + (a[5].indexOf('late') > -1 ? 'text-rose-600' : 'text-amber-600') + '">' + a[5] + '</span>' : '';
     return '<div class="group px-4 py-3 cursor-pointer hover:bg-slate-50' + (done ? ' is-done' : '') + '" data-zlrow data-owner="' + a[0] + '"><div class="flex items-start gap-2.5">'
       + '<span class="w-[18px] shrink-0 flex justify-center pt-[2px]"><button type="button" class="zl-tick" data-zltick title="Mark complete">' + TICK + '</button></span>'
       + '<div class="flex-1 min-w-0"><div class="zl-ttl text-[13.5px] font-medium text-slate-900 leading-snug">' + e(a[1]) + '</div>'
       + '<div class="mt-1 flex items-center gap-1.5 text-[11.5px] text-slate-400 min-w-0">'
       + '<span class="w-4 h-4 shrink-0 rounded-full bg-gradient-to-br ' + w[1] + ' inline-flex items-center justify-center text-white text-[7.5px] font-semibold" title="' + w[0] + '">' + a[0] + '</span>'
-      + '<span class="whitespace-nowrap">' + e(a[2]) + '</span><span class="text-slate-300">·</span>'
-      + '<a class="truncate text-slate-500 hover:text-slate-900 hover:underline decoration-slate-300 underline-offset-[3px] cursor-pointer"' + (isMeet ? ' data-goto-m="' + a[3] + '"' : '') + ' title="' + e(SRC[a[3]][1]) + '">' + e(SRC[a[3]][0]) + '</a>'
+      + '<span class="whitespace-nowrap">' + e(a[2]) + '</span>' + (noSrc ? '' : '<span class="text-slate-300">·</span>')
+      + (noSrc ? '' : '<a class="truncate text-slate-500 hover:text-slate-900 hover:underline decoration-slate-300 underline-offset-[3px] cursor-pointer"' + (isMeet ? ' data-goto-m="' + a[3] + '"' : '') + ' title="' + e(SRC[a[3]][1]) + '">' + e(SRC[a[3]][0]) + '</a>') + due
       + '<span class="ml-auto shrink-0 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">'
       + '<button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-6 h-6" data-act-x title="Dismiss">' + XI + '</button></span>'
       + '</div></div></div><div class="hidden items-center gap-2 text-[12px] text-slate-400" data-zlgone><span class="flex-1">Dismissed · <span class="text-slate-500" data-dz-why></span></span><button type="button" class="underline hover:text-slate-700" data-act-undo>Undo</button></div></div>';
@@ -217,16 +218,29 @@
       + '<div class="hidden divide-y divide-slate-100 border-t border-slate-100" data-done-rows>' + ACTS.done.map(function(a){ return actRow(a, true); }).join('') + '</div>'
       + (full ? hiddenBtn(ACTS.done.length, 'done') : '') + '</div>';
   });
-  var USEFUL = [
-    ['Initech asked for one point of contact through the handover.', 'Initech · Account', 'Nov 11'],
-    ['Pendo’s champion flagged budget pressure before the renewal.', 'Pendo · Account', 'Nov 13'],
-    ['Mia R. wants promotion cases in by Dec 5.', 'Weekly leadership sync · Meeting', 'Nov 9']
-  ];
+  var USEFUL = {
+    summary:[
+      ['Initech asked for one point of contact through the handover.', 'Initech · Account', 'Nov 11'],
+      ['Pendo’s champion flagged budget pressure before the renewal.', 'Pendo · Account', 'Nov 13'],
+      ['Mia R. wants promotion cases in by Dec 5.', 'Weekly leadership sync · Meeting', 'Nov 9']],
+    issues:[
+      ['Handovers slip across the team, not just Sarah’s. 3 of 5 this quarter ran late.', 'Customer Success · Team', 'Nov 16'],
+      ['Globex waited 3 weeks on a lead decision last quarter. The renewal slipped a month.', 'Globex · Account', 'Sep 2'],
+      ['Mia R. wants promotion cases in by Dec 5. That leaves 2 weeks to set a date.', 'Weekly leadership sync · Meeting', 'Nov 9']],
+    actions:[
+      ['Both late actions came from the Sales standup. Its actions get no due date.', 'Sales standup · Meeting', 'Nov 10'],
+      ['Initech is still waiting on the onboarding answer. They asked again on Nov 11.', 'Initech · Account', 'Nov 11'],
+      ['Finance closes Q4 numbers on Dec 1. The book of business numbers feed it.', 'Finance · Team', 'Nov 12']],
+    decisions:[
+      ['The Initech lead has been put off 3 times. It now blocks 2 actions and 1 issue.', 'Across this Context', 'Nov 12'],
+      ['Per account targets were set for all CSMs at the leadership sync.', 'Weekly leadership sync · Meeting', 'Nov 9'],
+      ['The no moves mid renewal rule was also used for Globex in September.', 'Globex · Account', 'Sep 14']]
+  };
   XI = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
-  $('[data-useful]').innerHTML = USEFUL.map(function(x){ return '<div class="row group relative pr-10 cursor-pointer" data-useful-row title="Open ' + e(x[1].split(' · ')[0]) + '">'
+  $$('[data-useful]').forEach(function(box){ box.innerHTML = USEFUL[box.getAttribute('data-uk')].map(function(x){ return '<div class="row group relative pr-10 cursor-pointer" data-useful-row title="Open ' + e(x[1].split(' · ')[0]) + '">'
     + '<div data-u-body><div class="rt">' + e(x[0]) + '</div><div class="rm"><span class="text-slate-600 font-medium group-hover:underline decoration-slate-300 underline-offset-[3px]">' + e(x[1].split(' · ')[0]) + '</span> · ' + e(x[1].split(' · ')[1]) + ' · ' + x[2] + '</div></div>'
     + '<div data-u-gone class="hidden items-center gap-2 text-[12px] text-slate-400"><span class="flex-1">Dismissed</span><button type="button" class="underline hover:text-slate-700" data-u-undo>Undo</button></div>'
-    + '<button type="button" data-u-x class="absolute right-3 top-2.5 opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-6 h-6" title="Dismiss">' + XI + '</button></div>'; }).join('');
+    + '<button type="button" data-u-x class="absolute right-3 top-2.5 opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-6 h-6" title="Dismiss">' + XI + '</button></div>'; }).join(''); });
 
   // ── Issues, Actions, Decisions
   // ── Issues and Decisions: the same rows as Screen 3
@@ -292,19 +306,26 @@
   function mlist(){
     var ms = MEET.filter(function(m){ return st.topic === 'all' || m.topic === st.topic; });
     if (!ms.some(function(m){ return m.id === st.m; })) st.m = ms[0].id;
-    $('[data-mlist]').innerHTML = ms.map(function(m){ return '<div class="li' + (m.id === st.m ? ' on' : '') + '" data-m="' + m.id + '"><div class="lm"><span class="dot"></span>' + m.date + ' · ' + m.n + (m.n === 1 ? ' decision' : ' decisions') + '</div><div class="lt">' + e(m.title) + '</div><div class="ls">' + e(m.sum) + '</div></div>'; }).join('');
+    $('[data-mlist]').innerHTML = ms.map(function(m){ return '<div class="li' + (m.id === st.m ? ' on' : '') + '" data-m="' + m.id + '"><div class="lm">' + m.date + (m.actions.length ? ' · ' + m.actions.length + (m.actions.length === 1 ? ' action' : ' actions') : '') + (m.decisions.length ? ' · ' + m.decisions.length + (m.decisions.length === 1 ? ' decision' : ' decisions') : '') + '</div><div class="lt">' + e(m.title) + '</div><div class="ls">' + e(m.sum) + '</div></div>'; }).join('');
     mdetail();
   }
   function mdetail(){
     var m = MEET.filter(function(x){ return x.id === st.m; })[0];
     var h = '<div class="px-7 pt-6"><div class="flex items-center gap-2 text-[13px] text-slate-500"><span class="w-2 h-2 rounded-full" style="background:#2D8CFF"></span>' + m.tool + '<span class="text-slate-300">·</span>' + m.day + '<span class="text-slate-300">·</span>' + e(m.topic)
-      + '<button type="button" class="btn-out ml-auto inline-flex items-center gap-1.5"><svg width="13" height="13" viewBox="0 0 24 24" fill="#6c7aff"><path d="M10 2l1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8z"/></svg>Follow-up agent</button></div>'
+      + '<button type="button" class="btn-out ml-auto inline-flex items-center gap-1.5" data-fu><svg width="13" height="13" viewBox="0 0 24 24" fill="#6c7aff"><path d="M10 2l1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8z"/></svg>Draft follow-up</button></div>'
       + '<h3 class="mt-3 text-[18px] font-semibold tracking-tight text-slate-900">' + e(m.title) + '</h3>'
       + (m.shared ? '<div class="mt-2 text-[12px] text-slate-500">A shared meeting. You see only what involves you and Sarah.</div>' : '')
       + '<div class="mt-4 flex items-end border-b border-slate-200"><button type="button" class="tab' + (st.mtab === 'notes' ? ' on' : '') + '" data-mtab="notes">Notes and actions</button><button type="button" class="tab' + (st.mtab === 'tr' ? ' on' : '') + '" data-mtab="tr">Transcript</button></div></div><div class="px-7 pb-7">';
+    if (st.fu) {
+      var who = function(a){ var f = ACTS.open.concat(ACTS.done).filter(function(x){ return x[1] === a[0]; })[0]; return f ? WHO[f[0]][0].split(' ')[0] : ''; };
+      h += '<div class="mt-5 rounded-xl border border-brand-200 bg-brand-50/40 p-4"><div class="flex items-center gap-2 text-[12px] text-slate-500"><span>To Sarah M.</span><span class="text-slate-300">·</span><span>Drafted by Neuma. Review before you send.</span><button type="button" class="ml-auto text-[16px] leading-none text-slate-400 hover:text-slate-700" data-fu-x aria-label="Close">×</button></div>'
+        + '<div class="mt-2 text-[13.5px] font-semibold text-slate-900">Recap: ' + e(m.title.split(': ').slice(1).join(': ') || m.title) + '</div>'
+        + '<div class="mt-2 text-[13.5px] leading-[1.6] text-slate-700">Hi Sarah, thanks for today. Here is what we landed.' + (m.decisions.length ? '<br><br><span class="font-medium">Decided</span><br>' + m.decisions.map(e).join('<br>') : '') + (m.actions.length ? '<br><br><span class="font-medium">Next</span><br>' + m.actions.map(function(a){ return e(who(a) + ': ' + a[0]); }).join('<br>') : '') + '<br><br>Jared</div>'
+        + '<div class="mt-3 flex gap-2"><button type="button" class="btn-out" style="padding:3px 12px;font-size:12.5px;background:#0f172a;color:#fff;border-color:#0f172a">Open in Gmail</button><button type="button" class="btn-out" style="padding:3px 12px;font-size:12.5px">Copy</button></div></div>';
+    }
     if (st.mtab === 'notes') {
       h += '<div class="sec">Notes</div><ul class="space-y-1.5">' + m.notes.map(function(n){ return '<li class="text-[13.5px] leading-[1.5] text-slate-700 flex gap-2"><span class="text-slate-300">•</span><span>' + e(n) + '</span></li>'; }).join('') + '</ul>';
-      if (m.actions.length) h += '<div class="sec">Actions</div>' + m.actions.map(function(a){ return '<div class="py-1.5"><div class="text-[13.5px] text-slate-900">' + e(a[0]) + '</div><div class="text-[12px] text-slate-500">' + e(a[1]) + '</div></div>'; }).join('');
+      if (m.actions.length) h += '<div class="sec">Actions</div><div data-s3-mirror><div class="rounded-xl border border-slate-200 overflow-hidden divide-y divide-slate-100">' + m.actions.map(function(a){ var f = ACTS.open.filter(function(x){ return x[1] === a[0]; })[0], d = !f; if (d) f = ACTS.done.filter(function(x){ return x[1] === a[0]; })[0]; return actRow(f, d, true); }).join('') + '</div></div>';
       if (m.decisions.length) h += '<div class="sec">Decisions</div>' + m.decisions.map(function(d){ return '<div class="py-1 text-[13.5px] text-slate-900">' + e(d) + '</div>'; }).join('');
     } else {
       h += '<div class="mt-4 text-[12.5px] text-slate-400">' + m.lines + ' lines from ' + m.tool + ' · saved ' + (m.id === 'm1' ? 'yesterday' : m.date) + ' · <a class="text-brand-600 font-medium cursor-pointer">Fetch again</a></div>'
@@ -321,7 +342,7 @@
   };
   var asked = ['Where does Sarah stand on who leads Initech?'];
   function ask(){
-    $('[data-ask-log]').innerHTML = asked.map(function(q){ var a = QA[q] || ['Sarah has not said anything on that in the Contexts you both can open.', []];
+    $('[data-ask-log]').innerHTML = asked.map(function(q){ var a = QA[q] || ['Sarah has not said anything on that in this People Context.', []];
       return '<div class="flex justify-end"><div class="max-w-[85%] rounded-xl bg-slate-100 px-3.5 py-2 text-[13.5px] text-slate-800">' + e(q) + '</div></div>'
         + '<div class="text-[13.5px] leading-[1.6] text-slate-800">' + e(a[0]) + (a[1].length ? '<div class="mt-2 flex flex-wrap gap-1.5">' + a[1].map(function(s){ return '<span class="rounded-md border border-slate-200 px-2 py-0.5 text-[11.5px] text-slate-500">' + e(s) + '</span>'; }).join('') + '</div>' : '') + '</div>'; }).join('');
     $('[data-ask-chips]').innerHTML = Object.keys(QA).filter(function(q){ return asked.indexOf(q) < 0; }).map(function(q){ return '<button type="button" data-ask-q="' + e(q) + '" class="rounded-full border border-slate-200 px-3 py-1 text-[12px] text-slate-600 hover:bg-slate-50">' + e(q) + '</button>'; }).join('');
@@ -372,7 +393,9 @@
     var uu = ev.target.closest('[data-u-undo]'); if (uu) { var r2 = uu.closest('[data-useful-row]'); r2.querySelector('[data-u-body]').classList.remove('hidden'); var g2 = r2.querySelector('[data-u-gone]'); g2.classList.add('hidden'); g2.classList.remove('flex'); r2.querySelector('[data-u-x]').classList.remove('hidden'); return; }
     var ur = ev.target.closest('[data-useful-row]'); if (ur) { location.href = 'contexts.html#contexts'; return; }
     var t = ev.target.closest('[data-t]'); if (t) { tab(t.getAttribute('data-t')); history.replaceState(null, '', '#' + t.getAttribute('data-t')); return; }
-    var m = ev.target.closest('[data-m]'); if (m) { st.m = m.getAttribute('data-m'); mlist(); return; }
+    var m = ev.target.closest('[data-m]'); if (m) { st.m = m.getAttribute('data-m'); st.fu = false; mlist(); return; }
+    if (ev.target.closest('[data-fu]')) { st.fu = !st.fu; mdetail(); return; }
+    if (ev.target.closest('[data-fu-x]')) { st.fu = false; mdetail(); return; }
     var mt = ev.target.closest('[data-mtab]'); if (mt) { st.mtab = mt.getAttribute('data-mtab'); mdetail(); return; }
     if (ev.target.closest('[data-ask-open]')) { $('[data-ask]').classList.remove('hidden'); ask(); return; }
     if (ev.target.closest('[data-ask-close]')) { $('[data-ask]').classList.add('hidden'); return; }
