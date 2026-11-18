@@ -39,8 +39,6 @@
   #person .dot { width:6px; height:6px; border-radius:50%; background:#10b981; display:inline-block; }
   #person .sec { font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:#94a3b8; margin:18px 0 6px; }
   #person [data-zlrow].is-done .zl-ttl { text-decoration:line-through; color:#94a3b8; }
-  #person .mb-card::before { display:none; }
-  #person .is-flash, #person .is-flash:hover { background:#fef3c7 !important; transition:background .4s; }
   #person .ts { font-family:'JetBrains Mono',monospace; font-size:11px; color:#94a3b8; width:48px; flex:none; padding-top:3px; }
 </style>
 </head>
@@ -55,7 +53,7 @@
       <div class="eyebrow">Screen 13</div>
       <h2 class="text-[22px] font-semibold tracking-tight mt-1">People Context · Sarah M.</h2>
     </div>
-    <div class="text-sm text-slate-500 max-w-[860px] text-right">A People Context is made automatically between two people. Only the two of them can open it. Summary leads with Needs attention, which both people see, like an agenda made ahead of time. Items have no tick: Neuma clears one when what is behind it changes. Dismiss hides an item for you only. It shows 3 of up to 5, with Show 2 more. Under it, Actions shows the newest 5, each with the owner’s initials, and skips anything already in Needs attention. Its header splits the open actions into yours and Sarah’s. The right column holds Might be useful, where each item names the item on this page it bears on, and Your 1:1s: the next one, whose agenda is Needs attention, and the last one with what came out of it. Issues, Actions and Decisions use the Screen 3 rows. Might be useful is different for each person: it draws on other Contexts that person can open, and only they see it. Each item opens its source and can be dismissed. Meetings has its own tab. Emails feed the items and show as their source; there is no Emails tab. A shared meeting shows only what involves both people. Ask opens a panel that answers as Sarah’s AI. <span class="rounded-md bg-amber-50 px-2 py-0.5 text-[11.5px] font-medium text-amber-700 ring-1 ring-inset ring-amber-200 whitespace-nowrap">Assumed</span> Sarah’s AI draws only on this People Context. Draft follow-up writes a recap email.</div>
+    <div class="text-sm text-slate-500 max-w-[860px] text-right">A People Context is made automatically between two people. Only the two of them can open it. Summary leads with Needs attention, which both people see, like an agenda made ahead of time. Items have no tick: Neuma clears one when what is behind it changes. Dismiss hides an item for you only. It shows 3 of up to 5, with Show 2 more. Under it, Actions shows each owner’s initials and skips anything already in Needs attention. Issues, Actions and Decisions use the Screen 3 rows. Might be useful is different for each person: it draws on other Contexts that person can open, and only they see it. Each item opens its source and can be dismissed. Meetings has its own tab. Emails feed the items and show as their source; there is no Emails tab. A shared meeting shows only what involves both people. Ask opens a panel that answers as Sarah’s AI. <span class="rounded-md bg-amber-50 px-2 py-0.5 text-[11.5px] font-medium text-amber-700 ring-1 ring-inset ring-amber-200 whitespace-nowrap">Assumed</span> Sarah’s AI draws only on this People Context. Draft follow-up writes a recap email.</div>
   </div>
 
   <div class="relative rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-card">
@@ -96,24 +94,16 @@
         <div data-pane="summary" class="mt-6 grid grid-cols-[1fr_360px] gap-6 items-start">
           <div class="space-y-5 min-w-0">
             <div class="card mb-card">
-              <div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Needs attention</span><span class="text-[11px] font-semibold nm-rank-text">suggested by Neuma</span><span class="who">Agenda for Thu’s 1:1</span></div>
+              <div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Needs attention</span><span class="text-[11px] font-semibold nm-rank-text">suggested by Neuma</span></div>
               <div data-na></div>
               <div class="border-t border-slate-100 px-4 py-2.5"><button type="button" class="text-[12px] text-brand-600 font-medium" data-na-more>Show 2 more</button></div>
             </div>
             <div data-s3-mirror data-acts></div>
           </div>
-          <div class="space-y-5">
           <div class="card mb-card sm">
             <div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Might be useful</span><span class="text-[11px] font-semibold nm-rank-text">found by Neuma</span><span class="who" title="Only you see this"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you</span></div>
             <div data-useful data-uk="summary"></div>
             <div class="px-4 py-2.5 border-t border-slate-100 text-[11px] leading-[1.45] text-slate-400">From other Contexts you can open. Sarah has her own list.</div>
-          </div>
-          <div class="card sm">
-            <div class="card-h"><span class="card-t">Your 1:1s</span><span class="who">Weekly, Thursdays</span></div>
-            <div class="row"><div class="text-[10.5px] font-semibold uppercase tracking-wide text-slate-400">Next · Thu, Nov 19</div><div class="rt mt-1">Weekly 1:1</div><div class="rm">Agenda is Needs attention: 5 items, 3 shown.</div></div>
-            <div class="row cursor-pointer group" data-goto-m="m1" title="Open this meeting"><div class="text-[10.5px] font-semibold uppercase tracking-wide text-slate-400">Last · Thu, Nov 12</div><div class="rt mt-1 group-hover:underline decoration-slate-300 underline-offset-[3px]">Weekly 1:1: Q1 targets and Initech</div>
-              <ul class="rm list-disc pl-4 space-y-0.5"><li>Q1 targets set per account, not per CSM.</li><li>Sarah asked again to lead Initech. Still open.</li><li>Pendo quote is with you for sign-off.</li></ul></div>
-          </div>
           </div>
         </div>
 
@@ -201,19 +191,9 @@
       ['JK', 'Intro Sarah to the Figma admin', '2 weeks ago', 'm3'],
       ['SM', 'Share the Pendo usage report', '3 weeks ago', 'm4'],
       ['SM', 'Update the Pendo champion contact', '3 weeks ago', 'e4']]};
-  function ageDays(s){ var m = /(\d+) (day|week)/.exec(s); return m ? +m[1] * (m[2] === 'week' ? 7 : 1) : 0; }
-  ACTS.open.sort(function(a, b){ return ageDays(a[2]) - ageDays(b[2]); });
-  ACTS.done.sort(function(a, b){ return ageDays(a[2]) - ageDays(b[2]); });
   var SPARK = '<span class="text-brand-500"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/></svg></span>';
   var TOOLS = '<div class="ml-auto flex items-center gap-1.5"><button type="button" class="btn-out inline-flex items-center justify-center bg-slate-50" style="width:28px;height:26px;padding:0;" title="Search"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button><button type="button" class="btn-out flex items-center gap-1 bg-slate-50" style="padding:3px 9px;font-size:12px;"><span class="text-slate-400">Sort:</span><span>Default</span>' + '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400"><polyline points="6 9 12 15 18 9"/></svg></button><button type="button" class="btn-out flex items-center gap-1 bg-slate-50" style="padding:3px 9px;font-size:12px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>Filter</button></div>';
   function head(title, n, full, tab){ return '<div class="flex items-center gap-2 px-4 py-2.5 border-b border-slate-100">' + (full ? SPARK : '') + '<span class="text-[13px] font-semibold text-slate-900">' + title + '</span><span class="ml-1 num font-mono text-[11px] text-slate-400">' + n + '</span>' + (full ? TOOLS : '<a class="ml-auto text-[12px] text-brand-600 font-medium cursor-pointer" data-t="' + tab + '">See all →</a>') + '</div>'; }
-  function ownerDot(k){ return '<span class="w-4 h-4 shrink-0 rounded-full bg-gradient-to-br ' + WHO[k][1] + ' inline-flex items-center justify-center text-white text-[7.5px] font-semibold">' + k + '</span>'; }
-  function summaryHead(){
-    var mine = ACTS.open.filter(function(a){ return a[0] === 'JK'; }).length, hers = ACTS.open.length - mine;
-    return '<div class="flex items-center gap-2 px-4 py-2.5 border-b border-slate-100"><span class="text-[13px] font-semibold text-slate-900">Actions</span>'
-      + '<span class="ml-2 flex items-center gap-1.5 text-[12px] text-slate-500">' + ownerDot('JK') + mine + ' yours<span class="text-slate-300 mx-0.5">·</span>' + ownerDot('SM') + hers + ' Sarah’s</span>'
-      + '<a class="ml-auto text-[12px] text-brand-600 font-medium cursor-pointer" data-t="actions">See all ' + ACTS.open.length + ' →</a></div>';
-  }
   function hiddenBtn(n, word){ return '<button type="button" class="w-full flex items-center gap-1 px-4 py-1.5 border-t border-slate-100 text-[11.5px] font-medium text-slate-500 hover:bg-slate-50" data-done-toggle data-word="' + word + '">' + n + ' ' + word + ' hidden <span class="text-brand-600 ml-1">Show</span></button>'; }
   var XI = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
   function actRow(a, done, noSrc){
@@ -232,19 +212,17 @@
   $$('[data-acts]').forEach(function(box){
     var full = box.hasAttribute('data-full');
     var rows = full ? ACTS.open : ACTS.open.filter(function(a){ return a[4] !== 'na'; }), inNA = ACTS.open.length - rows.length;
-    var shown = full ? rows : rows.slice(0, 5), more = rows.length - shown.length;
-    var hd = full ? head('Actions', ACTS.open.length, true, 'actions') : summaryHead();
-    box.innerHTML = '<div class="rounded-xl border border-slate-200 bg-white overflow-hidden">' + hd
-      + '<div class="divide-y divide-slate-100">' + shown.map(function(a){ return actRow(a, false); }).join('') + '</div>'
-      + (full ? '' : '<div class="px-4 py-1.5 border-t border-slate-100 text-[11.5px] text-slate-400">' + [inNA ? inNA + ' in Needs attention' : '', more ? more + ' more in See all' : ''].filter(Boolean).join(' · ') + '</div>')
+    box.innerHTML = '<div class="rounded-xl border border-slate-200 bg-white overflow-hidden">' + head(full ? 'Actions' : 'Actions', ACTS.open.length, full, 'actions')
+      + '<div class="divide-y divide-slate-100">' + rows.map(function(a){ return actRow(a, false); }).join('') + '</div>'
+      + (inNA ? '<div class="px-4 py-1.5 border-t border-slate-100 text-[11.5px] text-slate-400">' + inNA + ' more in Needs attention</div>' : '')
       + '<div class="hidden divide-y divide-slate-100 border-t border-slate-100" data-done-rows>' + ACTS.done.map(function(a){ return actRow(a, true); }).join('') + '</div>'
       + (full ? hiddenBtn(ACTS.done.length, 'done') : '') + '</div>';
   });
   var USEFUL = {
     summary:[
-      ['Initech asked for one point of contact through the handover.', 'Initech · Account', 'Nov 11', 'Decide who leads the Initech deal'],
-      ['Pendo’s champion flagged budget pressure before the renewal.', 'Pendo · Account', 'Nov 13', 'Reply on the Pendo renewal quote'],
-      ['Mia R. wants promotion cases in by Dec 5.', 'Weekly leadership sync · Meeting', 'Nov 9', 'Put a date on Sarah’s promotion case']],
+      ['Initech asked for one point of contact through the handover.', 'Initech · Account', 'Nov 11'],
+      ['Pendo’s champion flagged budget pressure before the renewal.', 'Pendo · Account', 'Nov 13'],
+      ['Mia R. wants promotion cases in by Dec 5.', 'Weekly leadership sync · Meeting', 'Nov 9']],
     issues:[
       ['Handovers slip across the team, not just Sarah’s. 3 of 5 this quarter ran late.', 'Customer Success · Team', 'Nov 16'],
       ['Globex waited 3 weeks on a lead decision last quarter. The renewal slipped a month.', 'Globex · Account', 'Sep 2'],
@@ -260,7 +238,7 @@
   };
   XI = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
   $$('[data-useful]').forEach(function(box){ box.innerHTML = USEFUL[box.getAttribute('data-uk')].map(function(x){ return '<div class="row group relative pr-10 cursor-pointer" data-useful-row title="Open ' + e(x[1].split(' · ')[0]) + '">'
-    + '<div data-u-body><div class="rt">' + e(x[0]) + '</div><div class="rm"><span class="text-slate-600 font-medium group-hover:underline decoration-slate-300 underline-offset-[3px]">' + e(x[1].split(' · ')[0]) + '</span> · ' + e(x[1].split(' · ')[1]) + ' · ' + x[2] + '</div>' + (x[3] ? '<div class="rm"><a class="inline-flex items-center gap-1 text-brand-700 hover:underline decoration-brand-200 underline-offset-[3px] cursor-pointer" data-rel="' + e(x[3]) + '" title="Show it on this page"><span class="text-slate-400">Bears on</span> ' + e(x[3]) + '</a></div>' : '') + '</div>'
+    + '<div data-u-body><div class="rt">' + e(x[0]) + '</div><div class="rm"><span class="text-slate-600 font-medium group-hover:underline decoration-slate-300 underline-offset-[3px]">' + e(x[1].split(' · ')[0]) + '</span> · ' + e(x[1].split(' · ')[1]) + ' · ' + x[2] + '</div></div>'
     + '<div data-u-gone class="hidden items-center gap-2 text-[12px] text-slate-400"><span class="flex-1">Dismissed</span><button type="button" class="underline hover:text-slate-700" data-u-undo>Undo</button></div>'
     + '<button type="button" data-u-x class="absolute right-3 top-2.5 opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-6 h-6" title="Dismiss">' + XI + '</button></div>'; }).join(''); });
 
@@ -445,10 +423,6 @@
     var dt = ev.target.closest('[data-done-toggle]'); if (dt) { var box = dt.parentNode, rows = box.querySelector('[data-done-rows]'), on = rows.classList.toggle('hidden'); var wd = dt.getAttribute('data-word'); dt.innerHTML = on ? rows.children.length + ' ' + wd + ' hidden <span class="text-brand-600 ml-1">Show</span>' : '<span class="text-brand-600">Hide ' + wd + '</span>'; return; }
     var ux = ev.target.closest('[data-u-x]'); if (ux) { var r = ux.parentNode; r.querySelector('[data-u-body]').classList.add('hidden'); var g = r.querySelector('[data-u-gone]'); g.classList.remove('hidden'); g.classList.add('flex'); ux.classList.add('hidden'); return; }
     var uu = ev.target.closest('[data-u-undo]'); if (uu) { var r2 = uu.closest('[data-useful-row]'); r2.querySelector('[data-u-body]').classList.remove('hidden'); var g2 = r2.querySelector('[data-u-gone]'); g2.classList.add('hidden'); g2.classList.remove('flex'); r2.querySelector('[data-u-x]').classList.remove('hidden'); return; }
-    var rl = ev.target.closest('[data-rel]'); if (rl) { var want = rl.getAttribute('data-rel'), pane = $('[data-pane="summary"]');
-      var hit = [].slice.call(pane.querySelectorAll('[data-na-row] .rt, [data-zlrow] .zl-ttl')).filter(function(n){ return n.textContent === want; })[0];
-      if (hit) { var hr = hit.closest('[data-na-row],[data-zlrow]'); hr.scrollIntoView({block:'center', behavior:'smooth'}); hr.classList.add('is-flash'); setTimeout(function(){ hr.classList.remove('is-flash'); }, 1600); }
-      return; }
     var ur = ev.target.closest('[data-useful-row]'); if (ur) { location.href = 'contexts.html#contexts'; return; }
     var t = ev.target.closest('[data-t]'); if (t) { tab(t.getAttribute('data-t')); history.replaceState(null, '', '#' + t.getAttribute('data-t')); return; }
     var m = ev.target.closest('[data-m]'); if (m) { st.m = m.getAttribute('data-m'); st.fu = false; mlist(); return; }
