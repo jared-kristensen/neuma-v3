@@ -116,3 +116,9 @@ File: `contexts.html`
 | Nov 18 | Needs attention has no "You and Sarah" label. | Jared's call. | Decided | Low |
 | Nov 18 | On issue rows, "Identified by Neuma" comes after the time and priority. | With Said by gone, a label at the front of only one row looked off. | Decided | Low |
 | Nov 18 | People Context list cards are titled Issues, Actions and Decisions, not "Detected". | Jared's call. "Detected" no longer fits: issues include observed ones and rows can be added. Screen 3 still says Detected. | Decided | Low |
+| Nov 18 | People Context Summary shows the newest 5 actions not already in Needs attention. See all shows the full count. The footer says how many sit in Needs attention and how many more are under See all. | Review: 7 rows made Summary a task list, and See all opened the same rows. | Decided | Medium |
+| Nov 18 | The Summary Actions header splits open actions by owner: yours and Sarah's, with initials. | Who owes whom is the main question in a two-person view. | Decided | Medium |
+| Nov 18 | Actions on a People Context sort newest first. | The old order mixed 3 weeks ago between 5 and 6 days ago. | Decided | Low |
+| Nov 18 | Summary's right column adds a Your 1:1s card under Might be useful: the next 1:1, with Needs attention as its agenda, and the last 1:1 with its outcomes. The last one opens on the Meetings tab. Needs attention says "Agenda for Thu's 1:1". | The page never used the next meeting, and nothing showed what happened last time. | Decided | Medium |
+| Nov 18 | A Might be useful item on Summary names the item on the page it bears on. Clicking it scrolls to that row and highlights it. | Joining outside context to the work here is the point of Might be useful. | Decided | Medium |
+| Nov 18 | Cards on the People Context have no gradient top border. The wash header stays. | Decoration with no meaning. | Decided | Low |
