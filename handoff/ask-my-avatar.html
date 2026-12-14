@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-current-state="default">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Neuma · Ask My Avatar · build handoff</title>
+<!--
+  NEUMA BUILD HANDOFF · ASK MY AVATAR (person AI)
+  Source: neuma-v3/profile.html, Screens 15 and 15.1. Viewport: Desktop 1440x900.
+
+  Conventions in this file
+  1. data-ignore-chrome="true"  Prototype-only controls. Never ship. Here: the state switcher at the end of <body>.
+  2. data-dynamic="<field>"     Filled from the backend. Field names are proposals. See README.md for the field map.
+     data-static="true"         Fixed copy, labels and buttons. Ship as written.
+     A field ending in [] marks a list container. Its first child is the item template. Later children are sample rows.
+  3. data-state="<keys>"        The block shows only in those states. Keys: default, empty, loading, error, active-interaction.
+                                Blocks with no data-state show in every state.
+  4. Interaction notes sit in comments that start with "INTERACTION:".
+
+  State map
+    default             A conversation with two answered questions (Screen 15.1).
+    empty               First visit. No questions yet. Large centred profile (Screen 15).
+    loading             A question was sent. The answer is streaming.
+    error               The answer request failed.
+    active-interaction  A source chip on an answer is open.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Geist:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="handoff.css">
+<link rel="stylesheet" href="prototype-chrome.css">
+<style>
+  /* Feature styles (from profile.html) */
+  .ref { display:inline-flex; align-items:center; border:1px solid #e2e8f0; background:#fff; border-radius:6px; padding:1px 7px; font-size:11.5px; color:#475569; }
+  button.ref { cursor:pointer; }
+  button.ref:hover, button.ref[aria-expanded="true"] { border-color:#bcc7ff; background:#eef1ff; color:#2a2fa6; }
+  .ai-ring { padding:3px; background:linear-gradient(45deg,#FF7A4D,#F59DA6 45%,#C5A6E8); }
+  .ai-ring-conic { background:conic-gradient(from 210deg,#FF7A4D,#F59DA6,#C5A6E8,#8e9eff,#C5A6E8,#F59DA6,#FF7A4D); }
+  .ask-border { background:linear-gradient(90deg,#FF7A4D,#F59DA6 45%,#C5A6E8); }
+  .me-bubble { background:#4a5bff; }
+</style>
+</head>
+<body class="antialiased">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pc-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF7A4D"/><stop offset="45%" stop-color="#F59DA6"/><stop offset="100%" stop-color="#C5A6E8"/></linearGradient></defs></svg>
+
+<!-- ═══════════════ FEATURE CONTAINER ═══════════════ -->
+<div data-feature="ask-my-avatar" data-screen="person-profile" data-viewport="1440x900" class="flex h-screen min-h-[640px] bg-white overflow-hidden">
+
+  <!-- App sidebar. Same on every Neuma page. -->
+  <aside class="w-[240px] border-r border-slate-200 bg-slate-50/50 px-4 pt-8 pb-6 flex flex-col shrink-0">
+    <div class="flex items-center gap-2 mb-8 px-2" data-static="true"><svg width="28" height="28" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><div class="nm-wordmark text-[18px]">neuma</div></div>
+    <nav class="flex flex-col gap-0.5">
+      <a class="nav-link" data-static="true" href="#contexts">Contexts</a>
+      <a class="nav-link on" data-static="true" href="#people">People</a>
+      <a class="nav-link" data-static="true" href="#jobs">Jobs</a>
+      <a class="nav-link" data-static="true" href="#settings">Settings</a>
+    </nav>
+    <div class="mt-auto pt-4 border-t border-slate-200">
+      <div class="w-full flex items-center gap-2 text-xs px-2 py-1.5">
+        <div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-pink-500 flex items-center justify-center text-white text-[10px] font-semibold" data-dynamic="viewer.initials">JK</div>
+        <div class="text-left"><div class="font-medium text-slate-900" data-dynamic="viewer.displayName">Jared K.</div><div class="text-slate-500" data-dynamic="viewer.workspaceDomain">acmegtm.com</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="flex-1 min-w-0 relative overflow-hidden flex flex-col">
+    <!-- Soft colour wash behind the profile. Decorative. -->
+    <div class="absolute inset-x-0 top-0 h-[240px] pointer-events-none" style="background:linear-gradient(90deg,#fff3ee 0%,#fbf1f6 50%,#f4f1ff 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%)"></div>
+
+    <div class="relative flex-1 min-h-0 flex flex-col px-10 pt-8 pb-5">
+      <div class="flex items-center justify-between gap-4">
+        <!-- INTERACTION: Back link returns to the People list. -->
+        <a href="#people" data-static="true" class="inline-flex items-center gap-1 text-[13px] text-slate-500 hover:text-slate-900 cursor-pointer"><svg style="margin-left:-3px" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>People</a>
+      </div>
+
+      <!-- ─────────── STATE: empty · large centred profile, shown until the first question ─────────── -->
+      <!-- INTERACTION: Sending the first question swaps this block for the compact profile row and the conversation. -->
+      <div data-state="empty" class="flex-1 flex flex-col items-center justify-center text-center pb-6">
+        <span class="relative inline-flex">
+          <span class="rounded-full inline-flex ai-ring-conic" style="padding:4px;box-shadow:0 20px 44px -18px rgb(226 104 138 / .65)"><span class="block rounded-full bg-white" style="padding:4px"><span class="w-[128px] h-[128px] rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white text-[42px] font-semibold" data-dynamic="person.avatar">SM</span></span></span>
+          <!-- Green dot shows only when person.ai.enabled is true. The ring shows whenever the person has an AI. -->
+          <span class="absolute rounded-full bg-emerald-500" data-dynamic="person.ai.enabled" title="Sarah’s AI is on" aria-label="Sarah’s AI is on" style="width:20px;height:20px;right:12px;bottom:12px;box-shadow:0 0 0 3.5px #fff"></span>
+        </span>
+        <h1 class="mt-4 text-[30px] font-semibold tracking-tight text-slate-900 leading-tight" data-dynamic="person.displayName">Sarah M.</h1>
+        <div class="mt-1 text-[14px] text-slate-500" data-dynamic="person.title">Customer Success Manager</div>
+      </div>
+
+      <!-- ─────────── Compact profile row · every state except empty ─────────── -->
+      <div data-state="default loading error active-interaction" class="mt-2 mx-auto w-full max-w-[720px] flex items-center gap-3 pl-0.5 pb-3 border-b border-slate-100">
+        <span class="relative inline-flex shrink-0">
+          <span class="rounded-full inline-flex ai-ring-conic" style="padding:2.5px"><span class="block rounded-full bg-white" style="padding:2px"><span class="w-11 h-11 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white text-[14px] font-semibold" data-dynamic="person.avatar">SM</span></span></span>
+          <span class="absolute rounded-full bg-emerald-500" data-dynamic="person.ai.enabled" title="Sarah’s AI is on" style="width:11px;height:11px;right:2px;bottom:2px;box-shadow:0 0 0 2.5px #fff"></span>
+        </span>
+        <div class="flex-1 min-w-0"><div class="text-[16px] font-semibold tracking-tight text-slate-900 leading-tight" data-dynamic="person.displayName">Sarah M.</div><div class="mt-0.5 text-[12.5px] text-slate-500" data-dynamic="person.title">Customer Success Manager</div></div>
+        <!-- INTERACTION: New chat clears the conversation and returns to the empty state. -->
+        <button type="button" data-static="true" class="text-[13px] font-medium text-brand-600 hover:underline underline-offset-[3px] whitespace-nowrap">+ New chat</button>
+      </div>
+
+      <!-- ─────────── Chat column ─────────── -->
+      <div class="flex flex-col min-h-0 w-full max-w-[720px] mx-auto" data-state-grow>
+
+        <!-- Conversation log. Scrolls on its own. Top edge fades once scrolled. -->
+        <div data-state="default loading error active-interaction" data-autoscroll class="flex-1 min-h-0 overflow-y-auto px-1 py-5" data-dynamic="avatar.thread.messages[]">
+
+          <!-- Item template A: the asker's message -->
+          <div class="flex justify-end mb-4" data-role="asker"><div class="max-w-[75%] rounded-2xl rounded-br-md px-3.5 py-2 text-[13.5px] leading-[1.5] text-white me-bubble" data-dynamic="avatar.thread.messages[].text">Would you take the Initech lead?</div></div>
+
+          <!-- Item template B: the AI's answer -->
+          <div class="flex items-start gap-2.5 mb-5" data-role="avatar">
+            <span class="rounded-full inline-flex shrink-0 ai-ring"><span class="rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 inline-flex items-center justify-center text-white font-semibold" style="width:24px;height:24px;font-size:9px;box-shadow:0 0 0 1.5px #fff" data-dynamic="person.avatar">SM</span></span>
+            <div class="flex-1 min-w-0 max-w-[82%]">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-[12.5px] font-semibold text-slate-900"><span data-dynamic="person.firstName">Sarah</span><span data-static="true">’s AI</span></span>
+                <!-- Confidence label maps from avatar.answer.confidence: high = "Likely", medium = "Fairly likely", low = "Not enough to go on". -->
+                <span class="text-[11px] text-slate-400"><span data-static="true">not </span><span data-dynamic="person.firstName">Sarah</span><span data-static="true"> · </span><span data-dynamic="avatar.answer.confidence">Likely</span></span>
+              </div>
+              <div class="mt-0.5 text-[13.5px] leading-[1.6] text-slate-800" data-dynamic="avatar.answer.text">Yes. I’ve worked with their team since onboarding and I want to own the renewal. I’d want the handover plan signed off first so nothing drops.</div>
+              <div class="mt-1.5 flex flex-wrap items-center gap-1.5" data-dynamic="avatar.answer.citations[]">
+                <!-- INTERACTION: Clicking a source chip opens a small card with the passage behind it. See the active-interaction state. -->
+                <button type="button" class="ref" data-dynamic="avatar.answer.citations[].label">1:1 · Nov 5</button>
+                <button type="button" class="ref" data-dynamic="avatar.answer.citations[].label">1:1 · Nov 12</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sample row (same templates as above). Not shown while a new answer is in flight in this mock, to keep the frame short. -->
+          <div data-state="default active-interaction" class="flex justify-end mb-4" data-role="asker"><div class="max-w-[75%] rounded-2xl rounded-br-md px-3.5 py-2 text-[13.5px] leading-[1.5] text-white me-bubble" data-dynamic="avatar.thread.messages[].text">How would you run the Initech handover?</div></div>
+
+          <div data-state="default active-interaction" class="flex items-start gap-2.5 mb-5 relative" data-role="avatar">
+            <span class="rounded-full inline-flex shrink-0 ai-ring"><span class="rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 inline-flex items-center justify-center text-white font-semibold" style="width:24px;height:24px;font-size:9px;box-shadow:0 0 0 1.5px #fff" data-dynamic="person.avatar">SM</span></span>
+            <div class="flex-1 min-w-0 max-w-[82%]">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-[12.5px] font-semibold text-slate-900"><span data-dynamic="person.firstName">Sarah</span><span data-static="true">’s AI</span></span>
+                <span class="text-[11px] text-slate-400"><span data-static="true">not </span><span data-dynamic="person.firstName">Sarah</span><span data-static="true"> · </span><span data-dynamic="avatar.answer.confidence">Fairly likely</span></span>
+              </div>
+              <div class="mt-0.5 text-[13.5px] leading-[1.6] text-slate-800" data-dynamic="avatar.answer.text">One point of contact the whole way through, since that’s what Initech asked for. Then hand over account by account, not all at once.</div>
+              <div class="mt-1.5 flex flex-wrap items-center gap-1.5 relative" data-dynamic="avatar.answer.citations[]">
+                <button type="button" class="ref" data-state="default" data-dynamic="avatar.answer.citations[].label">Sales standup · Nov 10</button>
+
+                <!-- ─────────── STATE: active-interaction · source chip open (NEW, not in profile.html) ─────────── -->
+                <button type="button" class="ref" aria-expanded="true" data-state="active-interaction" data-dynamic="avatar.answer.citations[].label">Sales standup · Nov 10</button>
+                <!-- INTERACTION: The card closes on outside click, on Escape, or when another chip opens. One card open at a time. -->
+                <div data-state="active-interaction" role="dialog" aria-label="Source" class="absolute left-0 top-[30px] z-20 w-[380px] rounded-xl border border-slate-200 bg-white shadow-card p-3.5 text-left">
+                  <div class="flex items-center gap-2">
+                    <span class="eyebrow" data-dynamic="avatar.answer.citations[].sourceType">Meeting</span>
+                    <span class="text-[11.5px] text-slate-400" data-dynamic="avatar.answer.citations[].date">Nov 10</span>
+                    <!-- INTERACTION: Close button closes the card. -->
+                    <button type="button" aria-label="Close" data-static="true" class="ml-auto w-5 h-5 inline-flex items-center justify-center rounded text-slate-400 hover:bg-slate-100"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                  </div>
+                  <div class="mt-1 text-[13px] font-semibold text-slate-900 leading-snug" data-dynamic="avatar.answer.citations[].title">Sales standup</div>
+                  <div class="mt-2 border-l-2 border-slate-200 pl-2.5 text-[12.5px] leading-[1.55] text-slate-600" data-dynamic="avatar.answer.citations[].excerpt">Initech asked for one point of contact through the handover. I’d move the accounts across one at a time.</div>
+                  <div class="mt-1.5 text-[11.5px] text-slate-400"><span data-dynamic="avatar.answer.citations[].speaker">Sarah M.</span><span data-static="true"> · </span><span data-dynamic="avatar.answer.citations[].timestamp">12:40</span></div>
+                  <!-- INTERACTION: Open in Neuma opens the source at that passage. The link only exists when the asker can open the source. -->
+                  <a href="#source" class="mt-2.5 inline-flex items-center gap-1 text-[12px] font-medium text-brand-600 hover:underline" data-dynamic="avatar.answer.citations[].url"><span data-static="true">Open in Neuma</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- The question in flight (loading and error states) -->
+          <div data-state="loading error" class="flex justify-end mb-4" data-role="asker"><div class="max-w-[75%] rounded-2xl rounded-br-md px-3.5 py-2 text-[13.5px] leading-[1.5] text-white me-bubble" data-dynamic="avatar.thread.messages[].text">What would you need to hit the handover date?</div></div>
+
+          <!-- ─────────── STATE: loading · streaming answer (NEW) ─────────── -->
+          <!-- INTERACTION: Text streams in as it arrives. The confidence label and source chips appear when the stream ends. -->
+          <div data-state="loading" class="flex items-start gap-2.5 mb-5" data-role="avatar" aria-busy="true">
+            <span class="rounded-full inline-flex shrink-0 ai-ring"><span class="rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 inline-flex items-center justify-center text-white font-semibold" style="width:24px;height:24px;font-size:9px;box-shadow:0 0 0 1.5px #fff" data-dynamic="person.avatar">SM</span></span>
+            <div class="flex-1 min-w-0 max-w-[82%]">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-[12.5px] font-semibold text-slate-900"><span data-dynamic="person.firstName">Sarah</span><span data-static="true">’s AI</span></span>
+                <span class="text-[11px] text-slate-400"><span data-static="true">not </span><span data-dynamic="person.firstName">Sarah</span></span>
+              </div>
+              <div class="mt-0.5 text-[13.5px] leading-[1.6] text-slate-800"><span data-dynamic="avatar.streamAnswer">A decision on the Initech lead first. Then 3 more</span><span class="hf-caret" aria-hidden="true"></span></div>
+              <div class="mt-2 flex items-center gap-1.5" aria-hidden="true"><span class="hf-skel" style="width:74px;height:20px"></span><span class="hf-skel" style="width:62px;height:20px"></span></div>
+            </div>
+          </div>
+
+          <!-- ─────────── STATE: error · the answer request failed (NEW) ─────────── -->
+          <div data-state="error" class="flex items-start gap-2.5 mb-5" data-role="avatar" role="alert">
+            <span class="rounded-full inline-flex shrink-0 ai-ring"><span class="rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 inline-flex items-center justify-center text-white font-semibold" style="width:24px;height:24px;font-size:9px;box-shadow:0 0 0 1.5px #fff" data-dynamic="person.avatar">SM</span></span>
+            <div class="flex-1 min-w-0 max-w-[82%]">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-[12.5px] font-semibold text-slate-900"><span data-dynamic="person.firstName">Sarah</span><span data-static="true">’s AI</span></span>
+                <span class="text-[11px] text-slate-400"><span data-static="true">not </span><span data-dynamic="person.firstName">Sarah</span></span>
+              </div>
+              <div class="mt-1 rounded-lg border border-rose-200 bg-rose-50/60 px-3 py-2.5 flex items-start gap-2.5">
+                <svg class="shrink-0 mt-[2px] text-rose-500" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <div class="flex-1 min-w-0">
+                  <div class="text-[13px] font-medium text-slate-900" data-static="true">That answer didn’t come through.</div>
+                  <div class="mt-0.5 text-[12.5px] leading-[1.5] text-slate-600"><span data-static="true">Your question is still here. Try again, or ask </span><span data-dynamic="person.firstName">Sarah</span><span data-static="true"> directly.</span></div>
+                </div>
+                <!-- INTERACTION: Try again resends the same question and moves to the loading state. -->
+                <button type="button" data-static="true" class="shrink-0 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[12px] font-medium text-slate-900 hover:bg-slate-50">Try again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ask box. Pinned to the bottom of the page in every state. -->
+        <div class="pt-2">
+          <div class="rounded-2xl p-[1.5px] ask-border">
+            <div class="flex items-center gap-2 rounded-[15px] bg-white pl-4 pr-1.5 py-1.5">
+              <!-- Placeholder template: "Ask {person.firstName}’s AI anything…" -->
+              <!-- INTERACTION: Enter or the send button posts the question. The box clears and stays focused. -->
+              <input type="text" data-dynamic="person.firstName" placeholder="Ask Sarah’s AI anything…" class="flex-1 min-w-0 bg-transparent outline-none text-[14px] placeholder:text-slate-400">
+              <!-- INTERACTION: While an answer is streaming, send is disabled. -->
+              <button type="button" aria-label="Send" data-static="true" data-state="default empty error active-interaction" class="w-9 h-9 rounded-xl inline-flex items-center justify-center text-white" style="background:#0f172a"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+              <button type="button" aria-label="Send" disabled data-static="true" data-state="loading" class="w-9 h-9 rounded-xl inline-flex items-center justify-center text-white opacity-30" style="background:#0f172a"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+            </div>
+          </div>
+          <!-- Disclaimer template: "{firstName}’s AI, not {firstName}. It only uses what you can already see, plus anything {firstName} has added. {firstName} can see what you ask, and it can’t agree to anything for her."
+               OPEN COPY QUESTION: "for her" is hard-coded in the prototype. It needs a wording that works for anyone. -->
+          <div class="mt-2 text-center text-[11.5px] leading-[1.5] text-slate-400"><span data-dynamic="person.firstName">Sarah</span><span data-static="true">’s AI, not </span><span data-dynamic="person.firstName">Sarah</span><span data-static="true">. It only uses what you can already see, plus anything </span><span data-dynamic="person.firstName">Sarah</span><span data-static="true"> has added. </span><span data-dynamic="person.firstName">Sarah</span><span data-static="true"> can see what you ask, and it can’t agree to anything for her.</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<!-- ═══════════════ END FEATURE CONTAINER ═══════════════ -->
+
+<!-- Prototype state switcher. Outside the feature container. Never ship. -->
+<div data-ignore-chrome="true" class="hf-switch">
+  <span>State</span>
+  <button type="button" data-set-state="default">default</button>
+  <button type="button" data-set-state="empty">empty</button>
+  <button type="button" data-set-state="loading">loading</button>
+  <button type="button" data-set-state="error">error</button>
+  <button type="button" data-set-state="active-interaction">active-interaction</button>
+</div>
+<style data-ignore-chrome="true">
+  /* Prototype only: the chat column fills the page once there is a conversation. */
+  html:not([data-current-state="empty"]) [data-state-grow] { flex: 1 1 0%; }
+</style>
+<script data-ignore-chrome="true" src="prototype-chrome.js"></script>
+</body>
+</html>

@@ -116,3 +116,34 @@ File: `contexts.html`
 | Nov 18 | Needs attention has no "You and Sarah" label. | Jared's call. | Decided | Low |
 | Nov 18 | On issue rows, "Identified by Neuma" comes after the time and priority. | With Said by gone, a label at the front of only one row looked off. | Decided | Low |
 | Nov 18 | People Context list cards are titled Issues, Actions and Decisions, not "Detected". | Jared's call. "Detected" no longer fits: issues include observed ones and rows can be added. Screen 3 still says Detected. | Decided | Low |
+| Dec 7 | An outside contact (someone not on Neuma) gets the same People Context page as a colleague, Screen 13.1 (contact.html), with no AI ring, no profile and no Ask her AI. Only the Neuma user can open it. | The other person cannot see it, so there is nothing to share. Ask her AI needs a profile she does not have. | Decided | Important |
+| Dec 7 | A People Context has a stats strip under the name: Meetings (with the first date), Last spoke, Next meeting, and Waiting split by side ("1 on you · 0 on Dana"). | Four numbers say where the relationship is before anything is read. The Waiting split shows both sides, so it reads as fair, not as a scoreboard on one person. From Jared's OS app. | Decided | Important |
+| Dec 7 | Each Needs attention item carries a Why line with its date and source: "Why: On Dec 2 you said the story and market are changing. · Dec 2". The date opens the meeting. | The item is only as good as what it rests on. From Jared's OS app. | Decided | Important |
+| Dec 7 | Under Needs attention, one plain sentence, "Where it's at", states the relationship: last contact, what moved, what is not booked. | Read before anything else. From Jared's OS app. | Decided | Medium |
+| Dec 7 | A "Since you last spoke" card on the right lists what Settled, what is New and what is Still open since the last meeting. The date in its header opens that meeting. | A state delta, not a summary. It is the pre-meeting read. From Jared's OS app. | Decided | Important |
+| Dec 7 | A Next meeting card sits first in the right column and says "Nothing booked · No event with Dana in the next 30 days" when the calendar has nothing. | Nothing booked is the fact that most often needs acting on with an outside contact. | Decided | Medium |
+| Dec 7 | Open: do the stats strip, Why lines, Where it's at and Since you last spoke go on Screen 13 (colleagues) too? Claude's view: yes for all four. Needs attention and Since you last spoke would then be shared by both people, as the rest of Screen 13 is. | Not decided by Jared. | Open | Important |
+| Dec 7 | Open: can colleagues who also meet an outside contact open her People Context, or does each person get their own? Built as "only you". | Not decided by Jared. A shared one is where the surveillance read comes back. | Open | Critical |
+| Dec 7 | Rapport items (item 4, "Compare notes on the personal OS apps you have both built with AI") stay in Needs attention for an outside contact, ranked last. | They were the easy rapport point in the call. Claude's call, not yet reviewed. | Option | Low |
+
+## Commitment check-ins (Screen 19)
+
+File: `accountability.html`. Brief: "Neuma: Accountability UI Brief", Nov 24.
+
+| First seen | Decision | Why | Status | Importance |
+|---|---|---|---|---|
+| Nov 24 | Built as one page, accountability.html, with Screen 19.x sections and an index at the top, not an accountability/ folder with one file per screen. | Follows the existing prototype: one page per feature with numbered screens. The brief says the existing design wins where they disagree. | Decided | Low |
+| Nov 24 | Screens 19.1 (check-in) and 19.4 (leadership opener) built first. The other seven wait for review. | The brief's build order. They set the pattern for the rest. | Decided | Medium |
+| Nov 24 | The check-in goes out one hour before the meeting (9:00 for a 10:00 meeting). | Answers are fresher than the evening before, and "Leadership sync is at 10" reads as same-day. | Option | Medium |
+| Nov 24 | Each check-in row has an overflow menu: Open in Neuma, Change the date, Not a commitment. Not a commitment removes the row with Undo. | Every row must be correctable by its owner without adding buttons to the one-tap row. | Decided | Medium |
+| Nov 24 | The note field appears under a row only after an answer is tapped. It saves as you type. No send button. | Brief: no forms, no confirm. | Decided | Low |
+| Nov 24 | Status marks never use red. Done is a green dot, On track a blue dot, At risk an open stone-grey ring, Blocked a stone-grey square, No answer yet grey italic. | Brief: no red for people, neutral tones for At risk and Blocked. Shape carries the meaning, not colour. | Option | Medium |
+| Nov 24 | Selected answer buttons use Slack's blue selected style, the same for every status. | A green Blocked or a dark At risk would carry judgement. | Decided | Low |
+| Nov 24 | The leadership counts read "14 commitments: 8 done, 3 on track, 1 at risk, 1 no answer yet, 1 with no owner." | The brief's sample counts (8, 3, 2, 1) did not add up once Dana's no answer was listed. | Option | Low |
+| Nov 24 | "Blocks another team" shows as a tag under the row naming the teams: "Sales and Marketing are waiting on it". | Brief screen 4. | Decided | Medium |
+| Nov 24 | An item with no owner shows "I'll take it" in the Slack post and the meeting panel. Taking it shows the name with "took this". | Brief: anyone in the meeting can take it. This is the only button in the opener, so it does not bring back per-item confirm, own and close. | Decided | Medium |
+| Nov 24 | The opener footer says where the data came from and who sees it: "From check-ins at 9:58. Only people in Leadership sync see this." | Trust: a commitment is visible only to the group that heard it made. | Decided | Medium |
+| Nov 24 | Teammates see each other's status. Notes stay with the owner and are not shown in the group opener. | Open question in the brief. Status is what the meeting needs. A note may say more than the person wants the room to read. | Option | Important |
+| Nov 24 | Name options for the feature: Check-ins, or Follow-through. "Check-ins" is used in the top bar for now. | "Accountability" reads as heavy. | Open | Medium |
+| Nov 24 | Open: should standups skip the daily check-in and show the opener only? | Not answered by the brief. Not built yet. | Open | Medium |
+| Nov 24 | Open: where the opener appears for a team without a Slack channel per meeting. Proposal: a DM to each attendee plus the meeting panel. | Not answered by the brief. | Open | Medium |

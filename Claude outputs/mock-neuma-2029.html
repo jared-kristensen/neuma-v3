@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neuma 2029 · The full vision</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: Inter, system-ui, sans-serif; background:#f8fafc; color:#0f172a; }
+  .frame { background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden; max-width:1320px; }
+  .side { width:210px; border-right:1px solid #e2e8f0; background:#fafbfc; padding:22px 14px; flex-shrink:0; }
+  .nl { font-size:13px; padding:5px 9px; border-radius:6px; color:#334155; display:flex; justify-content:space-between; }
+  .nl.on { background:#fff; border:1px solid #e2e8f0; color:#0f172a; font-weight:500; }
+  .nl i { font-style:normal; font-size:11px; color:#94a3b8; }
+  .ngrp { font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:#94a3b8; font-family:ui-monospace,monospace; padding:14px 9px 4px; }
+  .mk { width:18px; height:18px; background:linear-gradient(135deg,#FF7A4D,#F59DA6 45%,#C5A6E8); clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,55% 15%,55% 45%,85% 45%,85% 15%,55% 15%); }
+  .me { border-radius:9px; background:linear-gradient(135deg,#FF7A4D,#F59DA6 50%,#C5A6E8); flex-shrink:0; }
+  .lab { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#94a3b8; font-family:ui-monospace,monospace; }
+  .b { font-size:13px; padding:7px 14px; border-radius:9px; border:1px solid #e2e8f0; background:#fff; white-space:nowrap; }
+  .bs { font-size:12px; padding:4px 10px; border-radius:8px; }
+  .bp { background:#0f172a; color:#fff; border-color:#0f172a; }
+  .chip { font-size:11.5px; padding:2px 8px; border-radius:99px; border:1px solid #e2e8f0; background:#fff; color:#475569; white-space:nowrap; }
+  .box { border:1px solid #e2e8f0; border-radius:12px; background:#fff; }
+  .t { font-size:14px; font-weight:600; }
+  .m { font-size:12.5px; color:#64748b; line-height:1.45; }
+  .ok { color:#059669; } .warn { color:#b45309; } .bad { color:#dc2626; } .cob { color:#4a5bff; }
+  .dot { width:7px; height:7px; border-radius:9px; display:inline-block; flex-shrink:0; }
+  .av { width:24px; height:24px; border-radius:99px; background:#e2e8f0; color:#334155; font-size:10.5px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .ag { width:24px; height:24px; border-radius:7px; background:#eef1ff; color:#4a5bff; font-size:10.5px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .bar { height:6px; border-radius:9px; background:#f1f5f9; overflow:hidden; }
+  .bar span { display:block; height:100%; border-radius:9px; }
+  .grad span { background:linear-gradient(90deg,#FF7A4D,#C5A6E8); }
+  .src { color:#64748b; text-decoration:underline; text-decoration-color:#cbd5e1; text-underline-offset:3px; }
+  .note { font-size:12.5px; color:#475569; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; padding:10px 12px; }
+  .opt { border:1px solid #e2e8f0; border-radius:12px; padding:16px; background:#fff; }
+  .opt.rec { border:1.5px solid #4a5bff; box-shadow:0 0 0 4px #eef1ff; }
+  .kv { display:flex; justify-content:space-between; font-size:12.5px; padding:3px 0; }
+  .kv span:first-child { color:#64748b; }
+  .ask { border:1px solid #e2e8f0; border-radius:12px; display:flex; align-items:center; gap:10px; padding:10px 14px; }
+  .node { border:1px solid #e2e8f0; border-radius:10px; background:#fff; padding:10px 12px; }
+  .lvl { font-size:11px; padding:2px 7px; border-radius:6px; font-weight:500; }
+  .l0 { background:#f1f5f9; color:#64748b; } .l1 { background:#fef3c7; color:#92400e; } .l2 { background:#dbeafe; color:#1e40af; } .l3 { background:#0f172a; color:#fff; }
+</style>
+</head>
+<body class="p-8 space-y-14">
+
+<div class="max-w-[1320px]">
+  <div class="lab">Vision mock · Neuma, November 2029</div>
+  <h1 class="text-[26px] font-semibold mt-1">The company runs itself. People decide what it runs toward.</h1>
+  <p class="text-[13.5px] text-slate-500 mt-2 max-w-[960px]">Three years on, if the full vision lands. Neuma holds the company graph: every person, agent, account, meeting, decision and commitment. It runs the operating cadence, manages the daily loop for people and agents, and brings humans only the calls that need judgment. Sample company: Halcyon, 58 people and 212 agents, $41M ARR.</p>
+  <div class="grid grid-cols-5 gap-3 mt-6">
+    <div class="box p-3"><div class="text-[12px] font-semibold">1 · Company</div><div class="m mt-0.5">The CEO's view of the truth</div></div>
+    <div class="box p-3"><div class="text-[12px] font-semibold">2 · Decision room</div><div class="m mt-0.5">The bets only a human makes</div></div>
+    <div class="box p-3"><div class="text-[12px] font-semibold">3 · Organisation</div><div class="m mt-0.5">People and agents, one org</div></div>
+    <div class="box p-3"><div class="text-[12px] font-semibold">4 · My work</div><div class="m mt-0.5">Neuma as every employee's manager</div></div>
+    <div class="box p-3"><div class="text-[12px] font-semibold">5 · Charter</div><div class="m mt-0.5">What Neuma may decide</div></div>
+  </div>
+</div>
+
+<!-- shared sidebar builder is inline per frame to keep the file standalone -->
+
+<!-- ================= 1 · COMPANY ================= -->
+<section>
+  <div class="mb-3"><div class="text-[16px] font-semibold">1 · Company</div><div class="text-[13px] text-slate-500 mt-0.5">Home for the CEO. One question answered first: are we on track, and what needs me? Everything Neuma handled overnight is one line, not a feed.</div></div>
+  <div class="frame flex">
+    <div class="side">
+      <div class="flex items-center gap-2 px-2 mb-5"><span class="mk"></span><span class="font-semibold text-[15px]">neuma</span></div>
+      <div class="space-y-0.5">
+        <div class="nl on">Company</div><div class="nl">Decisions <i>2</i></div><div class="nl">My work</div>
+        <div class="ngrp">Graph</div>
+        <div class="nl">Organisation</div><div class="nl">Accounts</div><div class="nl">Meetings</div><div class="nl">Goals</div>
+        <div class="ngrp">Govern</div>
+        <div class="nl">Charter</div><div class="nl">Audit</div><div class="nl">Settings</div>
+      </div>
+    </div>
+    <div class="flex-1 px-9 py-8">
+      <div class="flex items-start justify-between">
+        <div><div class="m">Tuesday, Nov 27, 2029</div><div class="text-[24px] font-semibold mt-0.5">Good morning, Jared.</div></div>
+        <div class="flex gap-2"><button class="b">Board view</button><button class="b bp">Ask the company</button></div>
+      </div>
+
+      <div class="box mt-5 p-5 flex gap-4 items-start" style="background:linear-gradient(180deg,#fff,#fbfaff)">
+        <div class="me w-9 h-9"></div>
+        <div class="flex-1">
+          <div class="text-[17px] leading-[1.55]">Q4 is on track at 94% of plan. Two things need you today: the APAC expansion call, which is due to the board Friday, and Northwind, a top-10 account showing the same signals AFC showed in 2026. Overnight I closed 211 commitments, ran 14 meetings' agendas and moved 3 engineers onto the billing incident.</div>
+          <div class="flex gap-2 mt-3"><span class="chip">Handled overnight · 1,284 actions</span><span class="chip">Reopened by people · 6</span><span class="chip">Escalated to leads · 9</span></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-5 mt-5">
+        <div class="col-span-2 space-y-5">
+          <div class="box p-5">
+            <div class="flex items-center justify-between"><div class="t">Company goals</div><span class="src text-[12px]">All goals</span></div>
+            <div class="mt-4 space-y-4">
+              <div><div class="flex justify-between text-[13px]"><span>$48M ARR by June 2030</span><span class="text-slate-500">$41.2M · <span class="ok">on track</span></span></div><div class="bar grad mt-1.5"><span style="width:86%"></span></div></div>
+              <div><div class="flex justify-between text-[13px]"><span>Net revenue retention above 120%</span><span class="text-slate-500">117% · <span class="warn">at risk</span></span></div><div class="bar grad mt-1.5"><span style="width:72%"></span></div><div class="text-[12px] text-slate-500 mt-1">Driven by 3 accounts. Northwind is the largest.</div></div>
+              <div><div class="flex justify-between text-[13px]"><span>Launch Halcyon Payments in 2 markets</span><span class="text-slate-500">1 of 2 · <span class="ok">on track</span></span></div><div class="bar grad mt-1.5"><span style="width:55%"></span></div></div>
+            </div>
+          </div>
+
+          <div class="box p-5">
+            <div class="flex items-center justify-between"><div class="t">Needs you</div><span class="text-[12px] text-slate-400">Only what I can't or shouldn't decide</span></div>
+            <div class="mt-3 divide-y divide-slate-100">
+              <div class="py-3 flex gap-3"><span class="dot mt-1.5" style="background:#4a5bff"></span><div class="flex-1"><div class="text-[13.5px] font-medium">Decide: enter APAC in Q2 or wait for Series C</div><div class="m">Irreversible. Three options prepared with scenarios. 4 leaders have weighed in.</div></div><button class="b bp bs">Open decision</button></div>
+              <div class="py-3 flex gap-3"><span class="dot mt-1.5" style="background:#dc2626"></span><div class="flex-1"><div class="text-[13.5px] font-medium">Northwind is likely to churn in 60 days ($1.4M ARR)</div><div class="m">Their COO stopped attending QBRs. Support tone down 3 months running. CS lead knows, the account exec doesn't. A call from you is the move I'd make.</div></div><button class="b bs">Draft outreach</button></div>
+              <div class="py-3 flex gap-3"><span class="dot mt-1.5" style="background:#f59e0b"></span><div class="flex-1"><div class="text-[13.5px] font-medium">Approve: VP Engineering offer to Lena Ortiz</div><div class="m">Final round done. Panel unanimous. Offer at the top of band.</div></div><button class="b bs">Review</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-5">
+          <div class="box p-5">
+            <div class="t">Patterns this week</div>
+            <div class="mt-3 space-y-3 text-[13px]">
+              <div><div>Enterprise deals stall at security review, 11 days on average. Up from 6.</div><div class="text-[12px] text-slate-400 mt-0.5">Across 9 deals · 4 teams</div></div>
+              <div><div>Product and Sales made opposite commitments on SSO to two customers.</div><div class="text-[12px] text-slate-400 mt-0.5">Conflict · flagged to both leads</div></div>
+              <div><div>Payments team is the most overloaded team for the third week.</div><div class="text-[12px] text-slate-400 mt-0.5">Proposed: move 2 agents from Growth</div></div>
+            </div>
+          </div>
+          <div class="box p-5">
+            <div class="t">Workforce</div>
+            <div class="grid grid-cols-2 gap-3 mt-3">
+              <div><div class="text-[22px] font-semibold">58</div><div class="m">People</div></div>
+              <div><div class="text-[22px] font-semibold cob">212</div><div class="m">Agents</div></div>
+              <div><div class="text-[22px] font-semibold">$710K</div><div class="m">ARR per person</div></div>
+              <div><div class="text-[22px] font-semibold">96%</div><div class="m">Commitments kept</div></div>
+            </div>
+          </div>
+          <div class="note">Decision record: 4,812 decisions with their reasons, owners and outcomes since 2027. Every agent reads from it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 · DECISION ROOM ================= -->
+<section>
+  <div class="mb-3"><div class="text-[16px] font-semibold">2 · Decision room</div><div class="text-[13px] text-slate-500 mt-0.5">Neuma's job is to frame the bet. The human's job is to choose it. Options, scenarios and evidence come from the graph. Every claim cites its source. The choice and the reasons go into the decision record.</div></div>
+  <div class="frame flex">
+    <div class="side">
+      <div class="flex items-center gap-2 px-2 mb-5"><span class="mk"></span><span class="font-semibold text-[15px]">neuma</span></div>
+      <div class="space-y-0.5">
+        <div class="nl">Company</div><div class="nl on">Decisions <i>2</i></div><div class="nl">My work</div>
+        <div class="ngrp">Graph</div>
+        <div class="nl">Organisation</div><div class="nl">Accounts</div><div class="nl">Meetings</div><div class="nl">Goals</div>
+        <div class="ngrp">Govern</div>
+        <div class="nl">Charter</div><div class="nl">Audit</div><div class="nl">Settings</div>
+      </div>
+    </div>
+    <div class="flex-1 px-9 py-8">
+      <div class="flex items-center gap-2"><span class="chip">Irreversible</span><span class="chip">Board Friday</span><span class="chip">Owner: Jared</span></div>
+      <div class="text-[24px] font-semibold mt-2">Enter APAC in Q2, or wait for Series C?</div>
+      <div class="m mt-1 max-w-[860px]">Raised by Priya (Growth) on Oct 30. Neuma gathered 41 sources: 23 customer calls, 3 leadership syncs, the finance model, 6 competitor moves and 9 past decisions on expansion.</div>
+
+      <div class="grid grid-cols-3 gap-4 mt-6">
+        <div class="opt">
+          <div class="flex justify-between items-center"><div class="t">A · Enter Q2</div><span class="chip">Priya</span></div>
+          <div class="m mt-1.5">Singapore hub, 4 hires, 30 agents localised.</div>
+          <div class="mt-3"><div class="kv"><span>ARR by Dec 2030</span><span>$61M</span></div><div class="kv"><span>Runway</span><span class="warn">14 months</span></div><div class="kv"><span>Confidence</span><span>Medium</span></div></div>
+          <div class="text-[12.5px] text-slate-600 mt-3">Two competitors launch in APAC in H2. 31 inbound APAC leads this quarter.</div>
+        </div>
+        <div class="opt rec">
+          <div class="flex justify-between items-center"><div class="t">B · Partner-led pilot</div><span class="chip" style="color:#4a5bff;border-color:#bcc7ff;background:#eef1ff">Neuma's pick</span></div>
+          <div class="m mt-1.5">One reseller, no hires, 10 agents. Decide on a full launch in Q4.</div>
+          <div class="mt-3"><div class="kv"><span>ARR by Dec 2030</span><span>$55M</span></div><div class="kv"><span>Runway</span><span class="ok">22 months</span></div><div class="kv"><span>Confidence</span><span>High</span></div></div>
+          <div class="text-[12.5px] text-slate-600 mt-3">Keeps the option open. Matches what worked in the 2028 UK launch.</div>
+        </div>
+        <div class="opt">
+          <div class="flex justify-between items-center"><div class="t">C · Wait for Series C</div><span class="chip">Marcus</span></div>
+          <div class="m mt-1.5">No APAC spend until the round closes, likely Q3.</div>
+          <div class="mt-3"><div class="kv"><span>ARR by Dec 2030</span><span>$51M</span></div><div class="kv"><span>Runway</span><span class="ok">26 months</span></div><div class="kv"><span>Confidence</span><span>High</span></div></div>
+          <div class="text-[12.5px] text-slate-600 mt-3">Lowest risk. Cedes 6 to 9 months to competitors.</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-5 mt-5">
+        <div class="box p-5">
+          <div class="t">What the evidence says</div>
+          <ul class="mt-3 space-y-2.5 text-[13px] text-slate-700">
+            <li class="flex gap-2"><span class="ok">+</span><span>APAC prospects cite data residency as the blocker in 14 of 23 calls. A reseller with local hosting removes it. <span class="src">14 calls</span></span></li>
+            <li class="flex gap-2"><span class="ok">+</span><span>The 2028 UK partner pilot hit 2.1x its target before the full launch. <span class="src">Decision #3,104</span></span></li>
+            <li class="flex gap-2"><span class="bad">−</span><span>Payments team is at capacity. Option A needs 2 of its engineers in Q2. <span class="src">Organisation</span></span></li>
+            <li class="flex gap-2"><span class="bad">−</span><span>Marcus (CFO) flagged in two leadership syncs that the board wants 18+ months runway. <span class="src">Leadership sync</span></span></li>
+          </ul>
+        </div>
+        <div class="box p-5">
+          <div class="t">Where your leaders stand</div>
+          <div class="mt-3 space-y-2.5 text-[13px]">
+            <div class="flex items-center gap-2.5"><span class="av">PS</span><span class="flex-1">Priya · Growth</span><span class="chip">A</span></div>
+            <div class="flex items-center gap-2.5"><span class="av">MW</span><span class="flex-1">Marcus · Finance</span><span class="chip">C, B acceptable</span></div>
+            <div class="flex items-center gap-2.5"><span class="av">SM</span><span class="flex-1">Sarah · Sales</span><span class="chip">B</span></div>
+            <div class="flex items-center gap-2.5"><span class="av">DO</span><span class="flex-1">Dev · Product</span><span class="chip">B</span></div>
+          </div>
+          <div class="note mt-4">Disagreement is real. A and C are both defensible. I'd pick B because it's the only option you can reverse in Q4.</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 mt-6">
+        <button class="b bp">Choose B</button><button class="b">Choose A</button><button class="b">Choose C</button><button class="b">Ask for another option</button>
+        <span class="m ml-2">Your choice and reasons go into the decision record. Neuma then turns it into goals, owners and agent work.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 · ORGANISATION ================= -->
+<section>
+  <div class="mb-3"><div class="text-[16px] font-semibold">3 · Organisation</div><div class="text-[13px] text-slate-500 mt-0.5">One org chart for people and agents. Each team shows who leads it, how Neuma manages it, and where it is overloaded. Neuma rebalances work across teams within the limits the charter sets.</div></div>
+  <div class="frame flex">
+    <div class="side">
+      <div class="flex items-center gap-2 px-2 mb-5"><span class="mk"></span><span class="font-semibold text-[15px]">neuma</span></div>
+      <div class="space-y-0.5">
+        <div class="nl">Company</div><div class="nl">Decisions <i>2</i></div><div class="nl">My work</div>
+        <div class="ngrp">Graph</div>
+        <div class="nl on">Organisation</div><div class="nl">Accounts</div><div class="nl">Meetings</div><div class="nl">Goals</div>
+        <div class="ngrp">Govern</div>
+        <div class="nl">Charter</div><div class="nl">Audit</div><div class="nl">Settings</div>
+      </div>
+    </div>
+    <div class="flex-1 px-9 py-8">
+      <div class="flex items-start justify-between">
+        <div><div class="text-[22px] font-semibold">Organisation</div><div class="m mt-1">58 people · 212 agents · 7 teams · 3 layers</div></div>
+        <div class="flex gap-2"><button class="b">Chart</button><button class="b bp">Table</button></div>
+      </div>
+
+      <div class="flex justify-center mt-6">
+        <div class="node w-[260px] text-center"><div class="flex items-center justify-center gap-2"><span class="av">JK</span><span class="text-[13.5px] font-semibold">Jared · CEO</span></div><div class="m mt-1">7 leaders · Neuma runs the cadence</div></div>
+      </div>
+      <div class="mx-auto mt-0 h-5 w-px bg-slate-200"></div>
+      <div class="grid grid-cols-4 gap-4">
+        <div class="node">
+          <div class="flex justify-between items-center"><div class="text-[13.5px] font-semibold">Sales</div><span class="chip">Sarah M.</span></div>
+          <div class="flex items-center gap-1.5 mt-2"><span class="av">5</span><span class="ag">38</span><span class="m ml-1">people · agents</span></div>
+          <div class="mt-3"><div class="flex justify-between text-[12px] text-slate-500"><span>Load</span><span>78%</span></div><div class="bar mt-1"><span style="width:78%;background:#10b981"></span></div></div>
+          <div class="text-[12px] text-slate-600 mt-2.5">$12.4M pipeline · win rate 31%</div>
+        </div>
+        <div class="node">
+          <div class="flex justify-between items-center"><div class="text-[13.5px] font-semibold">Customer Success</div><span class="chip">Tom H.</span></div>
+          <div class="flex items-center gap-1.5 mt-2"><span class="av">6</span><span class="ag">44</span><span class="m ml-1">people · agents</span></div>
+          <div class="mt-3"><div class="flex justify-between text-[12px] text-slate-500"><span>Load</span><span>84%</span></div><div class="bar mt-1"><span style="width:84%;background:#10b981"></span></div></div>
+          <div class="text-[12px] text-slate-600 mt-2.5">212 accounts · 3 at risk</div>
+        </div>
+        <div class="node" style="border-color:#fcd34d">
+          <div class="flex justify-between items-center"><div class="text-[13.5px] font-semibold">Payments</div><span class="chip">Dev O.</span></div>
+          <div class="flex items-center gap-1.5 mt-2"><span class="av">9</span><span class="ag">27</span><span class="m ml-1">people · agents</span></div>
+          <div class="mt-3"><div class="flex justify-between text-[12px] text-slate-500"><span>Load</span><span class="warn">112%</span></div><div class="bar mt-1"><span style="width:100%;background:#f59e0b"></span></div></div>
+          <div class="text-[12px] warn mt-2.5">Overloaded 3 weeks · rebalance proposed</div>
+        </div>
+        <div class="node">
+          <div class="flex justify-between items-center"><div class="text-[13.5px] font-semibold">Growth</div><span class="chip">Priya S.</span></div>
+          <div class="flex items-center gap-1.5 mt-2"><span class="av">4</span><span class="ag">51</span><span class="m ml-1">people · agents</span></div>
+          <div class="mt-3"><div class="flex justify-between text-[12px] text-slate-500"><span>Load</span><span>61%</span></div><div class="bar mt-1"><span style="width:61%;background:#10b981"></span></div></div>
+          <div class="text-[12px] text-slate-600 mt-2.5">Spare capacity: 12 agents</div>
+        </div>
+      </div>
+      <div class="m mt-3 text-center">+ Platform, Finance and People teams</div>
+
+      <div class="grid grid-cols-2 gap-5 mt-6">
+        <div class="box p-5">
+          <div class="flex items-center justify-between"><div class="t">Proposed rebalance</div><span class="lvl l2">With approval</span></div>
+          <div class="text-[13px] text-slate-700 mt-2">Move 6 QA agents and 2 support agents from Growth to Payments for 3 weeks. Payments load drops to 91%. Growth stays under 75%.</div>
+          <div class="flex gap-2 mt-3"><button class="b bp bs">Approve</button><button class="b bs">Adjust</button><span class="m ml-1 self-center">Dev and Priya both agreed in Monday's sync</span></div>
+        </div>
+        <div class="box p-5">
+          <div class="t">How the company is managed</div>
+          <div class="mt-3 space-y-2 text-[13px]">
+            <div class="kv"><span>Status meetings</span><span>0 · replaced by snapshots</span></div>
+            <div class="kv"><span>Recurring meetings run by Neuma</span><span>41 of 44</span></div>
+            <div class="kv"><span>People per human lead</span><span>8.3</span></div>
+            <div class="kv"><span>Agents managed by Neuma directly</span><span>187 of 212</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4 · MY WORK ================= -->
+<section>
+  <div class="mb-3"><div class="text-[16px] font-semibold">4 · My work</div><div class="text-[13px] text-slate-500 mt-0.5">What Ana, an account executive two years in, sees every morning. Neuma is her day-to-day manager: priorities tied to company goals, her agents' work to review, coaching on her own calls, and a path to promotion. The coaching is hers alone.</div></div>
+  <div class="frame flex">
+    <div class="side">
+      <div class="flex items-center gap-2 px-2 mb-5"><span class="mk"></span><span class="font-semibold text-[15px]">neuma</span></div>
+      <div class="space-y-0.5">
+        <div class="nl on">My work</div><div class="nl">My agents <i>6</i></div><div class="nl">My growth</div>
+        <div class="ngrp">Graph</div>
+        <div class="nl">Accounts</div><div class="nl">Meetings</div><div class="nl">People</div>
+      </div>
+    </div>
+    <div class="flex-1 px-9 py-8">
+      <div class="flex gap-6">
+        <div class="flex-1">
+          <div class="m">Tuesday, Nov 27</div>
+          <div class="text-[22px] font-semibold mt-0.5">Three things today, Ana.</div>
+
+          <div class="mt-5 space-y-3">
+            <div class="box p-4 flex gap-4">
+              <div class="text-[20px] font-semibold text-slate-300 w-5">1</div>
+              <div class="flex-1"><div class="text-[14px] font-medium">Globex pricing call at 11:00. This is the one that moves your quarter.</div><div class="m mt-1">Their CFO joins for the first time. Last call, she pushed on implementation cost. The brief has the two answers that closed Initech.</div><div class="flex gap-2 mt-2.5"><button class="b bp bs">Open brief</button><span class="chip self-center">Company goal: $48M ARR</span></div></div>
+            </div>
+            <div class="box p-4 flex gap-4">
+              <div class="text-[20px] font-semibold text-slate-300 w-5">2</div>
+              <div class="flex-1"><div class="text-[14px] font-medium">Review 4 proposals your agents drafted overnight</div><div class="m mt-1">Three are routine. One, for Umbra, departs from standard terms. Look at that one first.</div><div class="flex gap-2 mt-2.5"><button class="b bs">Review</button></div></div>
+            </div>
+            <div class="box p-4 flex gap-4">
+              <div class="text-[20px] font-semibold text-slate-300 w-5">3</div>
+              <div class="flex-1"><div class="text-[14px] font-medium">You told Raj you'd send him the Umbra contacts by today</div><div class="m mt-1">From Thursday's standup. I've drafted the email with the four contacts.</div><div class="flex gap-2 mt-2.5"><button class="b bs">Send</button><button class="b bs">Edit</button></div></div>
+            </div>
+          </div>
+
+          <div class="m mt-5">Handled for you: 12 follow-ups sent, 3 meetings booked, CRM updated from yesterday's 4 calls.</div>
+
+          <div class="ask mt-6"><span class="me w-6 h-6"></span><span class="text-[14px] text-slate-400 flex-1">Ask Neuma, or hand it something to do…</span></div>
+        </div>
+
+        <div class="w-[340px] space-y-4">
+          <div class="box p-4">
+            <div class="flex items-center justify-between"><div class="t flex items-center gap-2">Coaching <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><span class="text-[11.5px] text-slate-400">Only you see this</span></div>
+            <div class="text-[13px] text-slate-700 mt-2.5">On yesterday's Umbra call you answered the pricing objection before they finished asking. They raised it again 10 minutes later. Let them finish, then ask what's driving it.</div>
+            <div class="text-[12px] text-slate-500 mt-2">Your discovery calls run 40% shorter than the team's best closers.</div>
+          </div>
+          <div class="box p-4">
+            <div class="t">Path to Senior AE</div>
+            <div class="mt-3 space-y-2.5 text-[13px]">
+              <div><div class="flex justify-between"><span>Quota attainment, 2 quarters</span><span class="ok">108%</span></div><div class="bar mt-1"><span style="width:100%;background:#10b981"></span></div></div>
+              <div><div class="flex justify-between"><span>Lead a $250K+ deal</span><span>Globex</span></div><div class="bar mt-1"><span style="width:70%;background:#10b981"></span></div></div>
+              <div><div class="flex justify-between"><span>Mentor a new AE</span><span class="text-slate-400">Not started</span></div><div class="bar mt-1"><span style="width:0%"></span></div></div>
+            </div>
+            <div class="m mt-3">Sarah reviews this with you on Dec 9. She sees progress, not the coaching.</div>
+          </div>
+          <div class="box p-4">
+            <div class="t">My agents</div>
+            <div class="mt-2.5 space-y-2 text-[13px]">
+              <div class="flex items-center gap-2"><span class="ag">PR</span><span class="flex-1">Proposals</span><span class="text-slate-400 text-[12px]">4 to review</span></div>
+              <div class="flex items-center gap-2"><span class="ag">RS</span><span class="flex-1">Research</span><span class="text-slate-400 text-[12px]">Idle</span></div>
+              <div class="flex items-center gap-2"><span class="ag">FU</span><span class="flex-1">Follow-ups</span><span class="text-slate-400 text-[12px]">12 sent</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 · CHARTER ================= -->
+<section>
+  <div class="mb-3"><div class="text-[16px] font-semibold">5 · Charter</div><div class="text-[13px] text-slate-500 mt-0.5">The company's written rules for its AI manager, set by the CEO and board. What Neuma decides alone, what it decides with a human, and what it never decides. Every rule shows its track record, so trust moves up on evidence.</div></div>
+  <div class="frame flex">
+    <div class="side">
+      <div class="flex items-center gap-2 px-2 mb-5"><span class="mk"></span><span class="font-semibold text-[15px]">neuma</span></div>
+      <div class="space-y-0.5">
+        <div class="nl">Company</div><div class="nl">Decisions <i>2</i></div><div class="nl">My work</div>
+        <div class="ngrp">Graph</div>
+        <div class="nl">Organisation</div><div class="nl">Accounts</div><div class="nl">Meetings</div><div class="nl">Goals</div>
+        <div class="ngrp">Govern</div>
+        <div class="nl on">Charter</div><div class="nl">Audit</div><div class="nl">Settings</div>
+      </div>
+    </div>
+    <div class="flex-1 px-9 py-8">
+      <div class="flex items-start justify-between">
+        <div><div class="text-[22px] font-semibold">Charter</div><div class="m mt-1">Version 14 · approved by the board Sep 2029 · 38 rules</div></div>
+        <div class="flex gap-2"><button class="b">History</button><button class="b bp">Propose a change</button></div>
+      </div>
+
+      <div class="flex gap-2 mt-5 text-[12px]"><span class="lvl l0">Observe</span><span class="lvl l1">Suggest</span><span class="lvl l2">With approval</span><span class="lvl l3">Act</span><span class="lvl" style="background:#fef2f2;color:#b91c1c">Never</span></div>
+
+      <div class="grid grid-cols-3 gap-5 mt-4">
+        <div class="col-span-2 box">
+          <div class="px-5 py-3 flex text-[11.5px] text-slate-400 border-b border-slate-100"><div class="flex-1">Rule</div><div class="w-[120px]">Level</div><div class="w-[110px] text-right">Track record</div></div>
+          <div class="divide-y divide-slate-100 text-[13px]">
+            <div class="px-5 py-3 flex items-center"><div class="flex-1"><div class="font-medium">Run the operating cadence</div><div class="m">Agendas, snapshots, follow-ups, closing actions</div></div><div class="w-[120px]"><span class="lvl l3">Act</span></div><div class="w-[110px] text-right ok">99.1% right</div></div>
+            <div class="px-5 py-3 flex items-center"><div class="flex-1"><div class="font-medium">Assign and rebalance agent work</div><div class="m">Within a team's budget</div></div><div class="w-[120px]"><span class="lvl l3">Act</span></div><div class="w-[110px] text-right ok">98.4% right</div></div>
+            <div class="px-5 py-3 flex items-center"><div class="flex-1"><div class="font-medium">Move agents between teams</div><div class="m">Up to 10% of a team's agents</div></div><div class="w-[120px]"><span class="lvl l2">With approval</span></div><div class="w-[110px] text-right ok">94% approved</div></div>
+            <div class="px-5 py-3 flex items-center"><div class="flex-1"><div class="font-medium">Reassign work between people</div><div class="m">Both people and their leads are told</div></div><div class="w-[120px]"><span class="lvl l2">With approval</span></div><div class="w-[110px] text-right ok">89% approved</div></div>
+            <div class="px-5 py-3 flex items-center"><div class="flex-1"><div class="font-medium">Spend</div><div class="m">Under $5K, within budget</div></div><div class="w-[120px]"><span class="lvl l3">Act</span></div><div class="w-[110px] text-right ok">$212K this year</div></div>
+            <div class="px-5 py-3 flex items-center"><div class="flex-1"><div class="font-medium">Recommend pay and promotions</div><div class="m">Evidence pack to the lead and People team</div></div><div class="w-[120px]"><span class="lvl l1">Suggest</span></div><div class="w-[110px] text-right text-slate-500">31 this cycle</div></div>
+            <div class="px-5 py-3 flex items-center"><div class="flex-1"><div class="font-medium">Strategy, pricing, market entry</div><div class="m">Neuma frames options. A named human decides.</div></div><div class="w-[120px]"><span class="lvl l1">Suggest</span></div><div class="w-[110px] text-right text-slate-500">12 decisions</div></div>
+            <div class="px-5 py-3 flex items-center bg-red-50/40"><div class="flex-1"><div class="font-medium">Hire, fire or discipline a person</div><div class="m">Always a human decision and a human conversation</div></div><div class="w-[120px]"><span class="lvl" style="background:#fef2f2;color:#b91c1c">Never</span></div><div class="w-[110px] text-right text-slate-500">Locked</div></div>
+            <div class="px-5 py-3 flex items-center bg-red-50/40"><div class="flex-1"><div class="font-medium">Share a person's coaching</div><div class="m">With anyone, including their lead</div></div><div class="w-[120px]"><span class="lvl" style="background:#fef2f2;color:#b91c1c">Never</span></div><div class="w-[110px] text-right text-slate-500">Locked</div></div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="box p-4">
+            <div class="t">Proposed by Neuma</div>
+            <div class="text-[13px] text-slate-700 mt-2">Move "Reassign work between people" to Act for moves under 2 days of work. 412 such moves approved in 6 months. 3 reversed.</div>
+            <div class="flex gap-2 mt-3"><button class="b bp bs">Send to board</button><button class="b bs">Dismiss</button></div>
+          </div>
+          <div class="box p-4">
+            <div class="t">Accountability</div>
+            <div class="mt-2.5 space-y-2 text-[13px]">
+              <div class="kv"><span>Charter owner</span><span>Jared</span></div>
+              <div class="kv"><span>Reviewed by</span><span>Board, quarterly</span></div>
+              <div class="kv"><span>Every action logged</span><span>Yes · 1.9M this year</span></div>
+              <div class="kv"><span>EU AI Act</span><span class="ok">Compliant</span></div>
+            </div>
+          </div>
+          <div class="note">A named human owns every rule. If Neuma gets one wrong, that person answers for it, and the rule drops a level until it earns trust back.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

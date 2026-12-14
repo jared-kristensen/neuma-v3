@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1440" />
+<title>Neuma · Commitment check-ins</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="shared/tailwind-config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Geist:wght@500;600&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/neuma.css">
+<style>
+  /* ── Slack chrome (drawn as Slack, Neuma only as the app) ── */
+  #acc .sk { font-family:'Lato', -apple-system, 'Segoe UI', sans-serif; color:#1d1c1d; background:#fff; }
+  #acc .sk-phone { width:375px; height:760px; border-radius:36px; border:10px solid #0f172a; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 24px 60px -24px rgba(15,23,42,.45); }
+  #acc .sk-desk { width:720px; border:1px solid #e2e8f0; border-radius:10px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 18px 50px -28px rgba(15,23,42,.35); }
+  #acc .sk-status { height:34px; display:flex; align-items:center; justify-content:space-between; padding:0 22px; font-size:13px; font-weight:700; }
+  #acc .sk-head { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid #e8e8e8; }
+  #acc .sk-head .t { font-weight:900; font-size:16px; }
+  #acc .sk-head .s { font-size:12px; color:#616061; }
+  #acc .sk-body { flex:1; overflow-y:auto; padding:8px 0 14px; }
+  #acc .sk-day { display:flex; align-items:center; gap:10px; margin:10px 16px 4px; font-size:12px; font-weight:700; color:#616061; }
+  #acc .sk-day::before, #acc .sk-day::after { content:''; flex:1; height:1px; background:#e8e8e8; }
+  #acc .sk-msg { display:flex; gap:10px; padding:8px 16px; }
+  #acc .sk-av { width:36px; height:36px; border-radius:8px; background:#fff; border:1px solid #ececec; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  #acc .sk-name { font-weight:900; font-size:15px; }
+  #acc .sk-app { font-size:10px; font-weight:700; color:#616061; background:#e8e8e8; border-radius:3px; padding:1px 4px; margin-left:4px; vertical-align:2px; }
+  #acc .sk-time { font-size:12px; color:#616061; margin-left:6px; }
+  #acc .sk-text { font-size:15px; line-height:1.46; margin-top:2px; }
+  #acc .sk-link { color:#1264a3; }
+  #acc .sk-link:hover { text-decoration:underline; }
+  #acc .sk-ctx { font-size:12.5px; color:#616061; line-height:1.4; }
+  #acc .sk-btn { font-family:inherit; font-size:13px; font-weight:700; color:#1d1c1d; background:#fff; border:1px solid rgba(29,28,29,.3); border-radius:4px; height:28px; padding:0 11px; white-space:nowrap; }
+  #acc .sk-btn:hover { background:#f8f8f8; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  #acc .sk-m .sk-btn { padding:0 2px; font-size:12.5px; width:100%; }
+  #acc .sk-btn.on { background:#e8f5fa; border-color:#1264a3; color:#1264a3; }
+  #acc .sk-ovf { width:28px; height:28px; border-radius:4px; border:1px solid rgba(29,28,29,.3); display:inline-flex; align-items:center; justify-content:center; color:#616061; background:#fff; flex-shrink:0; }
+  #acc .sk-ovf:hover { background:#f8f8f8; }
+  #acc .sk-menu { position:absolute; right:0; top:32px; z-index:30; width:200px; background:#fff; border:1px solid #ddd; border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,.15); padding:6px 0; font-size:14px; }
+  #acc .sk-menu button { display:block; width:100%; text-align:left; padding:6px 16px; }
+  #acc .sk-menu button:hover { background:#1264a3; color:#fff; }
+  #acc .sk-row { position:relative; padding:10px 0; border-top:1px solid #f0f0f0; }
+  #acc .sk-row:first-child { border-top:0; }
+  #acc .sk-input { width:100%; font-family:inherit; font-size:14px; border:1px solid rgba(29,28,29,.3); border-radius:4px; padding:6px 10px; outline:none; }
+  #acc .sk-input:focus { border-color:#1264a3; box-shadow:0 0 0 3px rgba(18,100,163,.15); }
+  #acc .sk-compose { margin:0 12px 12px; border:1px solid #c9c9c9; border-radius:8px; padding:9px 12px; font-size:14px; color:#868686; }
+  /* status marks: no red, neutral for At risk / Blocked */
+  #acc .st { display:inline-flex; align-items:center; gap:5px; font-weight:700; }
+  #acc .st i { width:8px; height:8px; border-radius:50%; display:inline-block; flex-shrink:0; }
+  #acc .st-done i { background:#2f855a; }
+  #acc .st-track i { background:#1264a3; }
+  #acc .st-risk i { background:transparent; border:2px solid #57534e; width:9px; height:9px; }
+  #acc .st-block i { background:#57534e; border-radius:2px; }
+  #acc .sep { color:#9a9a9a; }
+  #acc .st-none { color:#616061; font-weight:400; font-style:italic; }
+  #acc .tag { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; color:#454245; background:#f4ede4; border-radius:4px; padding:1px 6px; }
+  #acc .sk-section-t { font-size:13px; font-weight:900; color:#1d1c1d; margin:12px 0 2px; }
+  #acc .sk-fold { display:flex; align-items:center; gap:6px; font-size:14px; color:#1264a3; padding:6px 0; }
+  #acc .sk-fold svg { transition:transform .15s; }
+  #acc .sk-fold.open svg { transform:rotate(90deg); }
+  /* Neuma meeting panel (Neuma design system) */
+  #acc .np { width:380px; border:1px solid #e2e8f0; border-radius:14px; background:#fff; overflow:hidden; box-shadow:0 18px 50px -28px rgba(15,23,42,.35); font-family:'Inter',sans-serif; }
+  #acc .np-row { padding:12px 16px; border-top:1px solid #f1f5f9; }
+  #acc .np .tag { background:#f1f5f9; color:#334155; font-weight:500; }
+  #acc .fr-label { font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:#94a3b8; margin-bottom:10px; }
+  #acc .idx a { display:flex; gap:12px; padding:9px 0; border-top:1px solid #f1f5f9; font-size:13.5px; }
+  #acc .idx a:first-child { border-top:0; }
+</style>
+</head>
+<body class="antialiased">
+<script>document.write('<scr'+'ipt src="shared/nav.js?t='+Date.now()+'"></scr'+'ipt>')</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pc-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF7A4D"/><stop offset="45%" stop-color="#F59DA6"/><stop offset="100%" stop-color="#C5A6E8"/></linearGradient></defs></svg>
+
+<div id="acc">
+
+<!-- ═════════════════════  SCREEN 19 · INDEX  ═════════════════════ -->
+<section class="mb max-w-[1440px] mx-auto px-8 pt-12 pb-6">
+  <div class="flex items-end justify-between mb-4 gap-8">
+    <div class="shrink-0">
+      <div class="eyebrow">Screen 19</div>
+      <h2 class="text-[22px] font-semibold tracking-tight mt-1">Commitment check-ins · Feature idea</h2>
+    </div>
+    <div class="text-sm text-slate-500 max-w-[860px] text-right">Before each one-to-one, standup and leadership meeting, Neuma asks each person where their commitments stand, opens the meeting with a summary, and records the new commitments afterwards. The manager stops being the one who chases. Nobody types anything in. The test for every screen: would a team member feel helped or policed? Northwind, 220 people, is the sample company throughout.</div>
+  </div>
+  <div class="grid grid-cols-[1fr_340px] gap-6">
+    <div class="rounded-2xl border border-slate-200 bg-white p-6">
+      <div class="eyebrow mb-3">The nine screens · build order</div>
+      <div class="idx">
+        <a href="#s-checkin"><span class="w-12 font-mono text-[11px] text-slate-400 pt-0.5">19.1</span><span class="flex-1"><span class="font-medium text-slate-900">Check-in message</span><span class="text-slate-500"> · Slack DM. One tap per commitment.</span></span><span class="text-[12px] font-medium text-emerald-700">Built</span></a>
+        <a><span class="w-12 font-mono text-[11px] text-slate-400 pt-0.5">19.2</span><span class="flex-1"><span class="font-medium text-slate-900">Check-in with a mismatch</span><span class="text-slate-500"> · Slack DM. One calm line, in private.</span></span><span class="text-[12px] text-slate-400">Next</span></a>
+        <a><span class="w-12 font-mono text-[11px] text-slate-400 pt-0.5">19.3</span><span class="flex-1"><span class="font-medium text-slate-900">Meeting opener, standup</span><span class="text-slate-500"> · Slack channel. Blocked first.</span></span><span class="text-[12px] text-slate-400">Next</span></a>
+        <a href="#s-opener"><span class="w-12 font-mono text-[11px] text-slate-400 pt-0.5">19.4</span><span class="flex-1"><span class="font-medium text-slate-900">Meeting opener, leadership</span><span class="text-slate-500"> · Slack channel and meeting panel. Names the teams waiting.</span></span><span class="text-[12px] font-medium text-emerald-700">Built</span></a>
+        <a><span class="w-12 font-mono text-[11px] text-slate-400 pt-0.5">19.5</span><span class="flex-1"><span class="font-medium text-slate-900">Meeting opener, one-to-one</span><span class="text-slate-500"> · Private group of two. Both sides.</span></span><span class="text-[12px] text-slate-400">Next</span></a>
+        <a><span class="w-12 font-mono text-[11px] text-slate-400 pt-0.5">19.6</span><span class="flex-1"><span class="font-medium text-slate-900">Commitments view</span><span class="text-slate-500"> · Web app, inside a meeting's page. The history.</span></span><span class="text-[12px] text-slate-400">Next</span></a>
+        <a><span class="w-12 font-mono text-[11px] text-slate-400 pt-0.5">19.7</span><span class="flex-1"><span class="font-medium text-slate-900">After the meeting</span><span class="text-slate-500"> · Slack DM. Confirm what Neuma recorded.</span></span><span class="text-[12px] text-slate-400">Next</span></a>
+        <a><span class="w-12 font-mono text-[11px] text-slate-400 pt-0.5">19.8</span><span class="flex-1"><span class="font-medium text-slate-900">First run</span><span class="text-slate-500"> · Web app and Slack. "I found 14 commitments."</span></span><span class="text-[12px] text-slate-400">Next</span></a>
+        <a><span class="w-12 font-mono text-[11px] text-slate-400 pt-0.5">19.9</span><span class="flex-1"><span class="font-medium text-slate-900">Settings</span><span class="text-slate-500"> · Web app. Which meetings, timing, quiet hours, pause.</span></span><span class="text-[12px] text-slate-400">Next</span></a>
+      </div>
+    </div>
+    <div class="flex flex-col gap-4">
+      <div class="rounded-2xl border border-slate-200 bg-white p-5">
+        <div class="eyebrow mb-2">Name in the product</div>
+        <p class="text-[13px] text-slate-600 leading-[1.55]">"Accountability" is the working name and reads as heavy. Two alternatives:</p>
+        <div class="mt-3 space-y-2.5 text-[13px]">
+          <div><span class="font-semibold text-slate-900">Check-ins</span><span class="text-slate-500"> · says what a person actually does: answer where things stand.</span></div>
+          <div><span class="font-semibold text-slate-900">Follow-through</span><span class="text-slate-500"> · names the outcome for the team, not the act of checking.</span></div>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-5">
+        <div class="eyebrow mb-2">Choices made for review</div>
+        <ul class="text-[12.5px] text-slate-600 leading-[1.55] space-y-1.5 list-disc pl-4">
+          <li>The check-in goes out one hour before the meeting.</li>
+          <li>Teammates see each other's status. Notes stay between the owner and the meeting's opener.</li>
+          <li>Status marks never use red. At risk is an open ring, Blocked a square, both in stone grey.</li>
+          <li>The leadership counts include "1 no answer yet", so they add up to 14.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════  SCREEN 19.1 · CHECK-IN  ═════════════════════ -->
+<section id="s-checkin" class="mb max-w-[1440px] mx-auto px-8 pt-10 pb-12">
+  <div class="flex items-end justify-between mb-5 gap-8">
+    <div class="shrink-0">
+      <div class="eyebrow">Screen 19.1</div>
+      <h2 class="text-[22px] font-semibold tracking-tight mt-1">Check-in message · Slack DM</h2>
+    </div>
+    <div class="text-sm text-slate-500 max-w-[860px] text-right">Luis gets this at 9:00, an hour before Leadership sync. One row per open commitment from that meeting: what, when, and the meeting it came from. One tap answers it. A note field appears only after a tap and is never required. ⋯ on each row has Not a commitment, which removes it and teaches Neuma. Nothing is locked: tap another answer to change it. Try it.</div>
+  </div>
+  <div class="flex items-start gap-12">
+    <div><div class="fr-label">Mobile · 375</div><div class="sk sk-phone" data-checkin="m"></div></div>
+    <div><div class="fr-label">Desktop · 720 message column</div><div class="sk sk-desk" data-checkin="d" style="height:600px"></div></div>
+  </div>
+</section>
+
+<!-- ═════════════════════  SCREEN 19.4 · LEADERSHIP OPENER  ═════════════════════ -->
+<section id="s-opener" class="mb max-w-[1440px] mx-auto px-8 pt-10 pb-16">
+  <div class="flex items-end justify-between mb-5 gap-8">
+    <div class="shrink-0">
+      <div class="eyebrow">Screen 19.4</div>
+      <h2 class="text-[22px] font-semibold tracking-tight mt-1">Meeting opener, leadership · Slack channel and meeting panel</h2>
+    </div>
+    <div class="text-sm text-slate-500 max-w-[860px] text-right">Posted to #leadership-sync at 10:00 and shown in the meeting panel. Counts for the meeting on one line, never per person. Needs discussion lists only what needs the room. A commitment another team depends on names the team. On track and Done stay collapsed behind a count. No answer is not late, just "No answer yet". Anyone in the meeting can take an item with no owner.</div>
+  </div>
+  <div class="flex flex-wrap items-start gap-10">
+    <div><div class="fr-label">Mobile · 375</div><div class="sk sk-phone" data-opener="m"></div></div>
+    <div><div class="fr-label">Desktop · 720 message column</div><div class="sk sk-desk" data-opener="d" style="height:640px"></div></div>
+    <div><div class="fr-label">Meeting panel</div><div class="np" data-opener="p"></div></div>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var root = document.getElementById('acc');
+  var LOGO = '<svg width="22" height="22" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg>';
+  var CHEV = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>';
+  var DOTS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+  var STATUS = {done:['Done','st-done'], track:['On track','st-track'], risk:['At risk','st-risk'], block:['Blocked','st-block']};
+  function e(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+  function st(k){ if (k === 'none') return '<span class="st st-none">No answer yet</span>'; var s = STATUS[k]; return '<span class="st ' + s[1] + '"><i></i>' + s[0] + '</span>'; }
+
+  function phoneTop(title, sub){ return '<div class="sk-status"><span>9:41</span><span>●●● ▮</span></div><div class="sk-head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d1c1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg><div><div class="t">' + title + '</div><div class="s">' + sub + '</div></div></div>'; }
+  function deskTop(title, sub){ return '<div class="sk-head" style="padding:12px 18px"><div class="t">' + title + '</div><div class="s">' + sub + '</div></div>'; }
+  function msgHead(time){ return '<div class="sk-av">' + LOGO + '</div><div class="flex-1 min-w-0"><div><span class="sk-name">Neuma</span><span class="sk-app">APP</span><span class="sk-time">' + time + '</span></div>'; }
+
+  /* ── 19.1 Check-in ── */
+  function mkCheckin(el, mode){
+    var C = [
+      {t:'Ship the Globex integration', due:'16 Jan', moved:'moved twice', src:'Leadership sync, Nov 17', a:'', note:''},
+      {t:'Send Dana the Globex API limits', due:'26 Nov', moved:'', src:'Leadership sync, Nov 17', a:'', note:''},
+      {t:'Share the Q1 engineering hiring plan', due:'1 Dec', moved:'', src:'Leadership sync, Nov 10', a:'', note:''}
+    ];
+    var menu = -1, removed = null;
+    function render(){
+      var live = C.filter(function(c){ return !c.gone; });
+      var answered = live.filter(function(c){ return c.a; }).length;
+      var rows = C.map(function(c, i){
+        if (c.gone) return '';
+        var btns = Object.keys(STATUS).map(function(k){ return '<button type="button" class="sk-btn' + (c.a === k ? ' on' : '') + '" data-ans="' + i + '|' + k + '">' + STATUS[k][0] + '</button>'; }).join('');
+        return '<div class="sk-row">'
+          + '<div class="flex items-start gap-2"><div class="flex-1 min-w-0"><div class="font-bold text-[15px]">' + e(c.t) + '</div>'
+          + '<div class="sk-ctx mt-0.5">Due ' + c.due + (c.moved ? ' · ' + c.moved : '') + ' · <a class="sk-link" href="#">' + c.src + '</a></div></div>'
+          + '<div class="relative"><button type="button" class="sk-ovf" data-ovf="' + i + '" aria-label="More">' + DOTS + '</button>'
+          + (menu === i ? '<div class="sk-menu"><button type="button">Open in Neuma</button><button type="button">Change the date</button><button type="button" data-notc="' + i + '">Not a commitment</button></div>' : '') + '</div></div>'
+          + (mode === 'm' ? '<div class="grid grid-cols-4 gap-1 mt-2 sk-m">' : '<div class="flex flex-wrap gap-1.5 mt-2">') + btns + '</div>'
+          + (c.a ? '<div class="mt-2"><input class="sk-input" data-note="' + i + '" placeholder="Add a note (optional)" value="' + e(c.note) + '"></div>' : '')
+          + '</div>';
+      }).join('');
+      var foot = live.length === 0 ? 'Nothing outstanding for Leadership sync.'
+        : answered === live.length ? 'All set. Your answers will show in the opener at 10:00.'
+        : 'Only people in Leadership sync see your answers. You can change them any time.';
+      var body = '<div class="sk-day">Today</div><div class="sk-msg">' + msgHead('9:00 AM')
+        + '<div class="sk-text">Leadership sync is at 10. ' + ['No', 'One thing', 'Two things', 'Three things'][live.length] + ' of yours ' + (live.length === 1 ? 'is' : 'are') + ' on the list. Where does each stand?</div>'
+        + '<div class="mt-2">' + rows + '</div>'
+        + (removed !== null ? '<div class="sk-ctx mt-1">Removed “' + e(C[removed].t) + '”. Neuma won’t treat that as a commitment again. <a class="sk-link" href="#" data-undo>Undo</a></div>' : '')
+        + '<div class="sk-ctx mt-2">' + foot + '</div>'
+        + '</div></div>';
+      el.innerHTML = (mode === 'm' ? phoneTop('Neuma', 'App') : deskTop('Neuma', 'App · direct message'))
+        + '<div class="sk-body">' + body + '</div><div class="sk-compose">Message Neuma</div>';
+    }
+    el.addEventListener('click', function(ev){
+      var a = ev.target.closest('[data-ans]'); if (a) { var p = a.getAttribute('data-ans').split('|'); C[+p[0]].a = p[1]; menu = -1; render(); var n = el.querySelector('[data-note="' + p[0] + '"]'); return; }
+      var o = ev.target.closest('[data-ovf]'); if (o) { var i = +o.getAttribute('data-ovf'); menu = menu === i ? -1 : i; render(); return; }
+      var nc = ev.target.closest('[data-notc]'); if (nc) { var j = +nc.getAttribute('data-notc'); C[j].gone = true; removed = j; menu = -1; render(); return; }
+      if (ev.target.closest('[data-undo]')) { ev.preventDefault(); C[removed].gone = false; removed = null; render(); return; }
+      if (menu !== -1 && !ev.target.closest('.sk-menu')) { menu = -1; render(); }
+    });
+    el.addEventListener('input', function(ev){ var n = ev.target.closest('[data-note]'); if (n) C[+n.getAttribute('data-note')].note = n.value; });
+    render();
+  }
+
+  /* ── 19.4 Leadership opener ── */
+  var NEED = [
+    {t:'Ship the Globex integration', who:'Luis', due:'16 Jan', s:'risk', moved:'moved twice', blocks:'Sales and Marketing are waiting on it', src:'Leadership sync, Nov 17'},
+    {t:'Send Globex the revised timeline', who:'Dana', due:'28 Nov', s:'none', src:'Leadership sync, Nov 17'},
+    {t:'Decide who covers support during launch week', who:'', due:'', s:'', src:'Leadership sync, Nov 17'}
+  ];
+  var TRACK = [
+    {t:'Finalise the launch plan', who:'Mei', due:'5 Dec'},
+    {t:'Share the Q1 engineering hiring plan', who:'Luis', due:'1 Dec'},
+    {t:'Book the January offsite venue', who:'Priya', due:'4 Dec'}
+  ];
+  var DONE = ['Pricing page review · Priya','Q4 board deck draft · Priya','Globex API limits to Dana · Luis','Launch press list · Mei','Partner tier pricing · Dana','Hiring loop for SRE role · Luis','Churn review notes · Dana','Brand refresh sign-off · Mei'];
+
+  function mkOpener(el, mode){
+    var open = {track:false, done:false}, taken = false;
+    var panel = mode === 'p';
+    function line(c){
+      var who = c.who ? '<span class="font-bold">' + c.who + '</span>' : (taken ? '<span class="font-bold">Jared</span> <span class="sk-ctx">took this</span>' : '<span class="st st-none">No owner</span>');
+      return '<div class="' + (panel ? 'np-row' : 'sk-row') + '">'
+        + '<div class="' + (panel ? 'text-[13.5px] font-semibold text-slate-900' : 'font-bold text-[15px]') + '">' + e(c.t) + '</div>'
+        + '<div class="' + (panel ? 'text-[12.5px] text-slate-500' : 'sk-ctx') + ' mt-1 leading-[1.6]">' + [who, c.due ? c.due + (c.moved ? ' · ' + c.moved : '') : '', c.s ? st(c.s) : '', '<a class="' + (panel ? 'text-brand-600 hover:underline' : 'sk-link') + '" href="#">' + c.src + '</a>'].filter(Boolean).join('<span class="sep"> · </span>') + '</div>'
+        + (c.blocks ? '<div class="mt-1.5"><span class="tag"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>Blocks another team · ' + c.blocks + '</span></div>' : '')
+        + (!c.who && !taken ? '<div class="mt-2"><button type="button" class="' + (panel ? 'btn-out' : 'sk-btn') + '" data-take ' + (panel ? 'style="padding:3px 12px;font-size:12.5px"' : '') + '>I’ll take it</button></div>' : '')
+        + '</div>';
+    }
+    function fold(k, n, label, items){
+      return '<button type="button" class="sk-fold' + (open[k] ? ' open' : '') + '" data-fold="' + k + '"' + (panel ? ' style="color:#4a5bff;font-size:13px;padding:10px 16px"' : '') + '>' + CHEV + n + ' ' + label + '</button>'
+        + (open[k] ? '<div class="' + (panel ? 'px-4 pb-2' : 'pl-4 pb-1') + '">' + items + '</div>' : '');
+    }
+    function render(){
+      var counts = '14 commitments: 8 done, 3 on track, 1 at risk, 1 no answer yet, 1 with no owner.';
+      var track = TRACK.map(function(c){ return '<div class="' + (panel ? 'text-[13px] text-slate-700' : 'text-[14px]') + ' py-1">' + e(c.t) + ' <span class="' + (panel ? 'text-slate-400' : 'sk-ctx') + '">· ' + c.who + ' · ' + c.due + '</span></div>'; }).join('');
+      var done = DONE.map(function(d){ return '<div class="' + (panel ? 'text-[13px] text-slate-500' : 'text-[14px] text-[#616061]') + ' py-0.5">' + e(d) + '</div>'; }).join('');
+      if (panel) {
+        el.innerHTML = '<div class="px-4 pt-4 pb-3 flex items-center gap-2.5"><svg width="22" height="22" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><div class="flex-1"><div class="text-[14px] font-semibold text-slate-900">Leadership sync</div><div class="text-[12px] text-slate-500">Mon 10:00 · Commitments</div></div></div>'
+          + '<div class="px-4 pb-3 text-[13px] text-slate-600 leading-[1.5]">' + counts + '</div>'
+          + '<div class="px-4 pt-2 pb-1 text-[11px] font-medium uppercase tracking-wider text-slate-400 border-t border-slate-100">Needs discussion</div>'
+          + NEED.map(line).join('')
+          + '<div class="border-t border-slate-100">' + fold('track', 3, 'on track', track) + '</div>'
+          + '<div class="border-t border-slate-100">' + fold('done', 8, 'done', done) + '</div>'
+          + '<div class="px-4 py-3 border-t border-slate-100 text-[11.5px] text-slate-400">From check-ins at 9:58. Only people in Leadership sync see this.</div>';
+        return;
+      }
+      var msg = '<div class="sk-day">Monday</div><div class="sk-msg">' + msgHead('10:00 AM')
+        + '<div class="sk-text"><span class="font-bold">Leadership sync.</span> ' + counts + '</div>'
+        + '<div class="sk-section-t">Needs discussion</div>'
+        + '<div>' + NEED.map(line).join('') + '</div>'
+        + '<div class="mt-1 border-t border-[#f0f0f0]">' + fold('track', 3, 'on track', track) + fold('done', 8, 'done', done) + '</div>'
+        + '<div class="sk-ctx mt-1">From check-ins at 9:58 · <a class="sk-link" href="#">Open in Neuma</a></div>'
+        + '</div></div>';
+      el.innerHTML = (mode === 'm' ? phoneTop('# leadership-sync', '6 members') : deskTop('# leadership-sync', '6 members · Leadership sync, Mondays 10:00'))
+        + '<div class="sk-body">' + msg + '</div><div class="sk-compose">Message #leadership-sync</div>';
+    }
+    el.addEventListener('click', function(ev){
+      var f = ev.target.closest('[data-fold]'); if (f) { var k = f.getAttribute('data-fold'); open[k] = !open[k]; render(); return; }
+      if (ev.target.closest('[data-take]')) { taken = true; render(); return; }
+      if (ev.target.closest('a[href="#"]')) ev.preventDefault();
+    });
+    render();
+  }
+
+  root.querySelectorAll('[data-checkin]').forEach(function(el){ mkCheckin(el, el.getAttribute('data-checkin')); });
+  root.querySelectorAll('[data-opener]').forEach(function(el){ mkOpener(el, el.getAttribute('data-opener')); });
+})();
+</script>
+</body>
+</html>

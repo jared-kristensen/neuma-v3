@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1440" />
+<title>Neuma · For you · CEO</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="shared/tailwind-config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Geist:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/neuma.css">
+<style>
+  #fy .card { border:1px solid #e2e8f0; border-radius:14px; background:#fff; }
+  #fy .fi { border:1px solid #e2e8f0; border-radius:14px; background:#fff; padding:18px 20px; }
+  #fy .fi + .fi { margin-top:10px; }
+  #fy .fi.ready { border-color:#c7cdfe; background:linear-gradient(180deg,#f7f8ff,#fff 60%); }
+  #fy .kind { display:inline-flex; align-items:center; gap:5px; height:22px; padding:0 8px; border-radius:6px; font-size:11.5px; font-weight:600; }
+  #fy .k-pattern { background:#f3effc; color:#6d4bb5; }
+  #fy .k-decision { background:#eef2ff; color:#3f4fd8; }
+  #fy .k-issue { background:#fdf3ec; color:#a4552a; }
+  #fy .k-agent { background:#eef7f2; color:#2f7a52; }
+  #fy .k-rule { background:#f1f5f9; color:#334155; }
+  #fy .why { font-size:12px; color:#94a3b8; }
+  #fy .chipf { height:30px; padding:0 12px; border-radius:999px; font-size:12.5px; color:#475569; border:1px solid #e2e8f0; background:#fff; display:inline-flex; align-items:center; gap:6px; }
+  #fy .chipf:hover { border-color:#cbd5e1; }
+  #fy .chipf.on { background:#0f172a; border-color:#0f172a; color:#fff; }
+  #fy .chipf .n { font-family:'JetBrains Mono',monospace; font-size:10.5px; opacity:.7; }
+  #fy .kpi { flex:1; padding:14px 18px; border-left:1px solid #f1f5f9; }
+  #fy .kpi:first-child { border-left:0; }
+  #fy .tabs { display:flex; gap:2px; overflow-x:auto; border-bottom:1px solid #f1f5f9; padding:0 10px; }
+  #fy .tabs button { padding:10px 7px 9px; font-size:12.5px; color:#64748b; border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap; }
+  #fy .tabs button.on { color:#0f172a; font-weight:500; border-bottom-color:#0f172a; }
+  #fy .pills { display:flex; flex-wrap:wrap; gap:4px; padding:10px 12px; border-bottom:1px solid #f1f5f9; }
+  #fy .pills button { height:26px; padding:0 10px; border-radius:999px; font-size:12px; color:#64748b; }
+  #fy .pills button:hover { background:#f8fafc; color:#0f172a; }
+  #fy .pills button.on { background:#0f172a; color:#fff; font-weight:500; }
+  #fy .ot { display:flex; justify-content:space-between; border-bottom:1px solid #f1f5f9; padding:0 14px; }
+  #fy .ot button { flex:none; padding:10px 1px 9px; font-size:12px; color:#64748b; border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap; }
+  #fy .ot button.on { color:#0f172a; font-weight:500; border-bottom-color:#0f172a; }
+  #fy .oi-row { display:flex; gap:4px; padding:10px 12px; border-bottom:1px solid #f1f5f9; }
+  #fy .oi-row button { height:30px; min-width:30px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; gap:6px; color:#64748b; padding:0 7px; }
+  #fy .oi-row button:hover { background:#f1f5f9; color:#0f172a; }
+  #fy .oi-row button.on { background:#0f172a; color:#fff; font-size:12.5px; font-weight:500; padding:0 11px; }
+  #fy .og-h { display:flex; align-items:center; justify-content:space-between; padding:12px 16px 4px; font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#94a3b8; }
+  #fy .og-h a { text-transform:none; letter-spacing:0; font-weight:400; color:#4a5bff; font-size:12px; }
+  #fy .vp button { display:flex; align-items:center; justify-content:space-between; width:100%; padding:7px 10px; border-radius:7px; font-size:12.5px; color:#475569; text-align:left; }
+  #fy .vp button:hover { background:#f1f5f9; }
+  #fy .vp button.on { background:#eef2ff; color:#0f172a; font-weight:500; }
+  #fy .sty { position:relative; width:72px; display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer; }
+  #fy .sty .ring { border-radius:50%; padding:2.5px; background:conic-gradient(from 210deg,#FF7A4D,#F59DA6,#C5A6E8,#8e9eff,#C5A6E8,#F59DA6,#FF7A4D); transition:transform .15s; }
+  #fy .sty.seen .ring { background:#e2e8f0; }
+  #fy .sty:hover .ring { transform:scale(1.05); }
+  #fy .sty .ring > span { width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600; font-size:17px; box-shadow:0 0 0 2.5px #fff; }
+  #fy .sty .b { position:absolute; top:-2px; right:4px; min-width:20px; height:20px; padding:0 5px; border-radius:999px; background:#4a5bff; color:#fff; font-size:11px; font-weight:600; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px #fff; }
+  #fy .sty .n { font-size:12px; color:#334155; max-width:72px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #fy .spop { position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%); width:290px; z-index:40; background:#fff; border:1px solid #e2e8f0; border-radius:12px; box-shadow:0 18px 44px -12px rgba(15,23,42,.3); padding:12px 14px; cursor:default; text-align:left; }
+  #fy .pin { position:relative; display:flex; align-items:center; gap:8px; padding:5px 8px; border-radius:6px; font-size:13.5px; color:#0f172a; cursor:pointer; }
+  #fy .pin:hover { background:#f1f5f9; }
+  #fy .pin .pi { width:20px; height:20px; border-radius:50%; background:#eef0f4; color:#64748b; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  #fy .pin .rg > span { font-size:7px !important; }
+  #fy .pin .pd { width:7px; height:7px; border-radius:50%; background:#4a5bff; flex-shrink:0; }
+  #fy .ppop { position:absolute; left:calc(100% + 12px); top:-8px; width:290px; z-index:50; background:#fff; border:1px solid #e2e8f0; border-radius:12px; box-shadow:0 18px 44px -12px rgba(15,23,42,.3); padding:12px 14px; cursor:default; }
+  #fy .f2h { display:flex; align-items:baseline; justify-content:space-between; margin:30px 0 8px; }
+  #fy .f2h .t { font-size:11px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:#94a3b8; }
+  #fy .f2h .t b { color:#475569; font-weight:600; margin-left:4px; }
+  #fy .f2h .s { font-size:12px; color:#94a3b8; }
+  #fy .f2 { border:1px solid #e2e8f0; border-radius:14px; background:#fff; }
+  #fy .f2r { border-top:1px solid #f1f5f9; }
+  #fy .f2r:first-child { border-top:0; }
+  #fy .f2m { display:flex; align-items:center; gap:14px; padding:14px 18px; cursor:pointer; }
+  #fy .f2m:hover { background:#fafbfc; }
+  #fy .f2r:first-child .f2m { border-radius:14px 14px 0 0; }
+  #fy .f2r:last-child .f2m { border-radius:0 0 14px 14px; }
+  #fy .f2r.open .f2m { border-radius:14px 14px 0 0; background:#fafbfc; }
+  #fy .chev { color:#cbd5e1; transition:transform .15s; flex-shrink:0; }
+  #fy .f2r.open .chev { transform:rotate(90deg); color:#64748b; }
+  #fy .f2x { padding:0 18px 16px 42px; }
+  #fy .trend { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:500; color:#475569; background:#f1f5f9; border-radius:6px; padding:1px 7px; }
+  #fy .ag { display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:600; color:#2f7a52; }
+  #fy .t3-wash { position:absolute; inset:0 0 auto 0; height:240px; background:linear-gradient(180deg, rgba(255,122,77,.07), rgba(197,166,232,.06) 55%, transparent); pointer-events:none; }
+  #fy .t3-ask { border-radius:16px; padding:1.5px; background:linear-gradient(120deg,#FF7A4D,#F59DA6 45%,#C5A6E8 75%,#8e9eff); box-shadow:0 18px 40px -26px rgba(226,104,138,.6); }
+  #fy .t3-ask > div { border-radius:14.5px; background:#fff; }
+  #fy .t3-chip { height:32px; padding:0 14px; border:1px solid #e2e8f0; border-radius:999px; background:#fff; font-size:13px; color:#334155; }
+  #fy .t3-chip:hover { border-color:#cbd5e1; color:#0f172a; }
+  #fy .t3-card { border:1px solid #e2e8f0; border-radius:16px; background:#fff; }
+  #fy .t3-row { display:flex; align-items:center; gap:14px; padding:13px 18px; border-top:1px solid #f1f5f9; }
+  #fy .t3-row:first-child { border-top:0; }
+  #fy .t3-tag { display:inline-flex; align-items:center; height:23px; padding:0 9px; border-radius:6px; background:#f8fafc; border:1px solid #eef2f7; font-size:11.5px; color:#475569; white-space:nowrap; }
+  #fy .t3-ic { width:30px; height:30px; border-radius:50%; background:#f1f5f9; color:#64748b; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  #fy .rc { border:1px solid #e2e8f0; border-radius:12px; background:#fff; overflow:hidden; }
+  #fy .rc-h { padding:10px 16px; border-bottom:1px solid #f1f5f9; display:flex; align-items:center; gap:8px; }
+  #fy .rc-t { font-size:13px; font-weight:600; color:#0f172a; }
+  #fy .rr { display:flex; gap:12px; padding:11px 16px; border-top:1px solid #f1f5f9; cursor:pointer; }
+  #fy .rr:first-child { border-top:0; }
+  #fy .rr.hidden { display:none; }
+  #fy .rr:hover { background:#f8fafc; }
+  #fy .rk { width:14px; flex-shrink:0; font-weight:600; font-size:13px; line-height:1.4; font-variant-numeric:tabular-nums; }
+  #fy .rrt { font-size:13px; font-weight:500; color:#0f172a; line-height:1.4; }
+  #fy .rrm { font-size:12px; line-height:1.45; color:#64748b; margin-top:2px; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; }
+  #fy .t3-nc { width:auto; flex-shrink:0; border:1px solid #e2e8f0; border-radius:14px; background:#fff; padding:16px; display:flex; flex-direction:column; }
+  #fy .t3-nc:hover { border-color:#cbd5e1; box-shadow:0 10px 26px -18px rgba(15,23,42,.35); }
+  #fy .t3-kind { display:inline-flex; align-items:center; gap:5px; font-size:12px; color:#475569; }
+  #fy .t3-time { width:64px; flex-shrink:0; font-size:12px; color:#94a3b8; }
+  #fy .seg { display:inline-flex; padding:2px; border-radius:8px; background:#f1f5f9; }
+  #fy .seg button { padding:3px 10px; border-radius:6px; font-size:12px; color:#64748b; }
+  #fy .seg button.on { background:#fff; color:#0f172a; font-weight:500; box-shadow:0 1px 2px rgba(15,23,42,.08); }
+  #fy .tr { position:relative; display:flex; align-items:center; gap:10px; padding:9px 16px; cursor:pointer; }
+  #fy .tr:hover { background:#f8fafc; }
+  #fy .att { min-width:20px; height:20px; padding:0 6px; border-radius:999px; background:#eef2ff; color:#3f4fd8; font-size:11px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; }
+  #fy .att.z { background:transparent; color:#cbd5e1; }
+  #fy .pop { position:absolute; right:calc(100% + 10px); top:-6px; width:300px; z-index:40; background:#fff; border:1px solid #e2e8f0; border-radius:12px; box-shadow:0 18px 44px -12px rgba(15,23,42,.3); padding:12px 14px; cursor:default; }
+  #fy .rg { display:inline-flex; border-radius:50%; padding:2px; background:conic-gradient(from 210deg,#FF7A4D,#F59DA6,#C5A6E8,#8e9eff,#C5A6E8,#F59DA6,#FF7A4D); flex-shrink:0; }
+  #fy .rg > span { display:flex; align-items:center; justify-content:center; border-radius:50%; color:#fff; font-weight:600; box-shadow:0 0 0 1.5px #fff; }
+  #fy .ic { width:26px; height:26px; border-radius:8px; background:#f1f5f9; color:#475569; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  #fy .lr { display:flex; align-items:flex-start; gap:10px; padding:10px 16px; border-top:1px solid #f8fafc; }
+  #fy .lr:first-child { border-top:0; }
+  #fy .draft { margin-top:12px; border:1px solid #e2e8f0; border-radius:10px; background:#fff; padding:12px 14px; font-size:13.5px; line-height:1.55; color:#334155; }
+  #fy .ex { display:flex; align-items:center; gap:8px; padding:6px 0; font-size:13px; color:#475569; border-top:1px dashed #eef2f7; }
+  #fy .ex:first-child { border-top:0; }
+  #fy .see { display:inline-flex; align-items:center; gap:4px; padding:5px; border-radius:999px; background:#fff; border:1px solid #e2e8f0; box-shadow:0 10px 30px -14px rgba(15,23,42,.3); }
+  #fy .see button { padding:6px 16px; border-radius:999px; font-size:13px; color:#475569; }
+  #fy .see button.on { background:#0f172a; color:#fff; font-weight:500; }
+</style>
+</head>
+<body class="antialiased">
+<script>document.write('<scr'+'ipt src="shared/nav.js?t='+Date.now()+'"></scr'+'ipt>')</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pc-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF7A4D"/><stop offset="45%" stop-color="#F59DA6"/><stop offset="100%" stop-color="#C5A6E8"/></linearGradient></defs></svg>
+
+<!-- ═════════════════════  SCREEN 1.2 · FOR YOU · CEO  ═════════════════════ -->
+<section id="fy" class="mb max-w-[1440px] mx-auto px-8 pt-12 pb-16">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fy-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF7A4D"/><stop offset="45%" stop-color="#F59DA6"/><stop offset="100%" stop-color="#C5A6E8"/></linearGradient></defs></svg>
+  <div class="flex items-end justify-between mb-4 gap-8">
+    <div class="shrink-0">
+      <div class="eyebrow">Screen 1.2</div>
+      <h2 class="text-[22px] font-semibold tracking-tight mt-1">For you · CEO</h2>
+    </div>
+    <div class="text-sm text-slate-500 max-w-[860px] text-right">Built on the Screen 20 layout. The ask box comes first. The Feed is mostly your agents: what they sent, what waits on you, and when one stops, with a few things worth knowing. The right pane matches the Screen 3 Summary: Needs attention, Top issues and Top actions. Pinned people and Contexts live in the left nav, with Needs attention on hover.</div>
+  </div>
+
+  <div class="relative rounded-2xl border border-slate-200 bg-white overflow-visible shadow-card">
+    <div class="flex min-h-[1500px]">
+      <aside class="w-[220px] border-r border-slate-200 bg-slate-50/50 px-4 pt-8 pb-6 flex flex-col shrink-0 rounded-l-2xl">
+        <div class="flex items-center gap-2 mb-8 px-2"><svg width="28" height="28" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><div class="nm-wordmark text-[18px]">neuma</div></div>
+        <nav class="flex flex-col gap-0.5">
+          <a class="nav-link on flex items-center justify-between">For you<span class="ml-2 text-[11px] font-semibold text-white bg-brand-600 rounded-full px-1.5 min-w-[20px] text-center" data-ready-badge>2</span></a>
+          <a class="nav-link" href="contexts.html#contexts">Contexts</a>
+          <a class="nav-link" href="people.html">People</a>
+          <a class="nav-link" href="agents.html">Jobs</a>
+          <a class="nav-link" href="settings.html">Settings</a>
+        </nav>
+        <div class="mt-7 px-2 flex items-center justify-between"><span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Pinned</span><button type="button" class="text-slate-400 hover:text-slate-900" title="Pin a Context"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="mt-1.5 flex flex-col gap-0.5" data-pins></div>
+        <div class="mt-auto pt-4 border-t border-slate-200"><div class="w-full flex items-center gap-2 text-xs px-2 py-1.5"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-pink-500 flex items-center justify-center text-white text-[10px] font-semibold">JK</div><div class="text-left"><div class="font-medium text-slate-900">Jared K.</div><div class="text-slate-500">acmegtm.com</div></div></div></div>
+      </aside>
+
+      <main class="relative flex-1 min-w-0 px-10 pt-10 pb-20"><div class="t3-wash"></div><div class="relative max-w-[1120px] mx-auto grid grid-cols-[1fr_340px] gap-8 items-start"><div class="min-w-0">
+        <div class="text-[13px] text-slate-500">Wednesday, Nov 25</div>
+        <h1 class="mt-1 text-[30px] font-semibold tracking-tight text-slate-900">Good morning, Jared.</h1>
+        <div class="t3-ask mt-6"><div class="flex items-center gap-3 pl-5 pr-2 py-2">
+          <input class="flex-1 min-w-0 bg-transparent outline-none text-[15px] placeholder:text-slate-400" placeholder="Ask about the company, a customer or your people…"><button type="button" class="w-9 h-9 shrink-0 rounded-xl bg-slate-900 text-white flex items-center justify-center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+        </div></div>
+
+        <div class="mt-12 flex items-center justify-between">
+          <div class="flex items-baseline gap-3"><h3 class="text-[20px] font-semibold tracking-tight text-slate-900">Feed</h3><span class="text-[13px] text-slate-400">Your agents, and what changed</span></div>
+          <div class="flex items-center gap-4"><a href="agents.html" class="text-[12.5px] text-slate-500 hover:text-slate-900">Manage agents</a><button type="button" data-watch-open class="flex items-center gap-1 text-[12.5px] text-slate-500 hover:text-slate-900"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Watch something</button></div>
+        </div>
+        <div data-watch class="hidden mt-3 t3-card p-4">
+          <div class="text-[13px] font-medium text-slate-900">Tell Neuma what to watch</div>
+          <div class="mt-2 flex gap-2"><input data-watch-in class="flex-1 h-9 rounded-lg border border-slate-200 px-3 text-[13.5px] outline-none focus:border-slate-400" placeholder="For example: anything about renewals over $100K"><button type="button" data-watch-add3 class="btn-out" style="background:#0f172a;color:#fff;border-color:#0f172a;padding:6px 14px;font-size:13px">Watch</button></div>
+          <div class="mt-2 flex flex-wrap gap-1.5 text-[12px]"><button type="button" class="chipf" data-watch-ex>When a decision changes pricing</button><button type="button" class="chipf" data-watch-ex>If Globex comes up anywhere</button><button type="button" class="chipf" data-watch-ex>New competitor mentions</button></div>
+        </div>
+        <div class="mt-4 t3-card" data-feed3></div>
+        <div class="mt-6 text-center text-[13px] text-slate-400">You’re caught up.</div>
+      </div>
+      <aside class="space-y-5 sticky top-6">
+        <div class="rc mb-card"><div class="rc-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#fy-g)" fill-rule="evenodd"/></svg><span class="rc-t">Needs attention</span><span class="text-[11px] font-semibold nm-rank-text">suggested by Neuma</span></div><div data-rc="na"></div></div>
+        <div class="rc mb-card"><div class="rc-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#fy-g)" fill-rule="evenodd"/></svg><span class="rc-t">Top issues</span><span class="text-[11px] font-semibold nm-rank-text">ranked by Neuma</span><a class="ml-auto text-[12px] text-brand-600 font-medium cursor-pointer">See all →</a></div><div data-rc="iss"></div></div>
+        <div class="rc mb-card"><div class="rc-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#fy-g)" fill-rule="evenodd"/></svg><span class="rc-t">Top actions</span><span class="text-[11px] font-semibold nm-rank-text">yours</span><a class="ml-auto text-[12px] text-brand-600 font-medium cursor-pointer">See all →</a></div><div data-rc="act"></div></div>
+      </aside>
+      </div></main>
+    </div>
+  </div>
+  <div class="mt-6 flex items-center justify-center gap-4"><span class="eyebrow">See it as</span><div class="see" data-see></div><span class="text-[12px] text-slate-400" data-see-note></span></div>
+
+  <!-- Screen 1.2b · Your top · options -->
+  <div class="mt-16 flex items-end justify-between mb-5 gap-8">
+    <div class="shrink-0"><div class="eyebrow">Screen 1.2b</div><h2 class="text-[22px] font-semibold tracking-tight mt-1">Your top · Five options</h2></div>
+    <div class="text-sm text-slate-500 max-w-[760px] text-right">Five ways to switch between People, Meetings, Accounts, Account groups, Teams and Projects in a 340px rail, plus the dropdown now on Screen 1.2. Each works with the same data. Hover a row for Needs attention.</div>
+  </div>
+  <div class="grid grid-cols-3 gap-8" data-opts></div>
+</section>
+
+<!-- ═════════════════════  SCREEN 1.1 · FOR YOU · PREVIOUS  ═════════════════════ -->
+<style>
+  #fy-old .oc { border:1px solid #e2e8f0; border-radius:14px; background:#fff; padding:20px 22px 20px 20px; display:flex; gap:14px; }
+  #fy-old .oc + .oc { margin-top:12px; }
+  #fy-old .oi { width:32px; height:32px; border-radius:9px; border:1px solid #e2e8f0; background:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  #fy-old .dot { width:7px; height:7px; border-radius:50%; background:#4a5bff; display:inline-block; margin-right:8px; vertical-align:2px; }
+  #fy-old .meta { margin-top:8px; font-size:13px; color:#64748b; }
+  #fy-old .meta .nu { color:#4a5bff; font-weight:600; }
+  #fy-old .meta .ct { display:inline-flex; padding:1px 8px; border-radius:999px; background:#fdecec; color:#b42318; font-weight:600; font-size:12px; }
+  #fy-old .dr { margin-top:12px; border:1px solid #eef2f7; background:#f8fafc; border-radius:10px; padding:12px 14px; font-size:13.5px; line-height:1.55; color:#334155; }
+  #fy-old .pb { padding:7px 14px; border-radius:8px; font-size:13px; font-weight:500; background:#4a5bff; color:#fff; }
+  #fy-old .sb { padding:7px 14px; border-radius:8px; font-size:13px; font-weight:500; background:#fff; color:#0f172a; border:1px solid #e2e8f0; }
+  #fy-old .na { display:flex; gap:14px; padding:12px 0; border-top:1px solid #f1f5f9; }
+  #fy-old .na:first-child { border-top:0; }
+  #fy-old .pt { border:1px solid #e2e8f0; border-radius:12px; padding:14px 16px; }
+  #fy-old .pt + .pt { margin-top:10px; }
+  #fy-old .pk { display:inline-flex; padding:1px 8px; border-radius:999px; font-size:11.5px; font-weight:600; }
+  #fy-old .see { display:inline-flex; align-items:center; gap:4px; padding:5px; border-radius:999px; background:#fff; border:1px solid #e2e8f0; }
+  #fy-old .see button { padding:6px 16px; border-radius:999px; font-size:13px; color:#475569; }
+  #fy-old .see button.on { background:#0f172a; color:#fff; font-weight:500; }
+</style>
+<section id="fy-old" class="mb max-w-[1440px] mx-auto px-8 pt-6 pb-16">
+  <div class="flex items-end justify-between mb-4 gap-8">
+    <div class="shrink-0">
+      <div class="eyebrow">Screen 1.1 · Previous</div>
+      <h2 class="text-[22px] font-semibold tracking-tight mt-1">For you · CEO · Before</h2>
+    </div>
+    <div class="text-sm text-slate-500 max-w-[860px] text-right">The version before Screen 1.2, kept for comparison. Deal-level cards with drafted actions to individuals, a ranked Needs attention list and Patterns in the right rail. Too granular for a CEO: Globex's review owner and Initech's deal lead are VP decisions.</div>
+  </div>
+  <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-card">
+    <div class="flex min-h-[1000px]">
+      <aside class="w-[220px] border-r border-slate-200 bg-slate-50/50 px-4 pt-8 pb-6 flex flex-col shrink-0">
+        <div class="flex items-center gap-2 mb-8 px-2"><svg width="28" height="28" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><div class="nm-wordmark text-[18px]">neuma</div></div>
+        <nav class="flex flex-col gap-0.5">
+          <a class="nav-link on flex items-center justify-between">For you<span class="ml-2 text-[11px] font-semibold text-white bg-brand-600 rounded-full px-1.5 min-w-[20px] text-center">4</span></a>
+          <a class="nav-link" href="contexts.html#contexts">Contexts</a>
+          <a class="nav-link" href="people.html">People</a>
+          <a class="nav-link" href="agents.html">Jobs</a>
+          <a class="nav-link" href="settings.html">Settings</a>
+        </nav>
+      </aside>
+      <main class="flex-1 min-w-0">
+        <div class="flex items-center justify-between gap-4 px-8 h-[68px] border-b border-slate-200"><h1 class="text-[20px] font-semibold text-slate-900">For you</h1><div class="search" style="width:300px"><input class="flex-1 bg-transparent outline-none placeholder:text-slate-400" placeholder="Ask about anything"><span class="text-[11px] text-slate-400 border border-slate-200 rounded px-1.5">/</span></div></div>
+        <div class="px-8 pt-7 pb-10 bg-slate-50/40">
+          <div class="eyebrow mb-4">Today</div>
+          <div class="oc"><div class="oi">🏢</div><div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-4"><div class="text-[15.5px] font-semibold text-slate-900"><span class="dot"></span>Globex ($240K) renews in 14 days. The security review hasn’t started</div><span class="text-[12.5px] text-slate-400 whitespace-nowrap">2h ago</span></div>
+            <p class="mt-1.5 text-[14px] leading-[1.6] text-slate-600">It has had no owner for 3 weeks. Priya said on Nov 3 that Globex’s security team had it. Their IT lead told Tom on Nov 12 they were waiting on us. Last year this review took 9 days.</p>
+            <div class="meta"><span class="nu">Needs you</span> · Globex · CS huddle, Globex QBR</div>
+            <div class="dr"><div class="text-[12px] text-slate-500 mb-1">Draft to Tom Harris</div>Globex renews Nov 30 and their security review hasn’t started. It took 9 days last year. Can you own it from today?</div>
+            <div class="mt-3.5 flex gap-2"><button type="button" class="pb">Send to Tom</button><button type="button" class="sb">Assign to Priya</button></div>
+          </div></div>
+          <div class="oc"><div class="oi">🏢</div><div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-4"><div class="text-[15.5px] font-semibold text-slate-900"><span class="dot"></span>The $90K Initech deal has gone 3 weeks without a lead</div><span class="text-[12.5px] text-slate-400 whitespace-nowrap">3h ago</span></div>
+            <p class="mt-1.5 text-[14px] leading-[1.6] text-slate-600">Raised in 3 meetings since Nov 5, with no decision. Sarah and Daniel both offered. Initech’s champion has asked twice who their contact is, and the handover plan is 2 days late.</p>
+            <div class="meta"><span class="nu">Needs you</span> · Initech · Leadership sync, Sales standup</div>
+            <div class="mt-3.5 flex gap-2"><button type="button" class="pb">Sarah leads</button><button type="button" class="sb">Daniel leads</button></div>
+          </div></div>
+          <div class="oc"><div class="oi">✦</div><div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-4"><div class="text-[15.5px] font-semibold text-slate-900">The pricing decision takes about $310K out of the Q4 forecast</div><span class="text-[12.5px] text-slate-400 whitespace-nowrap">Nov 6</span></div>
+            <p class="mt-1.5 text-[14px] leading-[1.6] text-slate-600">Sales decided on Nov 6 that existing customers keep their price. The Q4 target still assumes an 8% uplift on every renewal. Pendo on Dec 9 is the first one it hits.</p>
+            <div class="meta"><span class="ct">Contradiction</span> · 2 decisions · Sales standup, Board prep</div>
+            <div class="mt-3.5 flex gap-2"><button type="button" class="sb">Update the target</button><button type="button" class="sb">Revisit the pricing decision</button></div>
+          </div></div>
+        </div>
+      </main>
+      <aside class="w-[380px] shrink-0 border-l border-slate-200 px-6 pt-6 pb-10">
+        <div class="flex items-baseline justify-between"><div class="text-[15px] font-semibold text-slate-900">Needs attention</div><div class="text-[12px] text-slate-400">ranked by Neuma</div></div>
+        <div class="mt-2">
+          <div class="na"><span class="text-[12px] text-slate-400 pt-0.5">1</span><div><div class="text-[14px] text-slate-900">Globex security review has no owner</div><div class="text-[12.5px] text-slate-500 mt-0.5">$240K · renews Nov 30</div></div></div>
+          <div class="na"><span class="text-[12px] text-slate-400 pt-0.5">2</span><div><div class="text-[14px] text-slate-900">Initech has no deal lead</div><div class="text-[12.5px] text-slate-500 mt-0.5">$90K · open 3 weeks</div></div></div>
+          <div class="na"><span class="text-[12px] text-slate-400 pt-0.5">3</span><div><div class="text-[14px] text-slate-900">Pricing decision breaks the Q4 target</div><div class="text-[12.5px] text-slate-500 mt-0.5">About $310K of forecast</div></div></div>
+          <div class="na"><span class="text-[12px] text-slate-400 pt-0.5">4</span><div><div class="text-[14px] text-slate-900">Board deck numbers went quiet</div><div class="text-[12.5px] text-slate-500 mt-0.5">Board meets Dec 4</div></div></div>
+        </div>
+        <div class="mt-8 flex items-baseline justify-between"><div class="text-[15px] font-semibold text-slate-900">Patterns</div><div class="text-[12px] text-slate-400">across your company</div></div>
+        <div class="mt-3">
+          <div class="pt"><div class="flex items-center justify-between"><span class="pk" style="background:#eef2ff;color:#3f4fd8">Recurring</span><span class="text-[12px] text-slate-500">4 of 6 renewals</span></div><div class="mt-2 text-[13.5px] text-slate-800">Security reviews are stalling renewals. $610K is waiting on one.</div></div>
+          <div class="pt"><div class="flex items-center justify-between"><span class="pk" style="background:#fdf6e7;color:#a16207">Drift</span><span class="text-[12px] text-slate-500">3 moves</span></div><div class="mt-2 text-[13.5px] text-slate-800">The Initech handover date has moved three times.</div></div>
+          <div class="pt"><div class="flex items-center justify-between"><span class="pk" style="background:#eef2ff;color:#3f4fd8">Change</span><span class="text-[12px] text-slate-500">6 calls this month</span></div><div class="mt-2 text-[13.5px] text-slate-800">Prospects are asking about data residency. It came up once last quarter.</div></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="mt-6 flex items-center justify-center gap-4"><span class="eyebrow">See it as</span><div class="see"><button type="button" class="on">CEO</button><button type="button">VP Sales</button><button type="button">VP Customer</button><button type="button">VP Product</button><button type="button">CSM</button></div></div>
+</section>
+
+
+<script>
+(function(){
+  var root = document.getElementById('fy'); function $(s){ return root.querySelector(s); }
+  function e(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+  var PG = {SM:'from-rose-400 to-pink-500', DK:'from-sky-400 to-indigo-500', PS:'from-amber-400 to-orange-500', MR:'from-violet-400 to-fuchsia-500', JM:'from-emerald-400 to-teal-500', TH:'from-slate-400 to-slate-600', SK:'from-cyan-500 to-sky-600'.replace('cyan-500','sky-400')};
+  function rg(k, px){ return '<span class="rg"><span class="bg-gradient-to-br ' + PG[k] + '" style="width:' + px + 'px;height:' + px + 'px;font-size:' + Math.round(px * .4) + 'px">' + k + '</span></span>'; }
+  var SV = {
+    building:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/>',
+    cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/>',
+    stack:'<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+    team:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    proj:'<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/>',
+    spark:'<path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/>'
+  };
+  function ic(k){ return '<span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + SV[k] + '</svg></span>'; }
+
+  /* ── Feed ── */
+  var READY = [
+    {id:'r1', agent:'Meeting Follow Up', t:'Follow-up to the Acme Corp quarterly review', why:'You hosted it · drafted Monday 4:10pm', draft:'Thanks for the time on Monday. Agreed: we extend the pilot to the EU team from Jan 6, and Daniel sends the revised SSO plan by Dec 3. Open: pricing for the added seats, which we will bring to your procurement call on Dec 10.', to:'To Dana Whitfield, Acme Corp', a:['Approve and send','Edit']},
+    {id:'r2', agent:'Departing Employee Handover', t:'Sam Kelly’s handover is ready for Tom Harris', why:'Sam’s last day is Friday', body:'14 open actions, 3 accounts (Initech, Pendo, Figma) and 5 promises made to customers. Tom becomes owner of each once you approve.', a:['Approve handover','Open']}
+  ];
+  var FEED = [
+    {sec:'Today', type:'decision', kind:'Needs your call', t:'The pricing decision takes about $310K out of the Q4 forecast', body:'Sales decided on Nov 6 that existing customers keep their price. Finance’s Q4 target still assumes an 8% uplift on every renewal. Pendo, on Dec 9, is the first renewal it hits.', why:'Two teams disagree · $310K · ranked first', src:'Sales standup, Board prep', a:['Decide','Ask Jason and Priya to align']},
+    {sec:'Today', type:'pattern', kind:'Pattern', t:'Security reviews are stalling renewals', body:'4 of 6 renewals this quarter are waiting on a security review. $610K is waiting, up from $420K last week. Last year these reviews took 9 days on average.', why:'Rising · 4 accounts · $610K', ex:[['Globex','$240K','renews Nov 30, review not started, no owner'],['Initech','$90K','no deal lead for 3 weeks'],['Pendo','$180K','questionnaire half done'],['Figma','$100K','waiting on our SOC 2 letter']], a:['Ask Mia for a plan','Open roll up']},
+    {sec:'Today', type:'issue', kind:'Issue', t:'Board deck numbers went quiet', body:'The Q4 numbers section hasn’t been discussed in 2 weeks. The board meets Dec 4. Last quarter the deck was finalised 6 days before.', why:'Date-driven · board in 9 days', src:'Leadership sync, Board prep', a:['Ask Jason for status']},
+    {sec:'Today', type:'rule', kind:'From your rule: EU data residency', t:'Prospects are asking about data residency', body:'It came up in 6 calls this month, once last quarter. Three were enterprise deals over $100K, and two asked whether we host in the EU.', why:'New pattern · 6 calls', src:'Sales calls', a:['Ask Dana what we say today']},
+    {sec:'This week', type:'decision', kind:'Decided', t:'Starter plan moves to usage pricing', body:'Decided in Product review on Monday. Takes effect for new customers from Jan 1. Sales and CS have been told.', why:'Decision made · reached 3 of 3 teams', src:'Product review'}
+  ];
+  var KINDCLS = {decision:'k-decision', pattern:'k-pattern', issue:'k-issue', rule:'k-rule', agent:'k-agent'};
+  var filter = 'all', rules = ['EU data residency','Renewals over $100K'], approved = {};
+  function filters(){
+    var nReady = READY.filter(function(r){ return !approved[r.id]; }).length;
+    var F = [['all','All'],['ready','Ready for you',nReady],['pattern','Patterns'],['decision','Decisions'],['issue','Issues'],['rule','My rules',rules.length]];
+    $('[data-filters]').innerHTML = F.map(function(f){ return '<button type="button" class="chipf' + (filter === f[0] ? ' on' : '') + '" data-f="' + f[0] + '">' + f[1] + (f[2] !== undefined ? '<span class="n">' + f[2] + '</span>' : '') + '</button>'; }).join('')
+      + '<button type="button" class="chipf" data-watch-open style="border-style:dashed"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Watch something</button>';
+    $('[data-ready-badge]').textContent = nReady || '';
+    $('[data-ready-badge]').style.display = nReady ? '' : 'none';
+  }
+  function act(a, i){ return '<button type="button" class="btn-out" style="padding:6px 13px;font-size:13px' + (i === 0 ? ';background:#4a5bff;color:#fff;border-color:#4a5bff' : '') + '">' + e(a) + '</button>'; }
+  function feed(){
+    var h = '';
+    var ready = READY.filter(function(r){ return !approved[r.id]; });
+    if ((filter === 'all' || filter === 'ready') && ready.length) {
+      h += '<div class="flex items-baseline justify-between mb-3"><div class="eyebrow">Ready for you</div><div class="text-[11.5px] text-slate-400">Agent work waiting for your OK</div></div>';
+      h += ready.map(function(r){
+        return '<div class="fi ready"><div class="flex items-center justify-between gap-3"><span class="kind k-agent"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + SV.spark + '</svg>' + r.agent + '</span><span class="why">' + r.why + '</span></div>'
+          + '<div class="mt-2.5 text-[15.5px] font-semibold text-slate-900">' + e(r.t) + '</div>'
+          + (r.draft ? '<div class="draft"><div class="text-[11.5px] text-slate-400 mb-1">' + r.to + '</div>' + e(r.draft) + '</div>' : '<p class="mt-1.5 text-[14px] leading-[1.6] text-slate-600">' + e(r.body) + '</p>')
+          + '<div class="mt-3.5 flex items-center gap-2"><button type="button" class="btn-out" data-approve="' + r.id + '" style="padding:6px 13px;font-size:13px;background:#4a5bff;color:#fff;border-color:#4a5bff">' + r.a[0] + '</button>' + act(r.a[1], 1) + '<button type="button" class="ml-auto text-[12.5px] text-slate-400 hover:text-slate-900" data-approve="' + r.id + '">Dismiss</button></div></div>';
+      }).join('');
+      if (filter === 'ready') h += '';
+    }
+    if (filter !== 'ready') {
+      var items = FEED.filter(function(f){ return filter === 'all' || f.type === filter; });
+      var secs = [];
+      items.forEach(function(f){ if (secs.indexOf(f.sec) < 0) secs.push(f.sec); });
+      secs.forEach(function(sname){
+        h += '<div class="eyebrow mt-8 mb-3">' + sname + '</div>';
+        h += items.filter(function(f){ return f.sec === sname; }).map(function(f){
+          return '<div class="fi"><div class="flex items-center justify-between gap-3"><span class="kind ' + KINDCLS[f.type] + '">' + e(f.kind) + '</span><span class="why">' + e(f.why) + '</span></div>'
+            + '<div class="mt-2.5 text-[15.5px] font-semibold text-slate-900">' + e(f.t) + '</div>'
+            + '<p class="mt-1.5 text-[14px] leading-[1.6] text-slate-600">' + e(f.body) + '</p>'
+            + (f.ex ? '<div class="mt-3 rounded-lg bg-slate-50/70 px-3 py-1.5">' + f.ex.map(function(x){ return '<div class="ex">' + ic('building') + '<span class="font-medium text-slate-900">' + x[0] + '</span><span class="text-slate-400">' + x[1] + '</span><span class="truncate">' + x[2] + '</span></div>'; }).join('') + '</div>' : '')
+            + (f.src ? '<div class="mt-2 text-[12px] text-slate-400">From ' + e(f.src) + '</div>' : '')
+            + (f.a ? '<div class="mt-3.5 flex flex-wrap items-center gap-2">' + f.a.map(act).join('') + '</div>' : '')
+            + '</div>';
+        }).join('');
+      });
+      if (filter === 'all') {
+        h += '<div class="mt-8 card divide-y divide-slate-100">'
+          + '<button type="button" class="w-full flex items-center gap-3 px-5 py-3.5 text-left hover:bg-slate-50 rounded-t-[14px]"><span class="kind k-agent">Agents</span><span class="flex-1 text-[13.5px] text-slate-700">Agents did 23 things today: 9 meetings prepped, 6 follow-ups drafted, 4 nudges, Rising Issues sent.</span><span class="text-[12.5px] text-brand-600">See what they did</span></button>'
+          + '<button type="button" class="w-full flex items-center gap-3 px-5 py-3.5 text-left hover:bg-slate-50 rounded-b-[14px]"><span class="kind k-rule">Handled</span><span class="flex-1 text-[13.5px] text-slate-700">6 issues are being handled by your VPs this week. No action needed.</span><span class="text-[12.5px] text-brand-600">Show</span></button>'
+          + '</div>'
+          + '<div class="mt-8 text-center text-[13px] text-slate-400">You’re caught up. 14 lower-priority items are in your Contexts.</div>';
+      }
+    }
+    if (!h) h = '<div class="card px-6 py-10 text-center text-[13.5px] text-slate-500">Nothing here right now.</div>';
+    $('[data-feed]').innerHTML = h;
+  }
+
+  /* ── Your top ── */
+  var TOP = {
+    People:[
+      ['SM','Sarah Mitchell','Customer Success Manager',3,['Pendo renewal quote is waiting on your reply','Initech onboarding has stalled since the handover','Wants a decision on her promotion case']],
+      ['PS','Priya Shah','VP Finance',2,['Needs the Starter plan pricing decision by Thursday','Q4 target still assumes an 8% uplift']],
+      ['DK','Daniel Kim','Account Executive',1,['Said he’d send Initech’s security answers on Thursday']],
+      ['MR','Mia Roberts','VP Customer',2,['Security reviews are stalling 4 renewals','Globex review has no owner']],
+      ['TH','Tom Harris','Head of Engineering',1,['Takes over Sam Kelly’s accounts on Friday']],
+      ['SK','Sam Kelly','Account Executive · leaving Friday',1,['Handover is ready for your approval']],
+      ['JM','Jason Moore','Head of Product',0,[]]
+    ],
+    Meetings:[
+      ['cal','Leadership sync','Mondays 10:00 · next Mon',2,['Pricing vs Q4 target is unresolved','Board deck numbers not discussed in 2 weeks']],
+      ['cal','Board meeting','Dec 4',1,['Q4 numbers section went quiet']],
+      ['cal','Weekly 1:1 Sarah / Jared','Thu 11:00',2,['Pendo renewal quote','Promotion case']],
+      ['cal','Pricing review','Thu 2:00',1,['Starter plan pricing decision needed first']],
+      ['cal','Sales standup','Daily 9:00',0,[]]
+    ],
+    Accounts:[
+      ['building','Globex','$240K · renews Nov 30',2,['Security review hasn’t started','No owner for 3 weeks']],
+      ['building','Pendo','$180K · renews Dec 9',2,['First renewal hit by the pricing decision','Asked for 20 more seats']],
+      ['building','Initech','$90K · open',2,['No deal lead for 3 weeks','Handover date moved three times']],
+      ['building','Acme Corp','$310K · pilot',1,['Follow-up draft waiting for approval']],
+      ['building','Figma','$100K · renews Dec 20',1,['Waiting on our SOC 2 letter']]
+    ],
+    'Account groups':[
+      ['stack','Renewals this quarter','6 accounts · $890K',3,['4 waiting on security reviews','Globex renews in 5 days','Pendo hit by pricing decision']],
+      ['stack','Enterprise pipeline','11 deals · $2.3M',1,['Data residency asked in 6 calls']],
+      ['stack','EU customers','8 accounts',1,['Two asked about EU hosting']],
+      ['stack','Design partners','5 accounts',0,[]]
+    ],
+    Teams:[
+      ['team','Sales','Jason Moore',2,['Pricing decision conflicts with Q4 target','Initech has no deal lead']],
+      ['team','Customer Success','Mia Roberts',2,['Security reviews stalling renewals','Initech handover slipping']],
+      ['team','Finance','Priya Shah',1,['Q4 forecast assumes uplift that won’t happen']],
+      ['team','Product','Jason Moore',1,['Q1 roadmap confidence dropping']],
+      ['team','Engineering','Tom Harris',0,[]]
+    ],
+    Projects:[
+      ['proj','Q4 pricing change','Due Dec 1',2,['Contradicts the Q4 target','Pendo is the first renewal it hits']],
+      ['proj','SOC 2 Type II','Due Jan 15',1,['Figma renewal is waiting on the letter']],
+      ['proj','EU hosting','Exploring',1,['Demand rising: 6 calls this month']],
+      ['proj','January offsite','Jan 20',0,[]]
+    ]
+  };
+  var topTab = 'People', ddOpen = false;
+  function top(){
+    var PINS = [['People',0],['People',1],['People',2],['-'],['Accounts',0],['Accounts',1],['Account groups',0],['Meetings',0],['Projects',0],['Teams',1]];
+    $('[data-pins]').innerHTML = PINS.map(function(p){ if (p[0] === '-') return '<div class="h-2.5"></div>'; var r = TOP[p[0]][p[1]];
+      var lead = p[0] === 'People' ? rg(r[0], 16) : '<span class="pi"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + SV[r[0]] + '</svg></span>';
+      return '<div class="pin" data-pin="' + p[0] + '|' + p[1] + '">' + lead + '<span class="flex-1 truncate">' + e(r[1]) + '</span></div>';
+    }).join('');
+  }
+  function needList(r){ return r[4].length ? '<ol class="mt-2 space-y-1.5">' + r[4].map(function(x, i){ return '<li class="flex gap-2 text-[12.5px] leading-[1.45] text-slate-700"><span class="text-slate-400 font-mono text-[11px] pt-px">' + (i + 1) + '</span>' + e(x) + '</li>'; }).join('') + '</ol>' : '<div class="mt-2 text-[12.5px] text-slate-500">Nothing needs attention.</div>'; }
+  function storyPop(el){
+    hidePop(); var r = TOP.People[+el.getAttribute('data-st')];
+    el.insertAdjacentHTML('beforeend', '<div class="spop" data-pop><div class="flex items-center justify-between"><div class="text-[13px] font-semibold text-slate-900">' + e(r[1]) + '</div><span class="text-[11px] text-slate-400">Needs attention</span></div><div class="text-[11.5px] text-slate-500">' + e(r[2]) + '</div>' + needList(r) + '<div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[12px]"><span class="text-brand-600">Open People Context →</span><span class="text-slate-500">Ask their AI</span></div></div>');
+  }
+  function showPop(row){
+    hidePop(); var pp = row.getAttribute('data-tr').split('|'), cat = pp[0], r = TOP[cat][+pp[1]];
+    row.insertAdjacentHTML('beforeend', '<div class="pop" data-pop><div class="flex items-center justify-between"><div class="text-[13px] font-semibold text-slate-900">' + e(r[1]) + '</div><span class="text-[11px] text-slate-400">Needs attention</span></div>'
+      + (r[4].length ? '<ol class="mt-2 space-y-1.5">' + r[4].map(function(x, i){ return '<li class="flex gap-2 text-[12.5px] leading-[1.45] text-slate-700"><span class="text-slate-400 font-mono text-[11px] pt-px">' + (i + 1) + '</span>' + e(x) + '</li>'; }).join('') + '</ol>' : '<div class="mt-2 text-[12.5px] text-slate-500">Nothing needs attention.</div>')
+      + '<div class="mt-3 pt-2 border-t border-slate-100 text-[12px] text-brand-600">Open ' + (cat === 'Account groups' ? 'roll up' : 'Context') + ' →</div></div>');
+  }
+  function hidePop(){ root.querySelectorAll('[data-pop]').forEach(function(p){ p.remove(); }); }
+
+  /* ── Decisions · Issues · Actions ── */
+  var ADI = {
+    mine:{
+      Decisions:[['Starter plan pricing','Priya needs it before Thursday’s review','9 days'],['EU data residency position','Sales is answering case by case','6 days'],['Q4 target vs pricing decision','Sales and Finance disagree','new']],
+      Issues:[['Board deck numbers went quiet','You raised it · Board prep','Dec 4'],['Pricing breaks the Q4 target','You own it · Leadership sync','$310K']],
+      Actions:[['Reply to Sarah on the Pendo quote','You said by Friday · Weekly 1:1','Fri'],['Send the board pre-read','You said by Dec 1 · Board prep','Dec 1'],['Intro Mia to Figma’s CTO','You said on Nov 19 · CS huddle','']]
+    },
+    company:{
+      Decisions:[['Starter plan moves to usage pricing','Decided Monday · reached 3 of 3 teams','Made'],['Existing customers keep their price','Decided Nov 6 · conflicts with Q4 target','Made'],['Hire a second CSM for Enterprise','Waiting on Finance for 2 weeks','Blocked']],
+      Issues:[['Security reviews stalling renewals','Raised in 7 Contexts, up from 3 · CS, Sales','↑'],['Q1 roadmap confidence dropping','Raised in 9 Contexts, up from 3 · Product, Sales','↑'],['Onboarding delays','2 Contexts, down from 7','↓']],
+      Actions:[['Sales → Product','3 actions stuck for over a week','3'],['Customer Success → Engineering','2 actions waiting on the SOC 2 letter','2'],['Finance → Sales','1 action waiting on renewal terms','1']]
+    }
+  };
+  var scope = 'mine', adiTab = 'Decisions';
+  function adi(){
+    root.querySelectorAll('[data-scope] button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-s') === scope); });
+    $('[data-adi-title]').textContent = scope === 'mine' ? 'For you' : 'Across the company';
+    $('[data-adi-tabs]').innerHTML = ['Decisions','Issues','Actions'].map(function(k){ return '<button type="button" class="' + (adiTab === k ? 'on' : '') + '" data-at="' + k + '">' + k + ' <span class="text-slate-400 font-mono text-[10.5px]">' + ADI[scope][k].length + '</span></button>'; }).join('');
+    $('[data-adi]').innerHTML = ADI[scope][adiTab].map(function(r){
+      return '<div class="lr"><div class="flex-1 min-w-0"><div class="text-[13.5px] font-medium text-slate-900">' + e(r[0]) + '</div><div class="text-[11.5px] text-slate-500 mt-0.5">' + e(r[1]) + '</div></div>' + (r[2] ? '<span class="text-[11.5px] text-slate-500 whitespace-nowrap pt-0.5">' + e(r[2]) + '</span>' : '') + '</div>';
+    }).join('')
+      + (scope === 'company' && adiTab === 'Actions' ? '<div class="px-4 pt-1 pb-3 text-[11.5px] text-slate-400">Only actions stuck between teams, counted by team.</div>' : '');
+  }
+
+  /* ── See it as ── */
+  var see = 'CEO';
+  function seeR(){
+    $('[data-see]').innerHTML = ['CEO','VP Sales','VP Customer','VP Product','CSM'].map(function(r){ return '<button type="button" class="' + (see === r ? 'on' : '') + '" data-see-r="' + r + '">' + r + '</button>'; }).join('');
+    $('[data-see-note]').textContent = see === 'CEO' ? '' : see + ' sees deals and owners, one level down. Not mocked yet.';
+  }
+
+  root.addEventListener('click', function(ev){
+    var t;
+    if ((t = ev.target.closest('[data-f]'))) { filter = t.getAttribute('data-f'); filters(); feed(); return; }
+    if ((t = ev.target.closest('[data-approve]'))) { approved[t.getAttribute('data-approve')] = 1; filters(); feed(); return; }
+    if (ev.target.closest('[data-watch-open]')) { $('[data-watch]').classList.toggle('hidden'); $('[data-watch-in]').focus(); return; }
+    if ((t = ev.target.closest('[data-watch-ex]'))) { $('[data-watch-in]').value = t.textContent; return; }
+    if (ev.target.closest('[data-watch-add]')) { var v = $('[data-watch-in]').value.trim(); if (v) { rules.push(v); $('[data-watch-in]').value = ''; $('[data-watch]').classList.add('hidden'); filters(); } return; }
+    if ((t = ev.target.closest('[data-tt]'))) { topTab = t.getAttribute('data-tt'); top(); return; }
+    if ((t = ev.target.closest('[data-s]'))) { scope = t.getAttribute('data-s'); adi(); return; }
+    if ((t = ev.target.closest('[data-at]'))) { adiTab = t.getAttribute('data-at'); adi(); return; }
+    if ((t = ev.target.closest('[data-see-r]'))) { see = t.getAttribute('data-see-r'); seeR(); return; }
+  });
+  root.addEventListener('mouseover', function(ev){ var r = ev.target.closest('[data-tr]'); if (r && !r.querySelector('[data-pop]')) showPop(r); var st = ev.target.closest('[data-st]'); if (st && !st.querySelector('[data-pop]')) storyPop(st); });
+  root.addEventListener('mouseover', function(ev){ var pn = ev.target.closest('[data-pin]'); if (!pn || pn.querySelector('[data-pop]')) return; hidePop(); var pp = pn.getAttribute('data-pin').split('|'), r = TOP[pp[0]][+pp[1]];
+    pn.insertAdjacentHTML('beforeend', '<div class="ppop" data-pop><div class="flex items-center justify-between"><div class="text-[13px] font-semibold text-slate-900">' + e(r[1]) + '</div><span class="text-[11px] text-slate-400">Needs attention</span></div><div class="text-[11.5px] text-slate-500">' + e(r[2]) + '</div>' + needList(r) + '<div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[12px]"><span class="text-brand-600">Open ' + (pp[0] === 'People' ? 'People Context' : pp[0] === 'Account groups' ? 'roll up' : 'Context') + ' →</span>' + (pp[0] === 'People' ? '<span class="text-slate-500">Ask their AI</span>' : '') + '</div></div>'); });
+  $('[data-pins]').addEventListener('mouseleave', hidePop);
+  root.addEventListener('mouseleave', function(ev){}, true);
+
+  /* ── 1.2b options ── */
+  var CI = {People:SV.team, Meetings:SV.cal, Accounts:SV.building, 'Account groups':SV.stack, Teams:SV.team, Projects:SV.proj};
+  CI.People = '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>';
+  var SHORT = {People:'People', Meetings:'Meetings', Accounts:'Accounts', 'Account groups':'Groups', Teams:'Teams', Projects:'Projects'};
+  var CATS = Object.keys(TOP);
+  var OS = {o1:'People', o2:'People', o4:'People', o5:'People'};
+  function orow(cat, i, small){
+    var r = TOP[cat][i], av = cat === 'People' ? rg(r[0], small ? 20 : 24) : ic(r[0]);
+    return '<div class="tr" data-otr="' + cat + '|' + i + '" style="' + (small ? 'padding:7px 14px' : '') + '">' + av + '<div class="flex-1 min-w-0"><div class="text-[13px] font-medium text-slate-900 truncate">' + e(r[1]) + '</div>' + (small ? '' : '<div class="text-[11.5px] text-slate-500 truncate">' + e(r[2]) + '</div>') + '</div><span class="att' + (r[3] ? '' : ' z') + '">' + (r[3] || '·') + '</span></div>';
+  }
+  function olist(cat, n, small){ var h = ''; for (var i = 0; i < Math.min(n, TOP[cat].length); i++) h += orow(cat, i, small); return h; }
+  function sumC(k){ return TOP[k].reduce(function(a, r){ return a + r[3]; }, 0); }
+  var GROUPS = {People:['People','Teams'], Customers:['Accounts','Account groups'], Work:['Meetings','Projects']};
+  function opts(){
+    var O = [];
+    O.push(['A · Underline tabs, short labels', 'Everything visible on one row. Account groups becomes Groups.',
+      '<div class="card overflow-visible"><div class="ot">' + CATS.map(function(k){ return '<button type="button" class="' + (OS.o1 === k ? 'on' : '') + '" data-o="o1|' + k + '">' + SHORT[k] + '</button>'; }).join('') + '</div><div class="py-1.5">' + olist(OS.o1, 5) + '</div></div>']);
+    O.push(['B · Icons, label on the selected one', 'Compact. The icons need learning; tooltips name them.',
+      '<div class="card overflow-visible"><div class="oi-row">' + CATS.map(function(k){ return '<button type="button" title="' + k + '" class="' + (OS.o2 === k ? 'on' : '') + '" data-o="o2|' + k + '"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + CI[k] + '</svg>' + (OS.o2 === k ? k : '') + '</button>'; }).join('') + '</div><div class="py-1.5">' + olist(OS.o2, 5) + '</div></div>']);
+    O.push(['C · No switching, top 2 of each', 'Scan everything at once. Longer; each section links to the full list.',
+      '<div class="card overflow-visible pb-2">' + CATS.map(function(k){ return '<div class="og-h">' + k + '<a href="#">See all</a></div>' + olist(k, 2, true); }).join('') + '</div>']);
+    O.push(['D · Three groups', 'People, Customers and Work. Each shows two short lists.',
+      '<div class="card overflow-visible"><div class="px-3 pt-3 pb-2"><div class="seg w-full flex">' + Object.keys(GROUPS).map(function(g){ return '<button type="button" style="flex:1" class="' + (OS.o4 === g ? 'on' : '') + '" data-o="o4|' + g + '">' + g + '</button>'; }).join('') + '</div></div>'
+        + GROUPS[OS.o4 in GROUPS ? OS.o4 : 'People'].map(function(k){ return '<div class="og-h">' + k + '<a href="#">See all</a></div>' + olist(k, 3, true); }).join('') + '<div class="h-2"></div></div>']);
+    O.push(['E · Two panes', 'Categories with counts on the left, the list on the right. Counts show where to look first.',
+      '<div class="card overflow-visible flex"><div class="vp w-[128px] shrink-0 border-r border-slate-100 p-2">' + CATS.map(function(k){ var n = sumC(k); return '<button type="button" class="' + (OS.o5 === k ? 'on' : '') + '" data-o="o5|' + k + '">' + SHORT[k] + (n ? '<span class="att" style="min-width:18px;height:18px;font-size:10.5px">' + n + '</span>' : '') + '</button>'; }).join('') + '</div><div class="flex-1 min-w-0 py-1.5">' + olist(OS.o5, 5, true) + '</div></div>']);
+    $('[data-opts]').innerHTML = O.map(function(o){ return '<div><div class="text-[14px] font-semibold text-slate-900">' + o[0] + '</div><div class="text-[12.5px] text-slate-500 mt-0.5 mb-3 min-h-[36px]">' + o[1] + '</div><div class="w-[340px]">' + o[2] + '</div></div>'; }).join('');
+  }
+  root.addEventListener('click', function(ev){ var t = ev.target.closest('[data-o]'); if (t) { var p = t.getAttribute('data-o').split('|'); if (p[0] === 'o4') { OS.o4 = p[1]; } else OS[p[0]] = p[1]; opts(); } });
+  root.addEventListener('mouseover', function(ev){
+    var r = ev.target.closest('[data-otr]'); if (!r || r.querySelector('[data-pop]')) return;
+    hidePop(); var p = r.getAttribute('data-otr').split('|'), d = TOP[p[0]][+p[1]];
+    r.insertAdjacentHTML('beforeend', '<div class="pop" data-pop style="right:auto;left:calc(100% + 10px)"><div class="flex items-center justify-between"><div class="text-[13px] font-semibold text-slate-900">' + e(d[1]) + '</div><span class="text-[11px] text-slate-400">Needs attention</span></div>' + (d[4].length ? '<ol class="mt-2 space-y-1.5">' + d[4].map(function(x, i){ return '<li class="flex gap-2 text-[12.5px] leading-[1.45] text-slate-700"><span class="text-slate-400 font-mono text-[11px] pt-px">' + (i + 1) + '</span>' + e(x) + '</li>'; }).join('') + '</ol>' : '<div class="mt-2 text-[12.5px] text-slate-500">Nothing needs attention.</div>') + '</div>');
+  });
+  $('[data-opts]').addEventListener('mouseleave', hidePop);
+  opts();
+
+  /* ── Feed v2 ── */
+  var v2 = 'me', open2 = {}, done2 = {}, watches = ['EU data residency', 'Renewals over $100K'];
+  var CHEV = '<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>';
+  var D2 = {
+    me: {
+      brief: 'Three decisions are waiting on you, and the pricing one is worth $310K of Q4. Two drafts from your agents are ready to approve.',
+      secs: [
+        ['Needs your call', 'only you can decide these', [
+          {id:'d1', t:'Pricing decision vs the Q4 target', line:'Sales and Finance disagree · $310K of Q4', a:['Decide','Ask Jason and Priya to align'], body:'Sales decided on Nov 6 that existing customers keep their price. Finance’s Q4 target still assumes an 8% uplift on every renewal. Pendo, on Dec 9, is the first renewal it hits.', src:'Sales standup, Board prep'},
+          {id:'d2', t:'Starter plan pricing', line:'Priya needs it before Thursday’s review · waiting 9 days', a:['Decide'], body:'Product proposed usage pricing for new Starter customers. Finance wants a floor of $99 a month. Sales has no view yet.', src:'Product review, Pricing review prep'},
+          {id:'d3', t:'Our position on EU data residency', line:'6 prospects asked this month · Sales answers case by case', a:['Decide'], body:'Three of the six are enterprise deals over $100K. Two asked directly whether we host in the EU. There is no agreed answer.', src:'Sales calls'}
+        ]],
+        ['Ready to approve', 'work your agents did', [
+          {id:'r1', agent:'Meeting Follow Up', t:'Follow-up to the Acme Corp quarterly review', line:'To Dana Whitfield · 3 actions, 2 decisions', a:['Review'], draft:'Thanks for the time on Monday. Agreed: we extend the pilot to the EU team from Jan 6, and Daniel sends the revised SSO plan by Dec 3. Open: pricing for the added seats, which we will bring to your procurement call on Dec 10.', approve:'Approve and send'},
+          {id:'r2', agent:'Departing Employee Handover', t:'Sam Kelly’s handover to Tom Harris', line:'14 actions, 3 accounts, 5 customer promises · Sam leaves Friday', a:['Review'], body:'Tom becomes owner of Initech, Pendo and Figma, and of Sam’s open actions, once you approve. Sam’s AI stays on as a Past employee.', approve:'Approve handover'}
+        ]],
+        ['You said you’d do', 'from your meetings', [
+          {id:'m1', t:'Reply to Sarah on the Pendo quote', line:'By Friday · Weekly 1:1', a:['Draft reply']},
+          {id:'m2', t:'Send the board pre-read', line:'By Dec 1 · Board prep', a:['Open']},
+          {id:'m3', t:'Introduce Mia to Figma’s CTO', line:'Said on Nov 19 · CS huddle', a:['Draft intro']}
+        ]]
+      ]
+    },
+    company: {
+      brief: 'Q4 is $310K short, almost all from the pricing decision. Renewals are the main risk: $610K is waiting on security reviews, up from $420K last week.',
+      secs: [
+        ['Bubbling up', 'growing across teams', [
+          {id:'c1', t:'Security reviews are stalling renewals', trend:'↑ $610K · 4 of 6 renewals', a:['Ask Mia for a plan'], body:'Last year these reviews took 9 days on average. Two of the four have no owner on our side.', ex:[['Globex','$240K','renews Nov 30 · review not started'],['Pendo','$180K','questionnaire half done'],['Figma','$100K','waiting on our SOC 2 letter'],['Initech','$90K','no deal lead for 3 weeks']]},
+          {id:'c2', t:'Confidence in the Q1 roadmap is dropping', trend:'↑ 9 Contexts, was 3', a:['Ask Jason'], body:'Sales is pitching dates Product has flagged as at risk. Two customers have already asked about the dates.', src:'Raised in Product, Sales and CS Contexts'},
+          {id:'c3', t:'Board deck numbers went quiet', trend:'Board in 9 days', a:['Ask Priya for status'], body:'The Q4 numbers section hasn’t been discussed in 2 weeks. Last quarter the deck was final 6 days before the meeting.', src:'Leadership sync, Board prep'}
+        ]],
+        ['Decided this week', 'and whether it landed', [
+          {id:'c4', t:'Starter plan moves to usage pricing', line:'Product review, Monday · reached 3 of 3 teams'},
+          {id:'c5', t:'Existing customers keep their price', line:'Sales standup, Nov 6 · conflicts with the Q4 target'}
+        ]],
+        ['Stuck between teams', 'counted by team, never by person', [
+          {id:'c6', t:'Sales → Product', line:'3 actions waiting over a week'},
+          {id:'c7', t:'Customer Success → Engineering', line:'2 actions waiting on the SOC 2 letter'}
+        ]],
+        ['From what you watch', '', [
+          {id:'c8', t:'Prospects are asking about EU data residency', trend:'6 calls this month, was 1', watch:'EU data residency', a:['Ask Dana what we say today'], body:'Three were enterprise deals over $100K. Two asked whether we host in the EU.'}
+        ]]
+      ]
+    }
+  };
+  function row2(it){
+    var isOpen = open2[it.id], hasX = it.body || it.draft || it.ex;
+    var btns = (it.a || []).map(function(a, i){ return '<button type="button" data-act2="' + it.id + '" class="btn-out" style="padding:5px 12px;font-size:12.5px;white-space:nowrap' + (i === 0 && (it.draft || it.approve || /Decide/.test(a)) ? ';background:#4a5bff;color:#fff;border-color:#4a5bff' : '') + '">' + e(a) + '</button>'; }).join('');
+    var head = '<div class="f2m" data-tog="' + it.id + '">' + (hasX ? CHEV : '<span style="width:12px"></span>')
+      + '<div class="flex-1 min-w-0">' + (it.agent ? '<div class="ag mb-0.5">✦ ' + it.agent + '</div>' : '') + (it.watch ? '<div class="text-[11.5px] text-slate-400 mb-0.5">Watching: ' + e(it.watch) + '</div>' : '')
+      + '<div class="text-[14.5px] font-semibold text-slate-900">' + e(it.t) + '</div>'
+      + (it.line ? '<div class="text-[12.5px] text-slate-500 mt-0.5">' + e(it.line) + '</div>' : '') + (it.trend ? '<div class="mt-1"><span class="trend">' + e(it.trend) + '</span></div>' : '') + '</div>'
+      + (btns ? '<div class="flex items-center gap-2" data-stop>' + (it.draft || it.approve ? '' : btns) + (it.draft || it.approve ? (isOpen ? '' : btns) : '') + '</div>' : '')
+      + (!it.agent && !it.trend && !it.body && v2 === 'me' ? '<button type="button" data-done2="' + it.id + '" class="text-[12px] text-slate-400 hover:text-slate-900" data-stop>Done</button>' : '') + '</div>';
+    var body = '';
+    if (isOpen && hasX) {
+      body = '<div class="f2x">' + (it.body ? '<p class="text-[13.5px] leading-[1.6] text-slate-600">' + e(it.body) + '</p>' : '')
+        + (it.draft ? '<div class="rounded-lg border border-slate-200 bg-white px-3.5 py-3 text-[13.5px] leading-[1.55] text-slate-700">' + e(it.draft) + '</div>' : '')
+        + (it.ex ? '<div class="mt-2.5 rounded-lg bg-slate-50 px-3 py-1">' + it.ex.map(function(x){ return '<div class="ex"><span class="font-medium text-slate-900">' + x[0] + '</span><span class="text-slate-400">' + x[1] + '</span><span class="truncate">' + x[2] + '</span></div>'; }).join('') + '</div>' : '')
+        + (it.src ? '<div class="mt-2 text-[12px] text-slate-400">From ' + e(it.src) + '</div>' : '')
+        + (it.approve ? '<div class="mt-3 flex items-center gap-2"><button type="button" data-approve2="' + it.id + '" class="btn-out" style="padding:6px 13px;font-size:13px;background:#4a5bff;color:#fff;border-color:#4a5bff">' + it.approve + '</button><button type="button" class="btn-out" style="padding:6px 13px;font-size:13px">Edit</button><button type="button" data-approve2="' + it.id + '" class="ml-auto text-[12.5px] text-slate-400 hover:text-slate-900">Dismiss</button></div>' : '')
+        + '</div>';
+    }
+    return '<div class="f2r' + (isOpen ? ' open' : '') + '">' + head + body + '</div>';
+  }
+  function render2(){
+    var D = D2[v2];
+    root.querySelectorAll('[data-view2] button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v2') === v2); });
+    $('[data-watch-n]').textContent = 'Watching ' + watches.length;
+    $('[data-brief2]').textContent = D.brief;
+    var h = '';
+    D.secs.forEach(function(sec){
+      var items = sec[2].filter(function(it){ return !done2[it.id]; });
+      if (!items.length) return;
+      h += '<div class="f2h"><div class="t">' + sec[0] + '<b>' + items.length + '</b></div><div class="s">' + sec[1] + '</div></div><div class="f2">' + items.map(row2).join('') + '</div>';
+    });
+    if (v2 === 'company') h += '<div class="mt-8 text-[12.5px] text-slate-500 text-center">6 issues are being handled by your VPs · <a href="#" class="text-brand-600">Show</a></div>';
+    h += '<div class="mt-' + (v2 === 'company' ? '3' : '8') + ' text-[12.5px] text-slate-500 text-center">Agents did 23 things today · <a href="agents.html" class="text-brand-600">See what they did</a></div>';
+    h += '<div class="mt-6 text-center text-[13px] text-slate-400">You’re caught up.</div>';
+    $('[data-f2]').innerHTML = h;
+    var need = D2.me.secs[0][2].concat(D2.me.secs[1][2]).filter(function(it){ return !done2[it.id]; }).length;
+    var b = $('[data-ready-badge]'); b.textContent = need || ''; b.style.display = need ? '' : 'none';
+  }
+  root.addEventListener('click', function(ev){
+    var t;
+    if ((t = ev.target.closest('[data-v2]'))) { v2 = t.getAttribute('data-v2'); open2 = {}; render2(); return; }
+    if ((t = ev.target.closest('[data-approve2]'))) { done2[t.getAttribute('data-approve2')] = 1; render2(); return; }
+    if ((t = ev.target.closest('[data-done2]'))) { done2[t.getAttribute('data-done2')] = 1; render2(); return; }
+    if ((t = ev.target.closest('[data-act2]'))) { var id = t.getAttribute('data-act2'); var it = [].concat.apply([], D2[v2].secs.map(function(x){ return x[2]; })).filter(function(x){ return x.id === id; })[0]; if (it && (it.draft || it.approve)) { open2[id] = 1; render2(); } return; }
+    if (ev.target.closest('[data-stop]')) return;
+    if ((t = ev.target.closest('[data-tog]'))) { var k = t.getAttribute('data-tog'); open2[k] = !open2[k]; render2(); return; }
+    if (ev.target.closest('[data-watch-add2]')) { var v = $('[data-watch-in]').value.trim(); if (v) { watches.push(v); $('[data-watch-in]').value = ''; $('[data-watch]').classList.add('hidden'); render2(); } return; }
+  });
+  /* ── Today layout (from Screen 20) ── */
+  var I3 = {
+    decision:'<path d="M12 3v18M3 12h18"/>', pattern:'<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>', watch:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',
+    account:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1"/>', team:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>', agent:'<path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/>',
+    reply:'<polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>', ask:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', approve:'<polyline points="20 6 9 17 4 12"/>'
+  };
+  function i3(k, sz){ return '<svg width="' + (sz || 14) + '" height="' + (sz || 14) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + I3[k] + '</svg>'; }
+  var RC = {
+    na:[
+      ['Pricing vs the Q4 target', 'Sales and Finance disagree. $310K of Q4 at stake. Leadership sync, Thu.'],
+      ['Security reviews are stalling renewals', '4 of 6 renewals, $610K waiting. Ask Mia for a plan.'],
+      ['The Q1 hiring plan is unsigned', 'Mia and Priya are waiting on it. Headcount freezes Dec 1.'],
+      ['Globex renews Nov 30', 'The security review has not started. It took 9 days last year.'],
+      ['Board deck numbers went quiet', 'Nothing from Finance since Nov 18. The board meets Dec 4.']],
+    iss:[
+      ['Confidence in the Q1 roadmap is dropping', 'Raised in 9 Contexts, up from 3. Product and Sales.'],
+      ['No answer on EU data residency', '6 prospects asked this month. 3 are deals over $100K.'],
+      ['Initech has no deal lead', '$90K, open 3 weeks. Go-live moved to Jan 12.']],
+    act:[
+      ['Reply to Sarah on the Pendo renewal quote', 'You said you would reply by Friday.'],
+      ['Book the Q1 roadmap review with Product', 'You told Priya you would set a date this week.'],
+      ['Send Priya the Q4 numbers for the board deck', 'Agreed in the Leadership sync on Nov 18.']]
+  };
+  var FEED3 = [
+    ['9:12am','agent','Rising Issues sent the leadership brief','4 issues · Q1 roadmap confidence leads','Open'],
+    ['8:55am','agent','Meeting Follow Up drafted a follow-up to Acme Corp','Waiting for you','Review draft'],
+    ['8:40am','account','Globex asked for the security questionnaire again','Email to Tom Harris · renews Nov 30'],
+    ['8:30am','agent','Renewal Watch flagged Pendo','Renews Dec 9 · $210K · usage down 18%','Open'],
+    ['Yesterday','agent','Departing Employee Handover finished Sam Kelly’s handover','Waiting for you','Approve'],
+    ['Yesterday','decision','Starter plan moves to usage pricing','Product review · 340 Starter accounts move in January'],
+    ['Yesterday','agent','Meeting Follow Up sent 4 recaps','Leadership sync, Sales standup and 2 more'],
+    ['Mon','agent','Deal Desk stopped. Its Salesforce sign-in expired.','No deal summaries since Monday','Reconnect']
+  ];
+  var naOpen = false;
+  function render3(){
+    root.querySelectorAll('[data-rc]').forEach(function(box){ var k = box.getAttribute('data-rc'), rows = RC[k];
+      box.innerHTML = rows.map(function(r, i){ return '<div class="rr' + (k === 'na' && i > 2 && !naOpen ? ' hidden' : '') + '"><span class="rk nm-rank-text">' + (i + 1) + '</span><div class="min-w-0"><div class="rrt">' + e(r[0]) + '</div><div class="rrm">' + e(r[1]) + '</div></div></div>'; }).join('')
+        + (k === 'na' ? '<div class="border-t border-slate-100 px-4 py-2.5"><button type="button" class="text-[12px] text-brand-600 font-medium" data-na-more>' + (naOpen ? 'Show less' : 'Show 2 more') + '</button></div>' : ''); });
+    $('[data-feed3]').innerHTML = FEED3.map(function(f){ return '<div class="t3-row"><span class="t3-time">' + f[0] + '</span><span class="t3-ic" style="width:26px;height:26px">' + i3(f[1], 13) + '</span><div class="flex-1 min-w-0"><div class="text-[14px] text-slate-900">' + e(f[2]) + '</div><div class="text-[12px] text-slate-500 mt-0.5 truncate">' + e(f[3]) + '</div></div>' + (f[4] ? '<button type="button" class="btn-out shrink-0" style="padding:4px 11px;font-size:12.5px">' + f[4] + '</button>' : '') + '</div>'; }).join('');
+    var b = $('[data-ready-badge]'); if (b) b.textContent = RC.na.length;
+  }
+  root.addEventListener('click', function(ev){
+    var t;
+    if (ev.target.closest('[data-na-more]')) { naOpen = !naOpen; render3(); return; }
+    if (ev.target.closest('[data-watch-add3]')) { var v = $('[data-watch-in]').value.trim(); if (v) { FEED3.unshift(['Now','watch','Watching: ' + v,'New matches will show here']); $('[data-watch-in]').value = ''; $('[data-watch]').classList.add('hidden'); render3(); } return; }
+  });
+  top(); seeR(); render3();
+})();
+</script>
+</body>
+</html>

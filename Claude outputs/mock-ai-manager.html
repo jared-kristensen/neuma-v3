@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neuma as manager · Three screens</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: Inter, system-ui, sans-serif; background:#f8fafc; color:#0f172a; }
+  .frame { background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden; max-width:1280px; }
+  .side { width:200px; border-right:1px solid #e2e8f0; background:#fafbfc; padding:22px 14px; flex-shrink:0; }
+  .nl { font-size:13px; padding:5px 9px; border-radius:6px; color:#334155; }
+  .nl.on { background:#fff; border:1px solid #e2e8f0; color:#0f172a; }
+  .nsub { font-size:12.5px; padding:4px 9px 4px 20px; color:#64748b; }
+  .nsub.on { color:#0f172a; font-weight:600; }
+  .mk { width:18px; height:18px; background:linear-gradient(135deg,#FF7A4D,#F59DA6 45%,#C5A6E8); clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,55% 15%,55% 45%,85% 45%,85% 15%,55% 15%); }
+  .me { border-radius:8px; background:linear-gradient(135deg,#FF7A4D,#F59DA6 50%,#C5A6E8); flex-shrink:0; }
+  .lab { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#94a3b8; font-family:ui-monospace,monospace; }
+  .b { font-size:13px; padding:7px 14px; border-radius:9px; border:1px solid #e2e8f0; background:#fff; white-space:nowrap; }
+  .bp { background:#0f172a; color:#fff; border-color:#0f172a; }
+  .chip { font-size:12px; padding:3px 9px; border-radius:99px; border:1px solid #e2e8f0; background:#fff; color:#475569; white-space:nowrap; }
+  .box { border:1px solid #e2e8f0; border-radius:12px; background:#fff; }
+  .t { font-size:14px; font-weight:600; }
+  .m { font-size:12.5px; color:#64748b; line-height:1.45; }
+  .ok { color:#059669; } .warn { color:#b45309; } .bad { color:#dc2626; }
+  .dot { width:7px; height:7px; border-radius:9px; display:inline-block; flex-shrink:0; }
+  .av { width:26px; height:26px; border-radius:99px; background:#e2e8f0; color:#334155; font-size:11px; font-weight:600; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .ag { width:26px; height:26px; border-radius:7px; background:#eef1ff; color:#4a5bff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .bar { height:5px; border-radius:9px; background:#f1f5f9; overflow:hidden; width:72px; }
+  .bar span { display:block; height:100%; border-radius:9px; }
+  th { font-size:11.5px; font-weight:500; color:#94a3b8; text-align:left; padding:0 12px 8px; }
+  td { font-size:13px; padding:11px 12px; border-top:1px solid #f1f5f9; vertical-align:middle; }
+  .src { color:#64748b; text-decoration:underline; text-decoration-color:#cbd5e1; text-underline-offset:3px; }
+  .tl { position:relative; padding-left:26px; }
+  .tl:before { content:''; position:absolute; left:8px; top:6px; bottom:6px; width:1.5px; background:#e2e8f0; }
+  .ev { position:relative; padding:0 0 18px; }
+  .ev .pin { position:absolute; left:-26px; top:2px; width:17px; height:17px; border-radius:99px; background:#fff; border:1.5px solid #cbd5e1; display:flex; align-items:center; justify-content:center; }
+  .ev .pin.done { background:#0f172a; border-color:#0f172a; color:#fff; }
+  .ev .pin.now { border:2px solid #4A5BFF; }
+  .seg { display:flex; border:1px solid #e2e8f0; border-radius:9px; overflow:hidden; }
+  .seg span { font-size:12px; padding:5px 11px; color:#64748b; border-left:1px solid #e2e8f0; white-space:nowrap; }
+  .seg span:first-child { border-left:0; }
+  .seg span.on { background:#0f172a; color:#fff; font-weight:500; }
+  .note { font-size:12.5px; color:#475569; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; padding:10px 12px; }
+</style>
+</head>
+<body class="p-8 space-y-14">
+
+<div>
+  <div class="lab">Mockups · Neuma as manager · Round 1</div>
+  <h1 class="text-[24px] font-semibold mt-1">Neuma runs the management loop</h1>
+  <p class="text-[13.5px] text-slate-500 mt-1 max-w-[920px]">Three screens. A team lead's view of people and agents, the loop that chases every commitment, and the settings that decide what Neuma may do alone. Same company and sample data as the For you mocks.</p>
+</div>
+
+<!-- ================= 1 · TEAM VIEW ================= -->
+<section>
+  <div class="mb-3"><div class="text-[16px] font-semibold">1 · Team view</div><div class="text-[13px] text-slate-500 mt-0.5">Sarah leads Sales. She sees commitments, load and patterns for each person and agent. She does not see their private coaching. The 1:1 brief is written for her.</div></div>
+  <div class="frame flex">
+    <div class="side">
+      <div class="flex items-center gap-2 px-2 mb-6"><span class="mk"></span><span class="font-semibold text-[15px]">neuma</span></div>
+      <div class="space-y-0.5">
+        <div class="nl">For you</div><div class="nl">Contexts</div><div class="nl on">Teams</div>
+        <div class="nsub on">Sales</div><div class="nsub">Customer Success</div>
+        <div class="nl">People</div><div class="nl">Jobs</div><div class="nl">Settings</div>
+      </div>
+    </div>
+    <div class="flex-1 px-9 py-8" style="min-height:720px">
+      <div class="flex items-start justify-between">
+        <div>
+          <div class="text-[22px] font-semibold">Sales</div>
+          <div class="m mt-1">Led by Sarah M. · 5 people · 2 agents · Q1 target: $1.2M new ARR, 61% to date</div>
+        </div>
+        <div class="flex gap-2"><button class="b">Share</button><button class="b bp">Ask about Sales</button></div>
+      </div>
+
+      <div class="grid grid-cols-4 gap-3 mt-6">
+        <div class="box p-4"><div class="m">Kept this week</div><div class="text-[22px] font-semibold mt-1">31</div><div class="text-[12px] ok mt-0.5">89% on time, up from 81%</div></div>
+        <div class="box p-4"><div class="m">Slipping</div><div class="text-[22px] font-semibold mt-1 warn">4</div><div class="text-[12px] text-slate-500 mt-0.5">Neuma has followed up on all 4</div></div>
+        <div class="box p-4"><div class="m">Stuck</div><div class="text-[22px] font-semibold mt-1 bad">2</div><div class="text-[12px] text-slate-500 mt-0.5">Both need you</div></div>
+        <div class="box p-4"><div class="m">Status meetings removed</div><div class="text-[22px] font-semibold mt-1">3 hrs</div><div class="text-[12px] text-slate-500 mt-0.5">a week, across the team</div></div>
+      </div>
+
+      <div class="flex gap-6 mt-6">
+        <div class="flex-1 box pt-4 pb-1">
+          <div class="flex items-center justify-between px-4 mb-3"><div class="t">People and agents</div><div class="text-[12px] text-slate-400">Last 4 weeks</div></div>
+          <table class="w-full">
+            <tr><th>Member</th><th>Open</th><th>Kept on time</th><th>Load</th><th>Pattern</th></tr>
+            <tr><td><div class="flex items-center gap-2.5"><span class="av">DK</span>Daniel K.</div></td><td>7</td><td><div class="flex items-center gap-2"><div class="bar"><span style="width:62%;background:#f59e0b"></span></div><span class="text-[12px] warn">62%</span></div></td><td><span class="chip">High</span></td><td class="text-[12.5px] text-slate-600">Late on follow-ups after demos, 3 weeks running</td></tr>
+            <tr><td><div class="flex items-center gap-2.5"><span class="av">TH</span>Tom Harris</div></td><td>5</td><td><div class="flex items-center gap-2"><div class="bar"><span style="width:94%;background:#10b981"></span></div><span class="text-[12px] ok">94%</span></div></td><td><span class="chip">Normal</span></td><td class="text-[12.5px] text-slate-600">Picked up Globex security review</td></tr>
+            <tr><td><div class="flex items-center gap-2.5"><span class="av">MI</span>Mia L.</div></td><td>4</td><td><div class="flex items-center gap-2"><div class="bar"><span style="width:91%;background:#10b981"></span></div><span class="text-[12px] ok">91%</span></div></td><td><span class="chip">Light</span></td><td class="text-[12.5px] text-slate-600">Has room for 2 more accounts</td></tr>
+            <tr><td><div class="flex items-center gap-2.5"><span class="av">RP</span>Raj P.</div></td><td>6</td><td><div class="flex items-center gap-2"><div class="bar"><span style="width:85%;background:#10b981"></span></div><span class="text-[12px] ok">85%</span></div></td><td><span class="chip">Normal</span></td><td class="text-[12.5px] text-slate-600">Waiting on Product for Initech SSO answer</td></tr>
+            <tr><td><div class="flex items-center gap-2.5"><span class="av">AN</span>Ana N.</div></td><td>3</td><td><div class="flex items-center gap-2"><div class="bar"><span style="width:88%;background:#10b981"></span></div><span class="text-[12px] ok">88%</span></div></td><td><span class="chip">Normal</span></td><td class="text-[12.5px] text-slate-600">Started 3 weeks ago</td></tr>
+            <tr><td><div class="flex items-center gap-2.5"><span class="ag">OB</span>Outbound agent</div></td><td>212</td><td><div class="flex items-center gap-2"><div class="bar"><span style="width:97%;background:#10b981"></span></div><span class="text-[12px] ok">97%</span></div></td><td><span class="chip">Agent</span></td><td class="text-[12.5px] text-slate-600">Reply rate down 2 pts since pricing change</td></tr>
+            <tr><td><div class="flex items-center gap-2.5"><span class="ag">RN</span>Renewal agent</div></td><td>18</td><td><div class="flex items-center gap-2"><div class="bar"><span style="width:100%;background:#10b981"></span></div><span class="text-[12px] ok">100%</span></div></td><td><span class="chip">Agent</span></td><td class="text-[12.5px] text-slate-600">Flagged 2 renewals with no owner</td></tr>
+          </table>
+        </div>
+
+        <div class="w-[330px] space-y-4">
+          <div class="box p-4">
+            <div class="t">Needs you</div>
+            <div class="mt-3 space-y-3">
+              <div class="flex gap-2.5"><span class="dot mt-1.5" style="background:#dc2626"></span><div><div class="text-[13px]">Initech SSO answer stuck with Product for 9 days. Deal closes Dec 12.</div><div class="text-[12px] text-slate-400 mt-0.5">Raj asked twice · <span class="src">Sales standup</span></div><div class="flex gap-2 mt-2"><button class="b" style="padding:4px 10px;font-size:12px">Raise with Product lead</button></div></div></div>
+              <div class="flex gap-2.5"><span class="dot mt-1.5" style="background:#dc2626"></span><div><div class="text-[13px]">Two renewals in December have no owner.</div><div class="text-[12px] text-slate-400 mt-0.5">Renewal agent · Neuma suggests Mia</div><div class="flex gap-2 mt-2"><button class="b bp" style="padding:4px 10px;font-size:12px">Assign to Mia</button><button class="b" style="padding:4px 10px;font-size:12px">Choose</button></div></div></div>
+            </div>
+          </div>
+          <div class="box p-4">
+            <div class="flex items-center justify-between"><div class="t">1:1 brief · Daniel K.</div><span class="text-[12px] text-slate-400">Thu 10:00</span></div>
+            <ul class="mt-3 space-y-2 text-[13px] text-slate-700 list-disc pl-4">
+              <li>Demo follow-ups late 3 weeks running. 4 of 6 went out after 48 hrs.</li>
+              <li>Carrying 9 active deals, the most on the team.</li>
+              <li>Raised in Monday standup that demo prep takes his afternoons.</li>
+            </ul>
+            <div class="text-[12.5px] text-slate-500 mt-3">Suggested ask: move 2 deals to Mia and let the Outbound agent draft demo follow-ups.</div>
+          </div>
+          <div class="note">Coaching Neuma gives Daniel stays private to Daniel. Sarah sees commitments, load and patterns.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 · COMMITMENT LOOP ================= -->
+<section>
+  <div class="mb-3"><div class="text-[16px] font-semibold">2 · The commitment loop</div><div class="text-[13px] text-slate-500 mt-0.5">Every action gets an owner and a date the moment it is spoken. Neuma follows up, closes it when evidence appears, and escalates it when it sticks. Left: what Monday's standup produced. Right: one action from spoken to closed, and one escalated.</div></div>
+  <div class="frame flex">
+    <div class="side">
+      <div class="flex items-center gap-2 px-2 mb-6"><span class="mk"></span><span class="font-semibold text-[15px]">neuma</span></div>
+      <div class="space-y-0.5"><div class="nl">For you</div><div class="nl on">Contexts</div><div class="nsub on">Sales standup</div><div class="nl">Teams</div><div class="nl">People</div><div class="nl">Jobs</div><div class="nl">Settings</div></div>
+    </div>
+    <div class="flex-1 px-9 py-8" style="min-height:700px">
+      <div class="m">Meetings · Recurring</div>
+      <div class="text-[22px] font-semibold mt-0.5">Sales standup · Mon, Nov 23</div>
+      <div class="m mt-1">22 min · 6 attendees · agenda built by Neuma from 5 open items</div>
+
+      <div class="flex gap-6 mt-6">
+        <div class="w-[440px] box p-4">
+          <div class="flex items-center justify-between"><div class="t">Actions from this meeting</div><span class="text-[12px] text-slate-400">5 confirmed · 1 waiting</span></div>
+          <div class="mt-3 divide-y divide-slate-100">
+            <div class="py-3 flex gap-3"><span class="av">TH</span><div class="flex-1"><div class="text-[13px]">Return Globex security questionnaire</div><div class="text-[12px] text-slate-400 mt-0.5">Tom · due Wed · <span class="ok">Closed automatically</span></div></div></div>
+            <div class="py-3 flex gap-3"><span class="av">RP</span><div class="flex-1"><div class="text-[13px]">Get Initech SSO answer from Product</div><div class="text-[12px] text-slate-400 mt-0.5">Raj · due Tue · <span class="bad">Escalated to Sarah</span></div></div></div>
+            <div class="py-3 flex gap-3"><span class="av">DK</span><div class="flex-1"><div class="text-[13px]">Send Acme demo recap and pricing</div><div class="text-[12px] text-slate-400 mt-0.5">Daniel · due today · <span class="warn">Nudged at 9:00</span></div></div></div>
+            <div class="py-3 flex gap-3"><span class="av">MI</span><div class="flex-1"><div class="text-[13px]">Draft Q1 territory split</div><div class="text-[12px] text-slate-400 mt-0.5">Mia · due Fri · On track</div></div></div>
+            <div class="py-3 flex gap-3"><span class="ag">OB</span><div class="flex-1"><div class="text-[13px]">Re-run outbound sequence with new pricing</div><div class="text-[12px] text-slate-400 mt-0.5">Outbound agent · due Tue · <span class="ok">Done</span></div></div></div>
+            <div class="py-3 flex gap-3 bg-slate-50 -mx-4 px-4"><span class="av">AN</span><div class="flex-1"><div class="text-[13px]">Shadow two Globex calls</div><div class="text-[12px] text-slate-400 mt-0.5">Ana · no date said · waiting for Ana to confirm</div><div class="flex gap-2 mt-2"><button class="b bp" style="padding:4px 10px;font-size:12px">Confirm for Fri</button><button class="b" style="padding:4px 10px;font-size:12px">Change</button><button class="b" style="padding:4px 10px;font-size:12px">Not mine</button></div></div></div>
+          </div>
+        </div>
+
+        <div class="flex-1 space-y-5">
+          <div class="box p-5">
+            <div class="flex items-center justify-between"><div class="t">Return Globex security questionnaire</div><span class="chip" style="color:#059669;border-color:#a7f3d0;background:#ecfdf5">Closed</span></div>
+            <div class="tl mt-4">
+              <div class="ev"><span class="pin done"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><polyline points="20 6 9 17 4 12"/></svg></span><div class="text-[13px]"><b>Spoken</b> · Mon 9:14</div><div class="text-[13px] text-slate-600 mt-0.5">Tom: "I'll get the Globex questionnaire back to them by Wednesday."</div></div>
+              <div class="ev"><span class="pin done"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><polyline points="20 6 9 17 4 12"/></svg></span><div class="text-[13px]"><b>Confirmed</b> · Mon 9:40</div><div class="text-[13px] text-slate-600 mt-0.5">Tom confirmed owner and date in one tap from Slack.</div></div>
+              <div class="ev"><span class="pin done"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><polyline points="20 6 9 17 4 12"/></svg></span><div class="text-[13px]"><b>Followed up</b> · Tue 16:00</div><div class="box mt-2 p-3 bg-slate-50/60 text-[13px] text-slate-700">Tom, the Globex questionnaire is due tomorrow. Last year's answers are attached. 31 of 44 still apply.</div></div>
+              <div class="ev" style="padding-bottom:0"><span class="pin done"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><polyline points="20 6 9 17 4 12"/></svg></span><div class="text-[13px]"><b>Closed on evidence</b> · Wed 11:22</div><div class="text-[13px] text-slate-600 mt-0.5">Tom emailed the completed questionnaire to Globex. <span class="src">Email: Globex security review</span></div></div>
+            </div>
+          </div>
+
+          <div class="box p-5">
+            <div class="flex items-center justify-between"><div class="t">Get Initech SSO answer from Product</div><span class="chip" style="color:#dc2626;border-color:#fecaca;background:#fef2f2">Escalated</span></div>
+            <div class="tl mt-4">
+              <div class="ev"><span class="pin done"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><polyline points="20 6 9 17 4 12"/></svg></span><div class="text-[13px]"><b>Followed up twice</b> · Tue, Thu</div><div class="text-[13px] text-slate-600 mt-0.5">Raj asked Product in #product-questions both times. No answer.</div></div>
+              <div class="ev" style="padding-bottom:0"><span class="pin now"></span><div class="text-[13px]"><b>Escalated to Sarah</b> · Fri 9:00</div><div class="text-[13px] text-slate-600 mt-0.5">Blocking a $140K deal closing Dec 12. Product discussed SSO in last week's roadmap review and deferred it to Q2. <span class="src">Roadmap review</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 · AUTONOMY ================= -->
+<section>
+  <div class="mb-3"><div class="text-[16px] font-semibold">3 · What Neuma may do</div><div class="text-[13px] text-slate-500 mt-0.5">An admin setting. Each kind of management work has a dial: observe, suggest, act with approval, act. Customers start low and move up as trust builds. Every action is logged.</div></div>
+  <div class="frame flex">
+    <div class="side">
+      <div class="flex items-center gap-2 px-2 mb-6"><span class="mk"></span><span class="font-semibold text-[15px]">neuma</span></div>
+      <div class="space-y-0.5"><div class="nl">For you</div><div class="nl">Contexts</div><div class="nl">Teams</div><div class="nl">People</div><div class="nl">Jobs</div><div class="nl on">Settings</div><div class="nsub">Workspace</div><div class="nsub">People</div><div class="nsub">Access</div><div class="nsub on">Autonomy</div></div>
+    </div>
+    <div class="flex-1 px-9 py-8" style="min-height:640px">
+      <div class="text-[22px] font-semibold">Autonomy</div>
+      <div class="m mt-1">What Neuma may do without asking. Applies to the whole workspace. Teams can set a lower level, never higher.</div>
+
+      <div class="flex gap-6 mt-6">
+        <div class="flex-1 box">
+          <div class="px-5 py-3 flex text-[11.5px] text-slate-400 border-b border-slate-100"><div class="flex-1">Work</div><div>Level</div></div>
+          <div class="divide-y divide-slate-100">
+            <div class="px-5 py-4 flex items-center gap-4"><div class="flex-1"><div class="text-[13.5px] font-medium">Record actions, issues and decisions</div><div class="m">From meetings, email and Slack</div></div><div class="seg"><span>Observe</span><span>Suggest</span><span>With approval</span><span class="on">Act</span></div></div>
+            <div class="px-5 py-4 flex items-center gap-4"><div class="flex-1"><div class="text-[13.5px] font-medium">Build meeting agendas</div><div class="m">From open items in the meeting's Context</div></div><div class="seg"><span>Observe</span><span>Suggest</span><span>With approval</span><span class="on">Act</span></div></div>
+            <div class="px-5 py-4 flex items-center gap-4"><div class="flex-1"><div class="text-[13.5px] font-medium">Follow up on actions</div><div class="m">Slack or email to the owner before the due date</div></div><div class="seg"><span>Observe</span><span>Suggest</span><span>With approval</span><span class="on">Act</span></div></div>
+            <div class="px-5 py-4 flex items-center gap-4"><div class="flex-1"><div class="text-[13.5px] font-medium">Close actions on evidence</div><div class="m">The owner gets one tap to reopen</div></div><div class="seg"><span>Observe</span><span>Suggest</span><span class="on">With approval</span><span>Act</span></div></div>
+            <div class="px-5 py-4 flex items-center gap-4"><div class="flex-1"><div class="text-[13.5px] font-medium">Escalate stuck items</div><div class="m">To the owner's lead, with the context attached</div></div><div class="seg"><span>Observe</span><span>Suggest</span><span class="on">With approval</span><span>Act</span></div></div>
+            <div class="px-5 py-4 flex items-center gap-4"><div class="flex-1"><div class="text-[13.5px] font-medium">Assign work to agents</div><div class="m">Agents connected under Jobs</div></div><div class="seg"><span>Observe</span><span>Suggest</span><span class="on">With approval</span><span>Act</span></div></div>
+            <div class="px-5 py-4 flex items-center gap-4"><div class="flex-1"><div class="text-[13.5px] font-medium">Reassign work between people</div><div class="m">Based on load and fit</div></div><div class="seg"><span>Observe</span><span class="on">Suggest</span><span>With approval</span><span>Act</span></div></div>
+            <div class="px-5 py-4 flex items-center gap-4"><div class="flex-1"><div class="text-[13.5px] font-medium">Show performance patterns to leads</div><div class="m">Kept on time, load and patterns on the Team view</div></div><div class="seg"><span class="on">Observe</span><span>Suggest</span><span>With approval</span><span>Act</span></div></div>
+            <div class="px-5 py-4 flex items-center gap-4 bg-slate-50/70"><div class="flex-1"><div class="text-[13.5px] font-medium flex items-center gap-2">Private coaching <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="m">Always private to the person. Nobody can change this.</div></div><span class="text-[12px] text-slate-500">Locked</span></div>
+          </div>
+        </div>
+
+        <div class="w-[320px] space-y-4">
+          <div class="box p-4">
+            <div class="t">This week</div>
+            <div class="mt-3 space-y-2 text-[13px]">
+              <div class="flex justify-between"><span class="text-slate-600">Follow-ups sent</span><span>146</span></div>
+              <div class="flex justify-between"><span class="text-slate-600">Actions closed on evidence</span><span>58</span></div>
+              <div class="flex justify-between"><span class="text-slate-600">Reopened by owner</span><span>2</span></div>
+              <div class="flex justify-between"><span class="text-slate-600">Escalations approved</span><span>9 of 11</span></div>
+            </div>
+            <div class="note mt-4">Closures were right 97% of the time over 4 weeks. Moving "Close actions on evidence" to Act would save leads about 40 approvals a week.</div>
+            <button class="b mt-3 w-full">Move to Act</button>
+          </div>
+          <div class="box p-4">
+            <div class="flex items-center justify-between"><div class="t">Audit log</div><span class="src text-[12px]">See all</span></div>
+            <div class="mt-3 space-y-2.5 text-[12.5px]">
+              <div><div class="text-slate-700">Closed "Return Globex questionnaire"</div><div class="text-slate-400">Wed 11:22 · evidence: email</div></div>
+              <div><div class="text-slate-700">Escalated "Initech SSO answer" to Sarah M.</div><div class="text-slate-400">Fri 9:00 · approved by Sarah</div></div>
+              <div><div class="text-slate-700">Built agenda for Leadership sync</div><div class="text-slate-400">Thu 7:30 · 6 items</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

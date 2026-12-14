@@ -19,6 +19,19 @@
   #person .card { border:1px solid #e2e8f0; border-radius:12px; background:#fff; overflow:hidden; }
   #person .card-h { padding:10px 16px; border-bottom:1px solid #f1f5f9; display:flex; align-items:center; gap:8px; }
   #person .card-t { font-size:13px; font-weight:600; color:#0f172a; }
+  #person .ask-btn { display:inline-flex; align-items:center; gap:6px; padding:6px 14px 6px 12px; font-size:13px; font-weight:600; color:#0f172a; border:1px solid transparent; border-radius:6px;
+    background:linear-gradient(#fff,#fff) padding-box, linear-gradient(135deg,#FF7A4D,#F59DA6 45%,#C5A6E8) border-box; box-shadow:0 1px 2px rgb(0 0 0 / .04); transition:box-shadow .15s, background .15s; }
+  #person .ask-btn:hover { background:linear-gradient(135deg,#fff6f2,#fbf6ff) padding-box, linear-gradient(135deg,#FF7A4D,#F59DA6 45%,#C5A6E8) border-box; box-shadow:0 6px 16px -6px rgb(245 157 166 / .55); }
+  #person .ask-btn:active { transform:translateY(.5px); }
+  /* Like a story ring: the gradient ring around a person means their AI is there to talk to. */
+  #person .ai-story { padding:2.5px; background:linear-gradient(45deg,#FF7A4D,#F59DA6 45%,#C5A6E8); transition:transform .15s, box-shadow .15s; }
+  #person .ai-tip { position:absolute; left:50%; top:calc(100% + 8px); transform:translateX(-50%) translateY(-3px); z-index:20; white-space:nowrap; padding:4px 10px; border-radius:9999px; background:#0b0e2e; color:#fff; font-size:12px; font-weight:600; opacity:0; pointer-events:none; transition:opacity .15s, transform .15s; box-shadow:0 8px 20px -6px rgb(11 14 46 / .45); }
+  #person .ai-story:hover .ai-tip, #person .ai-story:focus-visible .ai-tip { opacity:1; transform:translateX(-50%) translateY(0); }
+  /* The avatar and the link under her name are one block: hovering either lights up both. */
+  #person .ai-link:hover, #person .ai-story:hover ~ div .ai-link { text-decoration:underline; text-decoration-color:#d9677f; text-underline-offset:3px; }
+  #person div:has(> .ai-story):has(.ai-link:hover) > .ai-story { transform:scale(1.05); box-shadow:0 6px 18px -6px rgb(245 157 166 / .7); }
+  #person .ai-story:hover { transform:scale(1.05); box-shadow:0 6px 18px -6px rgb(245 157 166 / .7); }
+  #person .ask-m { color:#64748b; } #person .ask-m.on { background:#fff; color:#0f172a; box-shadow:0 1px 2px rgb(0 0 0 / .08); }
   #person .who { font-size:11px; color:#94a3b8; margin-left:auto; display:inline-flex; align-items:center; gap:4px; }
   #person .row { padding:12px 16px; border-top:1px solid #f1f5f9; }
   #person .row:first-child { border-top:0; }
@@ -51,9 +64,9 @@
   <div class="flex items-end justify-between mb-4 gap-8">
     <div class="shrink-0">
       <div class="eyebrow">Screen 13</div>
-      <h2 class="text-[22px] font-semibold tracking-tight mt-1">People Context · Sarah M.</h2>
+      <h2 class="text-[22px] font-semibold tracking-tight mt-1">People Context · Sarah Mitchell</h2>
     </div>
-    <div class="text-sm text-slate-500 max-w-[860px] text-right">A People Context is made automatically between two people. Only the two of them can open it. Summary leads with Needs attention, which both people see, like an agenda made ahead of time. Items have no tick: Neuma clears one when what is behind it changes. Dismiss hides an item for you only. It shows 3 of up to 5, with Show 2 more. Under it, Actions shows each owner’s initials and skips anything already in Needs attention. Issues, Actions and Decisions use the Screen 3 rows. Might be useful is different for each person: it draws on other Contexts that person can open, and only they see it. Each item opens its source and can be dismissed. Meetings has its own tab. Emails feed the items and show as their source; there is no Emails tab. A shared meeting shows only what involves both people. Ask opens a panel that answers as Sarah’s AI. <span class="rounded-md bg-amber-50 px-2 py-0.5 text-[11.5px] font-medium text-amber-700 ring-1 ring-inset ring-amber-200 whitespace-nowrap">Assumed</span> Sarah’s AI draws only on this People Context. Draft follow-up writes a recap email.</div>
+    <div class="text-sm text-slate-500 max-w-[860px] text-right">A People Context is made automatically between two people. Only the two of them can open it. Summary leads with Needs attention, which both people see, like an agenda made ahead of time. Items have no tick: Neuma clears one when what is behind it changes. Dismiss hides an item for you only. It shows up to 5. Under it, Top issues and Top actions use the Screen 3 cards: ranked by Neuma, 3 each, nothing tickable. Status changes on the tabs and the Summary follows. Top actions show each owner’s initials. Neither repeats anything already in Needs attention. Issues, Actions and Decisions use the Screen 3 rows. Worth knowing is different for each person: it draws on other Contexts that person can open, and only they see it. Each item opens its source and can be dismissed. Meetings has its own tab. Emails feed the items and show as their source; there is no Emails tab. A shared meeting shows only what involves both people. The Context is shared between you and Sarah. Like the Individuals list on Screen 2, it shows one avatar and her full name. Sarah’s AI does not live here. It lives on her profile (Screen 15), which her avatar opens. Ask Neuma is the one ask button: it answers from what happened between you two, with sources.</div>
   </div>
 
   <div class="relative rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-card">
@@ -61,27 +74,25 @@
       <aside class="w-[240px] border-r border-slate-200 bg-slate-50/50 px-4 pt-8 pb-6 flex flex-col shrink-0">
         <div class="flex items-center gap-2 mb-8 px-2"><svg width="28" height="28" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><div class="nm-wordmark text-[18px]">neuma</div></div>
         <nav class="flex flex-col gap-0.5">
-          <a class="nav-link" href="feed.html">Feed</a>
           <a class="nav-link on" href="contexts.html#contexts">Contexts</a>
-          <a class="nav-link">Agents</a>
-          <a class="nav-link">Automations</a>
-          <a class="nav-link">Sources</a>
+          <a class="nav-link" href="people.html">People</a>
+          
+          <a class="nav-link" href="agents.html">Jobs</a>
+          
           <a class="nav-link" href="settings.html">Settings</a>
         </nav>
         <div class="mt-auto pt-4 border-t border-slate-200"><div class="w-full flex items-center gap-2 text-xs px-2 py-1.5"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-pink-500 flex items-center justify-center text-white text-[10px] font-semibold">JK</div><div class="text-left"><div class="font-medium text-slate-900">Jared K.</div><div class="text-slate-500">acmegtm.com</div></div></div></div>
       </aside>
 
       <main class="flex-1 min-w-0 px-10 pt-8 pb-10">
-        <a href="contexts.html#contexts" class="inline-flex items-center gap-1 text-[13px] text-slate-500 hover:text-slate-900 cursor-pointer"><svg style="margin-left:-3px" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Contexts</a>
+        <div class="flex items-center justify-between gap-4"><a href="contexts.html#contexts" class="inline-flex items-center gap-1 text-[13px] text-slate-500 hover:text-slate-900 cursor-pointer"><svg style="margin-left:-3px" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Contexts</a><span class="inline-flex items-center gap-1 text-[12.5px] text-slate-400 whitespace-nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you and Sarah can see this</span></div>
         <div class="mt-3 flex items-center gap-3">
-          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white text-[12px] font-semibold shrink-0">SM</div>
-          <h1 class="flex-1 min-w-0 text-[24px] font-semibold tracking-tight text-slate-900 leading-tight truncate">Sarah M.</h1>
-          <span class="text-[12px] text-slate-400 inline-flex items-center gap-1.5 whitespace-nowrap mr-1"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you and Sarah</span>
-          <button type="button" data-ask-open class="btn-out inline-flex items-center gap-1.5 whitespace-nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="#6c7aff"><path d="M10 2l1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8z"/><path d="M18 13l.9 2.6L21.5 16.5l-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9z"/></svg>Ask Sarah’s AI</button>
-          <div class="relative" data-pmorewrap><button type="button" class="btn-out inline-flex items-center justify-center w-9 px-0" title="More" data-pmore>⋯</button><div class="hidden absolute right-0 top-full mt-1 w-[180px] rounded-lg border border-slate-200 bg-white py-1 z-40 text-left" data-pmoremenu style="box-shadow:0 16px 40px -8px rgba(15,23,42,.2)"><button type="button" data-pmenu-item class="w-full px-3 py-2 text-[13px] text-slate-700 hover:bg-slate-50 text-left">Copy link</button><div class="my-1 h-px bg-slate-100"></div><button type="button" data-pmenu-item class="w-full px-3 py-2 text-[13px] text-slate-700 hover:bg-slate-50 text-left">Hide for me</button></div></div>
+          <a href="profile.html" title="Open Sarah’s profile. Her AI is on." class="relative inline-flex shrink-0 rounded-full transition-transform hover:scale-105"><span class="rounded-full inline-flex" style="padding:2.5px;background:conic-gradient(from 210deg,#FF7A4D,#F59DA6,#C5A6E8,#8e9eff,#C5A6E8,#F59DA6,#FF7A4D)"><span class="block rounded-full bg-white" style="padding:2px"><span class="w-11 h-11 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white text-[14px] font-semibold">SM</span></span></span><span class="absolute rounded-full bg-emerald-500" style="width:12px;height:12px;right:2px;bottom:2px;box-shadow:0 0 0 2.5px #fff"></span></a>
+          <h1 class="flex-1 min-w-0 text-[24px] font-semibold tracking-tight text-slate-900 leading-tight truncate">Sarah Mitchell</h1>
+          <button type="button" data-ask-open data-ask-mode-open="ctx" class="btn-out inline-flex items-center gap-1.5 whitespace-nowrap" title="Answers from your meetings and emails with Sarah"><svg width="13" height="13" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg>Ask Neuma</button>
+          <div class="relative" data-pmorewrap><button type="button" class="btn-out inline-flex items-center justify-center w-9 px-0" title="More" data-pmore>⋯</button><div class="hidden absolute right-0 top-full mt-1 w-[180px] rounded-lg border border-slate-200 bg-white py-1 z-40 text-left" data-pmoremenu style="box-shadow:0 16px 40px -8px rgba(15,23,42,.2)"><a href="profile.html" class="block w-full px-3 py-2 text-[13px] text-slate-700 hover:bg-slate-50 text-left">Open Sarah’s profile</a><button type="button" data-pmenu-item class="w-full px-3 py-2 text-[13px] text-slate-700 hover:bg-slate-50 text-left">Copy link</button><div class="my-1 h-px bg-slate-100"></div><button type="button" data-pmenu-item class="w-full px-3 py-2 text-[13px] text-slate-700 hover:bg-slate-50 text-left">Hide for me</button></div></div>
         </div>
 
-        <div class="mt-2 flex items-center gap-2 text-[13px] text-slate-500"><span>Customer Success</span><span class="text-slate-300">·</span><span>You meet weekly</span><span class="text-slate-300">·</span><span>Last spoke 5d ago</span><span class="text-slate-300">·</span><span>Next 1:1 on Thu, Nov 19</span></div>
         <div class="mt-5 flex items-end border-b border-slate-200" data-ptabs>
           <button type="button" class="tab on" data-t="summary">Summary</button>
           <button type="button" class="tab" data-t="issues">Issues</button>
@@ -96,23 +107,23 @@
             <div class="card mb-card">
               <div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Needs attention</span><span class="text-[11px] font-semibold nm-rank-text">suggested by Neuma</span></div>
               <div data-na></div>
-              <div class="border-t border-slate-100 px-4 py-2.5"><button type="button" class="text-[12px] text-brand-600 font-medium" data-na-more>Show 2 more</button></div>
             </div>
-            <div data-s3-mirror data-acts></div>
+            <div data-top="issues"></div>
+            <div data-top="actions"></div>
           </div>
           <div class="card mb-card sm">
-            <div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Might be useful</span><span class="text-[11px] font-semibold nm-rank-text">found by Neuma</span><span class="who" title="Only you see this"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you</span></div>
+            <div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Worth knowing</span><span class="text-[11px] font-semibold nm-rank-text">found by Neuma</span><span class="who" title="Only you see this"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you</span></div>
             <div data-useful data-uk="summary"></div>
-            <div class="px-4 py-2.5 border-t border-slate-100 text-[11px] leading-[1.45] text-slate-400">From other Contexts you can open. Sarah has her own list.</div>
+            
           </div>
         </div>
 
-        <div data-pane="issues" class="hidden mt-6 grid grid-cols-[1fr_360px] gap-6 items-start"><div data-s3-mirror class="min-w-0" data-issues></div><div class="card mb-card sm"><div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Might be useful</span><span class="text-[11px] font-semibold nm-rank-text">found by Neuma</span><span class="who" title="Only you see this"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you</span></div><div data-useful data-uk="issues"></div><div class="px-4 py-2.5 border-t border-slate-100 text-[11px] leading-[1.45] text-slate-400">From other Contexts you can open. Sarah has her own list.</div></div></div>
+        <div data-pane="issues" class="hidden mt-6 grid grid-cols-[1fr_360px] gap-6 items-start"><div data-s3-mirror class="min-w-0" data-issues></div><div class="card mb-card sm"><div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Worth knowing</span><span class="text-[11px] font-semibold nm-rank-text">found by Neuma</span><span class="who" title="Only you see this"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you</span></div><div data-useful data-uk="issues"></div></div></div>
         <div data-pane="actions" class="hidden mt-6 grid grid-cols-[1fr_360px] gap-6 items-start">
           <div data-s3-mirror class="min-w-0" data-acts data-full></div>
-          <div class="space-y-5"><div class="card mb-card sm"><div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Suggested</span><span class="text-[11px] font-semibold nm-rank-text">by Neuma</span><span class="who" title="Only you see this"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you</span></div><div data-sug="actions"></div><div class="px-4 py-2.5 border-t border-slate-100 text-[11px] leading-[1.45] text-slate-400">Nothing joins the list until you add it.</div></div><div class="card mb-card sm"><div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Might be useful</span><span class="text-[11px] font-semibold nm-rank-text">found by Neuma</span><span class="who" title="Only you see this"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you</span></div><div data-useful data-uk="actions"></div><div class="px-4 py-2.5 border-t border-slate-100 text-[11px] leading-[1.45] text-slate-400">From other Contexts you can open. Sarah has her own list.</div></div></div>
+          <div class="space-y-5"><div class="card mb-card sm"><div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Worth knowing</span><span class="text-[11px] font-semibold nm-rank-text">found by Neuma</span><span class="who" title="Only you see this"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you</span></div><div data-useful data-uk="actions"></div></div><div class="card mb-card sm"><div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Suggested</span><span class="text-[11px] font-semibold nm-rank-text">by Neuma</span><span class="who" title="Only you see this"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you</span></div><div data-sug="actions"></div></div></div>
         </div>
-        <div data-pane="decisions" class="hidden mt-6 grid grid-cols-[1fr_360px] gap-6 items-start"><div data-s3-mirror class="min-w-0" data-decs></div><div class="space-y-5"><div class="card mb-card sm"><div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Suggested</span><span class="text-[11px] font-semibold nm-rank-text">by Neuma</span><span class="who" title="Only you see this"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you</span></div><div data-sug="decisions"></div><div class="px-4 py-2.5 border-t border-slate-100 text-[11px] leading-[1.45] text-slate-400">Nothing joins the list until you add it.</div></div><div class="card mb-card sm"><div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Might be useful</span><span class="text-[11px] font-semibold nm-rank-text">found by Neuma</span><span class="who" title="Only you see this"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you</span></div><div data-useful data-uk="decisions"></div><div class="px-4 py-2.5 border-t border-slate-100 text-[11px] leading-[1.45] text-slate-400">From other Contexts you can open. Sarah has her own list.</div></div></div></div>
+        <div data-pane="decisions" class="hidden mt-6 grid grid-cols-[1fr_360px] gap-6 items-start"><div data-s3-mirror class="min-w-0" data-decs></div><div class="space-y-5"><div class="card mb-card sm"><div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Worth knowing</span><span class="text-[11px] font-semibold nm-rank-text">found by Neuma</span><span class="who" title="Only you see this"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you</span></div><div data-useful data-uk="decisions"></div></div></div></div>
 
         <!-- Meetings -->
         <div data-pane="meetings" class="hidden mt-6 grid grid-cols-[340px_1fr] gap-5 items-start">
@@ -129,16 +140,19 @@
     <!-- Ask panel -->
     <div data-ask class="hidden">
       <div class="absolute inset-0 bg-slate-900/20 z-20" data-ask-close></div>
-      <aside class="absolute top-0 right-0 bottom-0 w-[460px] bg-white border-l border-slate-200 z-30 shadow-2xl flex flex-col">
-        <div class="px-6 pt-5 pb-4 border-b border-slate-100 flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white text-[11px] font-semibold">SM</div>
-          <div class="flex-1"><div class="text-[15px] font-semibold text-slate-900">Ask Sarah’s AI</div><div class="text-[12px] text-slate-500">Sarah did not write these answers.</div></div>
+      <aside class="absolute top-0 right-0 bottom-0 w-[480px] bg-white border-l border-slate-200 z-30 shadow-2xl flex flex-col">
+        <div data-ask-bar style="height:3px"></div>
+        <div data-ask-head class="px-5 py-3.5 border-b border-slate-100 flex items-center gap-3">
+          <span data-ask-who class="inline-flex shrink-0"></span>
+          <div class="flex-1 min-w-0"><div class="text-[15px] font-semibold text-slate-900 leading-tight" data-ask-title></div><div class="text-[12px] text-slate-500 truncate" data-ask-sub></div></div>
+          <button type="button" data-ask-switch class="text-[12px] font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap"></button>
           <button type="button" data-ask-close aria-label="Close" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 text-[18px] leading-none">×</button>
         </div>
-        <div class="flex-1 overflow-y-auto px-6 py-5 space-y-4" data-ask-log></div>
-        <div class="px-6 pb-3 flex flex-wrap gap-2" data-ask-chips></div>
-        <div class="px-6 pb-4"><div class="flex items-center gap-2 border border-slate-300 rounded-lg px-3 py-2 focus-within:border-brand-400"><input data-ask-in type="text" placeholder="Where does Sarah stand on the Pendo renewal?" class="flex-1 text-[13.5px] outline-none bg-transparent"><button type="button" data-ask-send class="btn-out" style="padding:3px 12px;font-size:12.5px;background:#0f172a;color:#fff;border-color:#0f172a">Ask</button></div>
-        <div class="mt-2 text-[11.5px] leading-[1.5] text-slate-400">Answers come only from this People Context: your meetings and emails with Sarah.</div></div>
+        <div class="flex-1 overflow-y-auto px-5 py-5" data-ask-log></div>
+        <div class="px-5 pb-4 pt-2">
+          <div data-ask-inwrap class="flex items-center gap-2 rounded-full border bg-white pl-1.5 pr-1.5 py-1.5"><span data-ask-inwho class="inline-flex shrink-0"></span><input data-ask-in type="text" placeholder="" class="flex-1 min-w-0 text-[13.5px] outline-none bg-transparent placeholder:text-slate-400"><button type="button" data-ask-send aria-label="Send" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-white"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button></div>
+          <div class="mt-2 px-2 text-[11.5px] leading-[1.5] text-slate-400" data-ask-foot></div>
+        </div>
       </aside>
     </div>
   </div>
@@ -163,7 +177,7 @@
   // Needs attention: no tick. Neuma clears an item when what is behind it changes. Dismiss hides it for you only.
   var NA_THUMB = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
   var NA_X = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
-  $('[data-na]').innerHTML = NA.map(function(x, i){ return '<div class="row group' + (i > 2 ? ' hidden' : '') + '" data-na-row>'
+  $('[data-na]').innerHTML = NA.map(function(x, i){ return '<div class="row group" data-na-row>'
     + '<div class="flex items-start gap-3" data-na-body><span class="w-[20px] shrink-0 flex justify-center pt-[3px]"><span class="mb-rk nm-rank-text" style="font-size:14px">' + (i + 1) + '</span></span><div class="flex-1 min-w-0"><div class="rt">' + e(x[0]) + '</div><div class="rm">' + e(x[1]) + '</div></div>'
     + '<span class="shrink-0 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity"><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-brand-600 hover:bg-brand-50 w-6 h-6" title="Useful">' + NA_THUMB + '</button><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-6 h-6" data-na-x title="Dismiss for you">' + NA_X + '</button></span></div>'
     + '<div class="hidden items-center gap-2 text-[12px] text-slate-400" data-na-gone><span class="flex-1">Dismissed for you · <span class="text-slate-500" data-dz-why></span>. Sarah still sees it.</span><button type="button" class="underline hover:text-slate-700" data-na-undo>Undo</button></div></div>'; }).join('');
@@ -179,14 +193,19 @@
     e1:['Email', 'Pendo renewal quote'], e2:['Email', 'Book of business numbers'], e3:['Email', 'January offsite'], e4:['Email', 'Pendo champion contact']};
   var ACTS = {open:[
       ['JK', 'Send the Q1 targets draft', '5 days ago', 'm1', 'na'],
+      ['SM', 'Share the per-account targets template', '5 days ago', 'm1'],
+      ['JK', 'Confirm Pendo pricing with Finance', '5 days ago', 'm1'],
+      ['SM', 'List renewal dates for every account', '5 days ago', 'm1'],
       ['SM', 'Write the Initech handover plan', '1 week ago', 'm2', 'na'],
       ['JK', 'Reply on the Pendo renewal quote', '3 days ago', 'e1'],
-      ['SM', 'Book of business numbers for Q4', '4 days ago', 'e2'],
-      ['SM', 'Chase Pendo on the renewal date', '5 days ago', 'm1'],
+      ['SM', 'Book of business numbers for Q4', '4 days ago', 'e2', '', 0, 'guess'],
+      ['SM', 'Chase Pendo on the renewal date', '5 days ago', 'm1', '', 1],
       ['JK', 'Put a date on Sarah’s promotion case', '5 days ago', 'm1'],
       ['SM', 'Answer Initech on onboarding time', '3 weeks ago', 'm5'],
       ['JK', 'Add Sarah to the January offsite invite', '6 days ago', 'e3'],
-      ['SM', 'Send the Figma renewal health check', '3 weeks ago', 'm4']],
+      ['', 'Book a room for the January offsite', '6 days ago', 'e3'],
+      ['SM', 'Send the Figma renewal health check', '3 weeks ago', 'm4'],
+      ['SM', 'Send the October Pendo usage report', '1 week ago', 'm4', '', 0, '', 'Email · Nov 16']],
     done:[
       ['JK', 'Intro Sarah to the Figma admin', '2 weeks ago', 'm3'],
       ['SM', 'Share the Pendo usage report', '3 weeks ago', 'm4'],
@@ -195,52 +214,72 @@
   var TOOLS = '<div class="ml-auto flex items-center gap-1.5"><button type="button" class="btn-out inline-flex items-center justify-center bg-slate-50" style="width:28px;height:26px;padding:0;" title="Search"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button><button type="button" class="btn-out flex items-center gap-1 bg-slate-50" style="padding:3px 9px;font-size:12px;"><span class="text-slate-400">Sort:</span><span>Default</span>' + '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400"><polyline points="6 9 12 15 18 9"/></svg></button><button type="button" class="btn-out flex items-center gap-1 bg-slate-50" style="padding:3px 9px;font-size:12px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>Filter</button></div>';
   function head(title, n, full, tab){ return '<div class="flex items-center gap-2 px-4 py-2.5 border-b border-slate-100">' + (full ? SPARK : '') + '<span class="text-[13px] font-semibold text-slate-900">' + title + '</span><span class="ml-1 num font-mono text-[11px] text-slate-400">' + n + '</span>' + (full ? TOOLS : '<a class="ml-auto text-[12px] text-brand-600 font-medium cursor-pointer" data-t="' + tab + '">See all →</a>') + '</div>'; }
   function hiddenBtn(n, word){ return '<button type="button" class="w-full flex items-center gap-1 px-4 py-1.5 border-t border-slate-100 text-[11.5px] font-medium text-slate-500 hover:bg-slate-50" data-done-toggle data-word="' + word + '">' + n + ' ' + word + ' hidden <span class="text-brand-600 ml-1">Show</span></button>'; }
+  // Suggested badge: an item Neuma proposed and someone accepted. Same badge as Screen 3.4.
+  var SUGB = '<span class="inline-flex items-center px-1.5 py-px rounded bg-[#fdf3ef] text-[10.5px] font-semibold whitespace-nowrap" title="Suggested by Neuma. Accepted by Jared K."><span class="nm-rank-text">Suggested</span></span>';
   var XI = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
-  function actRow(a, done, noSrc){
-    var w = WHO[a[0]], isMeet = a[3].charAt(0) === 'm';
-    return '<div class="group px-4 py-3 cursor-pointer hover:bg-slate-50' + (done ? ' is-done' : '') + '" data-zlrow data-owner="' + a[0] + '"><div class="flex items-start gap-2.5">'
+  // Owner: Neuma is sure (solid), guessing (dashed ring, "Neuma's guess"), or has none ("No owner"). Click to confirm or change.
+  function ownerChip(o, state){
+    if (!o) return '<button type="button" data-owner-btn class="shrink-0 inline-flex items-center gap-1 text-slate-400 hover:text-slate-700" title="No owner. Click to assign."><span class="w-4 h-4 rounded-full border border-dashed border-slate-300 bg-white"></span>No owner</button>';
+    var w = WHO[o], g = state === 'guess';
+    return '<button type="button" data-owner-btn class="w-4 h-4 shrink-0 rounded-full bg-gradient-to-br ' + w[1] + ' inline-flex items-center justify-center text-white text-[7.5px] font-semibold"' + (g ? ' style="outline:1px dashed #94a3b8;outline-offset:1.5px"' : '') + ' title="' + (g ? 'Neuma’s guess: ' + w[0] + ' Click to confirm or change.' : 'Owner: ' + w[0] + ' Click to change.') + '">' + o + '</button>';
+  }
+  function actRow(a, done, noSrc, noDate){
+    var isMeet = a[3].charAt(0) === 'm', auto = a[7];
+    return '<div class="group px-4 py-3 cursor-pointer hover:bg-slate-50' + (done || auto ? ' is-done' : '') + '" data-zlrow data-owner="' + a[0] + '"><div class="flex items-start gap-2.5">'
       + '<span class="w-[18px] shrink-0 flex justify-center pt-[2px]"><button type="button" class="zl-tick" data-zltick title="Mark complete">' + TICK + '</button></span>'
       + '<div class="flex-1 min-w-0"><div class="zl-ttl text-[13.5px] font-medium text-slate-900 leading-snug">' + e(a[1]) + '</div>'
       + '<div class="mt-1 flex items-center gap-1.5 text-[11.5px] text-slate-400 min-w-0">'
-      + '<span class="w-4 h-4 shrink-0 rounded-full bg-gradient-to-br ' + w[1] + ' inline-flex items-center justify-center text-white text-[7.5px] font-semibold" title="' + w[0] + '">' + a[0] + '</span>'
-      + '<span class="whitespace-nowrap">' + e(a[2]) + '</span>' + (noSrc ? '' : '<span class="text-slate-300">·</span>')
-      + (noSrc ? '' : '<a class="truncate text-slate-500 hover:text-slate-900 hover:underline decoration-slate-300 underline-offset-[3px] cursor-pointer"' + (isMeet ? ' data-goto-m="' + a[3] + '"' : '') + ' title="' + e(SRC[a[3]][1]) + '">' + e(SRC[a[3]][0]) + '</a>')
+      + ownerChip(a[0], a[6])
+      + (auto ? '<span class="whitespace-nowrap" title="Neuma ticked this when it saw it done. Untick to reopen.">' + e(auto) + '</span>' : '')
+      + (auto || noDate ? '' : '<span class="whitespace-nowrap">' + e(a[2]) + '</span>') + (noSrc || auto ? '' : '<span class="text-slate-300">·</span>')
+      + (noSrc || auto ? '' : '<a class="truncate text-slate-500 hover:text-slate-900 hover:underline decoration-slate-300 underline-offset-[3px] cursor-pointer"' + (isMeet ? ' data-goto-m="' + a[3] + '"' : '') + ' title="' + e(SRC[a[3]][1]) + '">' + e(SRC[a[3]][0]) + '</a>')
+      + (a[5] ? (noDate && noSrc ? '' : '<span class="text-slate-300">·</span>') + SUGB : '')
       + '<span class="ml-auto shrink-0 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">'
       + '<button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-6 h-6" data-act-x title="Dismiss">' + XI + '</button></span>'
       + '</div></div></div><div class="hidden items-center gap-2 text-[12px] text-slate-400" data-zlgone><span class="flex-1">Dismissed · <span class="text-slate-500" data-dz-why></span></span><button type="button" class="underline hover:text-slate-700" data-act-undo>Undo</button></div></div>';
   }
   $$('[data-acts]').forEach(function(box){
     var full = box.hasAttribute('data-full');
-    var rows = full ? ACTS.open : ACTS.open.filter(function(a){ return a[4] !== 'na'; }), inNA = ACTS.open.length - rows.length;
+    var rows = ACTS.open;
     box.innerHTML = '<div class="rounded-xl border border-slate-200 bg-white overflow-hidden">' + head(full ? 'Actions' : 'Actions', ACTS.open.length, full, 'actions')
       + '<div class="divide-y divide-slate-100">' + rows.map(function(a){ return actRow(a, false); }).join('') + '</div>'
-      + (inNA ? '<div class="px-4 py-1.5 border-t border-slate-100 text-[11.5px] text-slate-400">' + inNA + ' more in Needs attention</div>' : '')
-      + '<div class="hidden divide-y divide-slate-100 border-t border-slate-100" data-done-rows>' + ACTS.done.map(function(a){ return actRow(a, true); }).join('') + '</div>'
-      + (full ? hiddenBtn(ACTS.done.length, 'done') : '') + '</div>';
+      + '</div>';
   });
+  // Worth knowing: the same card as Patterns on Screen 3. Title, one line of why, then where it came from.
   var USEFUL = {
     summary:[
-      ['Initech asked for one point of contact through the handover.', 'Initech · Account', 'Nov 11'],
-      ['Pendo’s champion flagged budget pressure before the renewal.', 'Pendo · Account', 'Nov 13'],
-      ['Mia R. wants promotion cases in by Dec 5.', 'Weekly leadership sync · Meeting', 'Nov 9']],
+      ['Initech wants one point of contact', 'They asked for it through the whole handover.', 'Initech', 'Nov 11'],
+      ['Pendo flagged budget pressure', 'Their champion raised it ahead of the renewal.', 'Pendo', 'Nov 13'],
+      ['Promotion cases are due Dec 5', 'Mia R. wants them in before the Q1 review.', 'Weekly leadership sync', 'Nov 9'],
+      ['Handovers slip across the team', '3 of 5 this quarter ran late, not just Sarah’s.', 'Customer Success', 'Nov 16'],
+      ['Finance closes Q4 on Dec 1', 'The book of business numbers feed it.', 'Finance', 'Nov 12']],
     issues:[
-      ['Handovers slip across the team, not just Sarah’s. 3 of 5 this quarter ran late.', 'Customer Success · Team', 'Nov 16'],
-      ['Globex waited 3 weeks on a lead decision last quarter. The renewal slipped a month.', 'Globex · Account', 'Sep 2'],
-      ['Mia R. wants promotion cases in by Dec 5. That leaves 2 weeks to set a date.', 'Weekly leadership sync · Meeting', 'Nov 9']],
+      ['Handovers slip across the team', '3 of 5 this quarter ran late, not just Sarah’s.', 'Customer Success', 'Nov 16'],
+      ['Globex waited 3 weeks on a lead decision', 'The renewal slipped a month as a result.', 'Globex', 'Sep 2'],
+      ['Promotion cases are due Dec 5', 'That leaves 2 weeks to set a date for Sarah’s.', 'Weekly leadership sync', 'Nov 9'],
+      ['Pendo flagged budget pressure', 'It adds risk to the renewal date.', 'Pendo', 'Nov 13'],
+      ['Initech asked twice about onboarding', 'The last ask was Nov 11, still unanswered.', 'Initech', 'Nov 11']],
     actions:[
-      ['Sales standup actions slip most. Nobody follows up on them there.', 'Sales standup · Meeting', 'Nov 10'],
-      ['Initech is still waiting on the onboarding answer. They asked again on Nov 11.', 'Initech · Account', 'Nov 11'],
-      ['Finance closes Q4 numbers on Dec 1. The book of business numbers feed it.', 'Finance · Team', 'Nov 12']],
+      ['Standup actions slip most', 'Nobody follows up on them in the Sales standup.', 'Sales standup', 'Nov 10'],
+      ['Initech is still waiting on onboarding', 'They asked again on Nov 11.', 'Initech', 'Nov 11'],
+      ['Finance closes Q4 on Dec 1', 'The book of business numbers feed it.', 'Finance', 'Nov 12'],
+      ['Figma renews in January', 'The health check should land before pricing talks.', 'Figma', 'Nov 4'],
+      ['Offsite invites go out Nov 25', 'Sarah needs to be on the list before then.', 'January offsite', 'Nov 14']],
     decisions:[
-      ['The Initech lead has been put off 3 times. It now blocks 2 actions and 1 issue.', 'Sarah M. · People Context', 'Nov 12'],
-      ['Per account targets were set for all CSMs at the leadership sync.', 'Weekly leadership sync · Meeting', 'Nov 9'],
-      ['The no moves mid renewal rule was also used for Globex in September.', 'Globex · Account', 'Sep 14']]
+      ['The Initech lead keeps getting put off', 'Deferred 3 times. It now blocks 2 actions and 1 issue.', 'Initech', 'Nov 12'],
+      ['Per-account targets apply to all CSMs', 'Set at the leadership sync for the whole team.', 'Weekly leadership sync', 'Nov 9'],
+      ['Globex used the same renewal rule', 'No account moved mid-renewal there either.', 'Globex', 'Sep 14'],
+      ['Pendo pricing needs Finance sign-off', 'Renewals at current price go through Finance.', 'Finance', 'Nov 10'],
+      ['Thursday is the team’s 1:1 day', 'Most CS 1:1s moved to Thursdays in October.', 'Customer Success', 'Oct 20']]
   };
-  XI = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
-  $$('[data-useful]').forEach(function(box){ box.innerHTML = USEFUL[box.getAttribute('data-uk')].map(function(x){ return '<div class="row group relative pr-10 cursor-pointer" data-useful-row title="Open ' + e(x[1].split(' · ')[0]) + '">'
-    + '<div data-u-body><div class="rt">' + e(x[0]) + '</div><div class="rm"><span class="text-slate-600 font-medium group-hover:underline decoration-slate-300 underline-offset-[3px]">' + e(x[1].split(' · ')[0]) + '</span> · ' + e(x[1].split(' · ')[1]) + ' · ' + x[2] + '</div></div>'
-    + '<div data-u-gone class="hidden items-center gap-2 text-[12px] text-slate-400"><span class="flex-1">Dismissed</span><button type="button" class="underline hover:text-slate-700" data-u-undo>Undo</button></div>'
-    + '<button type="button" data-u-x class="absolute right-3 top-2.5 opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-6 h-6" title="Dismiss">' + XI + '</button></div>'; }).join(''); });
+  var UTHUMB = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
+  var UX = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+  $$('[data-useful]').forEach(function(box){ var list = USEFUL[box.getAttribute('data-uk')], extra = list.length - 3;
+    box.innerHTML = '<div class="divide-y divide-slate-100">' + list.map(function(x, i){ return '<div class="group relative px-4 py-2.5 pr-16 cursor-pointer hover:bg-slate-50' + (i > 2 ? ' hidden' : '') + '" data-useful-row' + (i > 2 ? ' data-u-extra' : '') + ' title="Open ' + e(x[2]) + '">'
+      + '<span class="absolute right-3 top-2.5 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity" data-u-btns><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-brand-600 hover:bg-brand-50 w-6 h-6" title="Useful">' + UTHUMB + '</button><button type="button" data-u-x class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-6 h-6" title="Dismiss">' + UX + '</button></span>'
+      + '<div data-u-body><div class="text-[12.5px] font-medium text-slate-900 leading-snug">' + e(x[0]) + '</div><p class="mt-0.5 text-[11.5px] leading-[1.45] text-slate-500">' + e(x[1]) + '</p><div class="mt-1 text-[11px] text-slate-400"><span class="text-slate-500 group-hover:underline decoration-slate-300 underline-offset-[3px]">' + e(x[2]) + '</span> · ' + x[3] + '</div></div>'
+      + '<div data-u-gone class="hidden items-center gap-2 text-[12px] text-slate-400"><span class="flex-1">Dismissed</span><button type="button" class="underline hover:text-slate-700" data-u-undo>Undo</button></div></div>'; }).join('') + '</div>'
+      + (extra > 0 ? '<button type="button" class="w-full flex items-center gap-1 px-4 py-1.5 border-t border-slate-100 text-[11.5px] font-medium text-brand-600 hover:text-brand-700 hover:bg-slate-50" data-u-more data-n="' + extra + '">Show ' + extra + ' more</button>' : ''); });
 
   // ── Issues, Actions, Decisions
   // ── Issues and Decisions: the same rows as Screen 3
@@ -248,40 +287,91 @@
   var ISS = {open:[
       ['Who leads the Initech deal', 'Sarah wants to lead it and has asked three times. The handover plan and Q1 targets both wait on this.', 'Said by Sarah M.', '2w ago', 'Critical'],
       ['Handover dates keep slipping', 'The last two handovers slipped by 2 days or more. Both came from the Sales standup with no owner check-in.', 'Identified by Neuma · 4 meetings', '3d ago', 'High'],
-      ['Sarah’s promotion case has no date', 'It goes to Mia R. in Q1. No date is agreed, and Sarah raised it again on Nov 12.', 'Said by Sarah M.', '2w ago', 'Medium']],
-    done:[['Figma admin access for Sarah', '', 'Said by Sarah M.', 'Resolved Nov 6', 'Medium']]};
+      ['Pendo renewal is at risk', 'Pendo’s champion flagged budget pressure. The renewal date is unconfirmed and the quote waits on your sign-off.', 'Identified by Neuma · 3 sources', '5d ago', 'High'],
+      ['Initech is still waiting on onboarding time', 'Sarah took the question on Oct 27. Initech asked again on Nov 11 and has no answer.', 'Said by Initech', '3w ago', 'High'],
+      ['Sarah’s promotion case has no date', 'It goes to Mia R. in Q1. No date is agreed, and Sarah raised it again on Nov 12.', 'Said by Sarah M.', '2w ago', 'Medium'],
+      ['No agreed quarter for the book of business numbers', 'Sarah asked which quarter you want on Nov 13. No reply yet.', 'Said by Sarah M.', '5d ago', 'Medium'],
+      ['Figma renewal health check is overdue', 'Agreed in your Oct 29 1:1. Not sent, and the renewal is in January.', 'Identified by Neuma · 2 meetings', '3w ago', 'Low']],
+    done:[['Figma admin access for Sarah', '', 'Said by Sarah M.', 'Resolved Nov 6', 'Medium'],
+      ['Pendo usage report for Sarah', '', 'Said by Sarah M.', 'Resolved Oct 28', 'Low']]};
   function issRow(a, done){
     return '<div class="group px-4 py-3 cursor-pointer hover:bg-slate-50' + (done ? ' is-done' : '') + '" data-zlrow><div class="flex items-start gap-2.5"><span class="zl-rk w-[18px] shrink-0 flex justify-center pt-[6px] relative"><span class="zl-dot w-2 h-2 rounded-full ' + DOT[a[4]] + '"></span><button type="button" class="zl-tick" data-zltick title="Mark resolved">' + TICK + '</button></span>'
       + '<div class="flex-1 min-w-0"><div class="zl-ttl text-[13.5px] font-medium text-slate-900 leading-snug">' + e(a[0]) + '</div>' + (a[1] ? '<p class="zl-clamp1 mt-0.5 text-[12.5px] leading-[1.5] text-slate-500">' + e(a[1]) + '</p>' : '')
       + '<div class="mt-1.5 flex items-center gap-1.5 text-[11px] text-slate-400"><span>' + e(a[3]) + '</span><span class="text-slate-300">·</span>'
-      + '<button type="button" class="badge ' + PRI[a[4]] + ' inline-flex items-center gap-0.5" style="padding:1px 4px 1px 6px;font-size:10.5px;" title="Change priority">' + a[4] + CHEV + '</button>' + (a[2].indexOf('Neuma') > -1 ? '<span class="text-slate-300">·</span><span class="nm-rank-text font-medium">' + e(a[2]) + '</span>' : '')
-      + '<span class="ml-auto flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity"><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-brand-600 hover:bg-brand-50 w-6 h-6" title="Useful">' + THUMB + '</button></span></div></div></div></div>';
+      + '<button type="button" class="badge ' + PRI[a[4]] + ' inline-flex items-center gap-0.5" style="padding:1px 4px 1px 6px;font-size:10.5px;" title="Change priority">' + a[4] + CHEV + '</button>' + (a[2].indexOf('Neuma') > -1 ? '<span class="text-slate-300">·</span><span class="inline-flex items-center px-1.5 py-px rounded bg-[#fdf3ef] text-[10.5px] font-semibold whitespace-nowrap" title="' + e(a[2].replace('Identified by Neuma · ', 'Seen across ')) + '. No one raised it directly, so Neuma did."><span class="nm-rank-text">Raised by Neuma</span></span>' : '')
+      + '<span class="ml-auto flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity"><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-brand-600 hover:bg-brand-50 w-6 h-6" title="Useful">' + THUMB + '</button><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-6 h-6" data-iss-x title="Dismiss">' + XI + '</button></span></div></div></div>'
+      + '<div class="hidden items-center gap-2 text-[12px] text-slate-400" data-zlgone><span class="flex-1">Dismissed · <span class="text-slate-500" data-dz-why></span></span><button type="button" class="underline hover:text-slate-700" data-act-undo>Undo</button></div></div>';
   }
   $('[data-issues]').innerHTML = '<div class="rounded-xl border border-slate-200 bg-white overflow-hidden">' + head('Issues', ISS.open.length, true)
     + '<div class="divide-y divide-slate-100">' + ISS.open.map(function(a){ return issRow(a, false); }).join('') + '</div>'
-    + '<div class="hidden divide-y divide-slate-100 border-t border-slate-100" data-done-rows>' + ISS.done.map(function(a){ return issRow(a, true); }).join('') + '</div>' + hiddenBtn(ISS.done.length, 'resolved') + '</div>';
+    + '</div>';
+  // ── Summary: Top issues and Top actions, the same cards as Screen 3. Ranked by Neuma, nothing tickable.
+  // Status changes on the tabs; the Summary follows. Anything already in Needs attention is skipped.
+  var TOP = {
+    issues:{title:'Top issues', kind:'ti', rows:[
+      ['Pendo renewal is at risk', 'Pendo’s champion flagged budget pressure. The renewal date is unconfirmed and the quote waits on your sign-off.'],
+      ['Initech is still waiting on onboarding time', 'Sarah took the question on Oct 27. Initech asked again on Nov 11 and has no answer.'],
+      ['No agreed quarter for the book of business numbers', 'Sarah asked which quarter you want on Nov 13. No reply yet.']]},
+    actions:{title:'Top actions', kind:'ta', rows:[
+      ['Answer Initech on onboarding time', 'Three weeks old, and Initech has asked twice.', 'SM'],
+      ['Reply on the Pendo renewal quote', 'The renewal date waits on your sign-off.', 'JK'],
+      ['Send the Figma renewal health check', 'Agreed on Oct 29. The renewal is in January.', 'SM']]}
+  };
+  Object.keys(TOP).forEach(function(k){
+    var T = TOP[k];
+    $('[data-top="' + k + '"]').innerHTML = '<div class="card mb-card"><div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">' + T.title + '</span><span class="text-[11px] font-semibold nm-rank-text">ranked by Neuma</span><a class="ml-auto text-[12px] text-brand-600 font-medium cursor-pointer" data-t="' + k + '">See all →</a></div>'
+      + T.rows.map(function(x, i){ var w = x[2] && WHO[x[2]];
+        return '<div class="row group cursor-pointer" data-na-row data-top-go="' + k + '">'
+          + '<div class="flex items-start gap-3" data-na-body><span class="w-[20px] shrink-0 flex justify-center pt-[3px]"><span class="mb-rk nm-rank-text" style="font-size:14px">' + (i + 1) + '</span></span><div class="flex-1 min-w-0"><div class="rt">' + e(x[0]) + '</div><div class="rm flex items-center gap-1.5 min-w-0">'
+          + (w ? '<span class="w-4 h-4 shrink-0 rounded-full bg-gradient-to-br ' + w[1] + ' inline-flex items-center justify-center text-white text-[7.5px] font-semibold" title="' + w[0] + '">' + x[2] + '</span>' : '') + '<span class="truncate">' + e(x[1]) + '</span></div></div>'
+          + '<span class="shrink-0 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity"><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-brand-600 hover:bg-brand-50 w-6 h-6" title="Useful">' + NA_THUMB + '</button><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-6 h-6" data-top-x="' + T.kind + '" title="Dismiss for you">' + NA_X + '</button></span></div>'
+          + '<div class="hidden items-center gap-2 text-[12px] text-slate-400" data-na-gone><span class="flex-1">Dismissed for you · <span class="text-slate-500" data-dz-why></span>. Sarah still sees it.</span><button type="button" class="underline hover:text-slate-700" data-na-undo>Undo</button></div></div>'; }).join('')
+      + '</div>';
+  });
+  // The source of a decision opens the same way as on Actions: a meeting opens on the Meetings tab, an email shows its subject on hover.
+  var DEC_M = {'1:1 · Nov 12':'m1', 'Sales standup · Nov 10':'m2', '1:1 · Nov 5':'m3', '1:1 · Oct 29':'m4', 'Sales standup · Oct 27':'m5'};
+  function decSrc(t){ var m = DEC_M[t];
+    return '<a class="truncate text-slate-500 hover:text-slate-900 hover:underline decoration-slate-300 underline-offset-[3px] cursor-pointer"' + (m ? ' data-goto-m="' + m + '"' : '') + ' title="' + e(m ? SRC[m][1] : t) + '">' + e(t) + '</a>'; }
   var DECS = [
+    ['Nov', '16', 'The Initech handover plan can slip to Nov 20', 'Sarah asked for 3 more days and you agreed.', 'Email · Nov 16'],
+    ['Nov', '14', 'Renewal quotes come to you for sign-off before they go out', 'Starting with the Pendo quote.', 'Email · Nov 14'],
     ['Nov', '12', 'Q1 targets are set per account, not per CSM', 'So each renewal carries its own number.', '1:1 · Nov 12'],
+    ['Nov', '12', 'Pendo renews at the current price', 'No discount this year.', '1:1 · Nov 12'],
+    ['Nov', '12', 'Targets get reviewed in the first 1:1 each month', 'So they never drift for a quarter.', '1:1 · Nov 12'],
     ['Nov', '10', 'Initech handover moves to the Sales standup agenda', 'Sarah reports progress there each Tuesday.', 'Sales standup · Nov 10'],
+    ['Nov', '10', 'Initech gets one point of contact through the handover', 'Sarah holds it until a lead is named.', 'Sales standup · Nov 10'],
     ['Nov', '5', 'Sarah’s promotion case goes to Mia R. in Q1', 'Two more renewals closed first.', '1:1 · Nov 5'],
     ['Oct', '29', 'Sarah keeps Pendo and Figma through the renewals', 'No account moves mid-renewal.', '1:1 · Oct 29'],
-    ['Oct', '22', '1:1s move to Thursdays', 'Mondays clashed with the leadership sync.', 'Email · Oct 22']];
+    ['Oct', '29', 'The Figma renewal starts with a health check', 'Sarah sends it before any talk of price.', '1:1 · Oct 29'],
+    ['Oct', '27', 'Sarah answers Initech’s onboarding question', 'She took it at the standup.', 'Sales standup · Oct 27'],
+    ['Oct', '22', '1:1s move to Thursdays', 'Mondays clashed with the leadership sync.', 'Email · Oct 22'],
+    ['Oct', '22', 'Sarah joins the January offsite', 'She presents the renewals review.', 'Email · Oct 22'],
+    ['Oct', '15', 'Sarah gets the Pendo usage report every month', 'So she can spot usage drops before the renewal.', '1:1 · Oct 15'],
+    ['Oct', '8', 'Sarah moves from onboarding to renewals', 'She keeps Pendo and Figma. Initech comes later.', '1:1 · Oct 8'],
+    ['Oct', '1', '1:1s are weekly and 30 minutes', 'Monthly was too slow for renewals.', '1:1 · Oct 1']];
+  // One decision row, used on the Decisions tab and inside a meeting. In a meeting the date and source are the meeting itself, so they drop.
+  function decRow(d, inMeet){
+    var useful = '<span class="ml-auto flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity"><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-brand-600 hover:bg-brand-50 w-6 h-6" title="Useful">' + THUMB + '</button></span>';
+    var lead = inMeet ? '' : '<span class="w-[22px] shrink-0 text-center leading-none pt-[3px]"><span class="block font-mono text-[9px] uppercase tracking-wider text-slate-400">' + d[0] + '</span><span class="block mt-0.5 num text-[13px] font-semibold text-slate-700">' + d[1] + '</span></span>';
+    var meta = inMeet ? (d[5] ? SUGB : '') : decSrc(d[4]) + (d[5] ? '<span class="text-slate-300">·</span>' + SUGB : '');
+    return '<div class="group px-4 py-3 cursor-pointer hover:bg-slate-50" data-zlrow><div class="flex items-start gap-2.5">' + lead
+      + '<div class="flex-1 min-w-0"><div class="flex items-start gap-2"><div class="flex-1 min-w-0 zl-ttl text-[13.5px] font-medium text-slate-900 leading-snug">' + e(d[2]) + '</div>' + (inMeet && !meta ? useful : '') + '</div><p class="zl-clamp1 mt-0.5 text-[12.5px] leading-[1.5] text-slate-500">' + e(d[3]) + '</p>'
+      + (meta || !inMeet ? '<div class="mt-1.5 flex items-center gap-1.5 text-[11px] text-slate-400">' + meta + useful + '</div>' : '') + '</div></div></div>';
+  }
   $('[data-decs]').innerHTML = '<div class="rounded-xl border border-slate-200 bg-white overflow-hidden">' + head('Decisions', DECS.length, true) + '<div class="divide-y divide-slate-100">'
-    + DECS.map(function(d){ return '<div class="group px-4 py-3 cursor-pointer hover:bg-slate-50" data-zlrow><div class="flex items-start gap-2.5"><span class="w-[22px] shrink-0 text-center leading-none pt-[3px]"><span class="block font-mono text-[9px] uppercase tracking-wider text-slate-400">' + d[0] + '</span><span class="block mt-0.5 num text-[13px] font-semibold text-slate-700">' + d[1] + '</span></span>'
-      + '<div class="flex-1 min-w-0"><div class="zl-ttl text-[13.5px] font-medium text-slate-900 leading-snug">' + e(d[2]) + '</div><p class="zl-clamp1 mt-0.5 text-[12.5px] leading-[1.5] text-slate-500">' + e(d[3]) + '</p>'
-      + '<div class="mt-1.5 flex items-center gap-1.5 text-[11px] text-slate-400"><span>Decided in ' + e(d[4]) + '</span><span class="ml-auto flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity"><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-brand-600 hover:bg-brand-50 w-6 h-6" title="Useful">' + THUMB + '</button></span></div></div></div></div>'; }).join('') + '</div></div>';
+    + DECS.map(function(d){ return decRow(d, false); }).join('') + '</div></div>';
 
   // ── Meetings
   var MEET = [
     {id:'m1', topic:'Q1 targets', date:'Nov 12', day:'Thursday, Nov 12', n:2, title:'Weekly 1:1 Sarah / Jared: Q1 targets and Initech', sum:'Q1 targets set per account. Initech lead still open.', tool:'Zoom', lines:204, shared:false,
      notes:['Q1 targets will be set per account, not per CSM.', 'Sarah asked again for a decision on who leads Initech.', 'Pendo renewal quote is with Jared for sign-off.'],
-     actions:[['Send the Q1 targets draft', 'Jared K. · due Nov 17'], ['Chase Pendo on the renewal date', 'Sarah M. · due Nov 20']],
-     decisions:['Q1 targets are set per account, not per CSM'],
+     actions:[['Send the Q1 targets draft', 'Jared K.'], ['Share the per-account targets template', 'Sarah M.'], ['Confirm Pendo pricing with Finance', 'Jared K.'], ['List renewal dates for every account', 'Sarah M.']],
+     decisions:['Q1 targets are set per account, not per CSM', 'Pendo renews at the current price', 'Targets get reviewed in the first 1:1 each month'],
      tr:[['00:00', 'Jared K.', 'Let’s start with targets. I’d rather set them per account this time, so the Pendo and Figma renewals carry their own number.'], ['00:41', 'Sarah M.', 'That works for me. It also makes the Initech question matter more, because whoever leads it carries that target.'], ['01:12', 'Jared K.', 'Fair. I’ll send a draft by Tuesday and we can settle Initech once you’ve seen the numbers.'], ['01:30', 'Sarah M.', 'Okay. I’d like to lead it, for what it’s worth. I’ve said that twice now.']]},
     {id:'m2', topic:'Initech deal', date:'Nov 10', day:'Tuesday, Nov 10', n:1, title:'Sales team standup: Initech handover', sum:'Sarah to write the Initech handover plan by Nov 15.', tool:'Zoom', lines:38, shared:true,
      notes:['Sarah will write the Initech handover plan.', 'Jared wants one point of contact for Initech through the handover.'],
-     actions:[['Write the Initech handover plan', 'Sarah M. · due Nov 15']],
-     decisions:['Initech handover moves to the Sales standup agenda'],
+     actions:[['Write the Initech handover plan', 'Sarah M.']],
+     decisions:['Initech handover moves to the Sales standup agenda', 'Initech gets one point of contact through the handover'],
      tr:[['14:02', 'Jared K.', 'Sarah, can you own the handover plan for Initech? One page is fine.'], ['14:10', 'Sarah M.', 'Yes. I’ll have it to you by the fifteenth.']]},
     {id:'m3', topic:'Promotion case', date:'Nov 5', day:'Thursday, Nov 5', n:1, title:'Weekly 1:1 Sarah / Jared: promotion case', sum:'Promotion case goes to Mia in Q1. Sarah wants to lead Initech.', tool:'Zoom', lines:187, shared:false,
      notes:['Sarah’s promotion case goes to Mia R. in Q1.', 'Sarah raised leading the Initech deal for the first time.'],
@@ -294,7 +384,7 @@
      decisions:['Sarah keeps Pendo and Figma through the renewals'],
      tr:[['00:00', 'Jared K.', 'I don’t want to move Pendo or Figma mid-renewal. Are you good to keep both?'], ['00:12', 'Sarah M.', 'Yes. I’ll send the usage report so we go in with numbers.']]},
     {id:'m5', topic:'Initech deal', date:'Oct 27', day:'Tuesday, Oct 27', n:0, title:'Sales team standup: Initech onboarding question', sum:'Initech asked about onboarding time. Sarah took the question.', tool:'Zoom', lines:12, shared:true,
-     notes:['Initech asked how long onboarding takes. Sarah will answer.'], actions:[], decisions:[],
+     notes:['Initech asked how long onboarding takes. Sarah will answer.'], actions:[], decisions:['Sarah answers Initech’s onboarding question'],
      tr:[['09:40', 'Jared K.', 'Initech asked about onboarding time. Sarah, can you take that one?'], ['09:46', 'Sarah M.', 'I’ll reply today.']]}
   ];
   var st = {m:'m1', mtab:'notes', topic:'all'};
@@ -309,10 +399,11 @@
     $('[data-mlist]').innerHTML = ms.map(function(m){ return '<div class="li' + (m.id === st.m ? ' on' : '') + '" data-m="' + m.id + '"><div class="lm">' + m.date + '</div><div class="lt">' + e(m.title) + '</div><div class="ls">' + e(m.sum) + '</div></div>'; }).join('');
     mdetail();
   }
+  // A meeting shows only what was agreed in it. Actions Neuma suggested, even once accepted, live on the Actions tab with their source.
   function mdetail(){
     var m = MEET.filter(function(x){ return x.id === st.m; })[0];
     var h = '<div class="px-7 pt-6"><div class="flex items-center gap-2 text-[13px] text-slate-500"><span class="w-2 h-2 rounded-full" style="background:#2D8CFF"></span>' + m.tool + '<span class="text-slate-300">·</span>' + m.day + ''
-      + '<button type="button" class="btn-out ml-auto inline-flex items-center gap-1.5" data-fu><svg width="13" height="13" viewBox="0 0 24 24" fill="#6c7aff"><path d="M10 2l1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8z"/></svg>Draft follow-up</button></div>'
+      + '</div>'
       + '<h3 class="mt-3 text-[18px] font-semibold tracking-tight text-slate-900">' + e(m.title) + '</h3>'
       + '<div class="mt-2 flex items-center gap-2 text-[12px] text-slate-500"><span class="rounded-md bg-slate-100 px-2 py-0.5 text-[11.5px] font-medium text-slate-600">' + e(m.topic) + '</span>'
       + (m.actions.length ? '<span>' + m.actions.length + (m.actions.length === 1 ? ' action' : ' actions') + '</span>' : '')
@@ -320,17 +411,13 @@
       + (m.decisions.length ? '<span>' + m.decisions.length + (m.decisions.length === 1 ? ' decision' : ' decisions') + '</span>' : '') + '</div>'
       + (m.shared ? '<div class="mt-2 text-[12px] text-slate-500">A shared meeting. You see only what involves you and Sarah.</div>' : '')
       + '<div class="mt-4 flex items-end border-b border-slate-200"><button type="button" class="tab' + (st.mtab === 'notes' ? ' on' : '') + '" data-mtab="notes">Notes and actions</button><button type="button" class="tab' + (st.mtab === 'tr' ? ' on' : '') + '" data-mtab="tr">Transcript</button></div></div><div class="px-7 pb-7">';
-    if (st.fu) {
-      var who = function(a){ var f = ACTS.open.concat(ACTS.done).filter(function(x){ return x[1] === a[0]; })[0]; return f ? WHO[f[0]][0].split(' ')[0] : ''; };
-      h += '<div class="mt-5 rounded-xl border border-brand-200 bg-brand-50/40 p-4"><div class="flex items-center gap-2 text-[12px] text-slate-500"><span>To Sarah M.</span><span class="text-slate-300">·</span><span>Drafted by Neuma. Review before you send.</span><button type="button" class="ml-auto text-[16px] leading-none text-slate-400 hover:text-slate-700" data-fu-x aria-label="Close">×</button></div>'
-        + '<div class="mt-2 text-[13.5px] font-semibold text-slate-900">Recap: ' + e(m.title.split(': ').slice(1).join(': ') || m.title) + '</div>'
-        + '<div class="mt-2 text-[13.5px] leading-[1.6] text-slate-700">Hi Sarah, thanks for today. Here is what we landed.' + (m.decisions.length ? '<br><br><span class="font-medium">Decided</span><br>' + m.decisions.map(e).join('<br>') : '') + (m.actions.length ? '<br><br><span class="font-medium">Next</span><br>' + m.actions.map(function(a){ return e(who(a) + ': ' + a[0]); }).join('<br>') : '') + '<br><br>Jared</div>'
-        + '<div class="mt-3 flex gap-2"><button type="button" class="btn-out" style="padding:3px 12px;font-size:12.5px;background:#0f172a;color:#fff;border-color:#0f172a">Open in Gmail</button><button type="button" class="btn-out" style="padding:3px 12px;font-size:12.5px">Copy</button></div></div>';
-    }
     if (st.mtab === 'notes') {
       h += '<div class="sec">Notes</div><ul class="space-y-1.5">' + m.notes.map(function(n){ return '<li class="text-[13.5px] leading-[1.5] text-slate-700 flex gap-2"><span class="text-slate-300">•</span><span>' + e(n) + '</span></li>'; }).join('') + '</ul>';
-      if (m.actions.length) h += '<div class="sec">Actions</div><div data-s3-mirror><div class="rounded-xl border border-slate-200 overflow-hidden divide-y divide-slate-100">' + m.actions.map(function(a){ var f = ACTS.open.filter(function(x){ return x[1] === a[0]; })[0], d = !f; if (d) f = ACTS.done.filter(function(x){ return x[1] === a[0]; })[0]; return actRow(f, d, true); }).join('') + '</div></div>';
-      if (m.decisions.length) h += '<div class="sec">Decisions</div>' + m.decisions.map(function(d){ return '<div class="py-1 text-[13.5px] text-slate-900">' + e(d) + '</div>'; }).join('');
+      // Compact rows: a meeting can carry many actions and decisions. One line each.
+      if (m.actions.length) h += '<div class="sec">Actions <span class="ml-1 font-mono font-normal normal-case tracking-normal text-slate-400">' + m.actions.length + '</span></div><div data-s3-mirror><div class="rounded-xl border border-slate-200 overflow-hidden divide-y divide-slate-100">' + m.actions.map(function(a){ var f = ACTS.open.filter(function(x){ return x[1] === a[0]; })[0], d = !f; if (d) f = ACTS.done.filter(function(x){ return x[1] === a[0]; })[0]; f = f || ['', a[0]];
+        return '<div class="group flex items-center gap-2.5 px-4 py-2 hover:bg-slate-50' + (d ? ' is-done' : '') + '" data-zlrow><span class="w-[18px] shrink-0 flex justify-center"><button type="button" class="zl-tick" data-zltick title="Mark complete">' + TICK + '</button></span><span class="zl-ttl flex-1 min-w-0 truncate text-[13.5px] text-slate-900">' + e(a[0]) + '</span>'  + ownerChip(f[0], f[6]) + '</div>'; }).join('') + '</div></div>';
+      if (m.decisions.length) h += '<div class="sec">Decisions <span class="ml-1 font-mono font-normal normal-case tracking-normal text-slate-400">' + m.decisions.length + '</span></div><div class="rounded-xl border border-slate-200 overflow-hidden divide-y divide-slate-100">' + m.decisions.map(function(t){ var d = DECS.filter(function(x){ return x[2] === t; })[0] || ['', '', t, ''];
+        return '<div class="flex items-center gap-2.5 px-4 py-2 hover:bg-slate-50" title="' + e(d[3]) + '"><span class="w-[18px] shrink-0 flex justify-center"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span></span><div class="flex-1 min-w-0 truncate"><span class="text-[13.5px] text-slate-900">' + e(d[2]) + '</span>' + (d[3] ? '<span class="text-[12.5px] text-slate-400"> · ' + e(d[3]) + '</span>' : '') + '</div></div>'; }).join('') + '</div>';
     } else {
       h += '<div class="mt-4 text-[12.5px] text-slate-400">' + m.lines + ' lines from ' + m.tool + ' · saved ' + (m.id === 'm1' ? 'yesterday' : m.date) + ' · <a class="text-brand-600 font-medium cursor-pointer">Fetch again</a></div>'
         + m.tr.map(function(l){ return '<div class="mt-5 flex gap-3"><span class="ts">' + l[0] + '</span><div><div class="text-[13.5px] font-semibold" style="color:#2a2fa6">' + e(l[1]) + '</div><div class="mt-0.5 text-[13.5px] leading-[1.6] text-slate-700">' + e(l[2]) + '</div></div></div>'; }).join('');
@@ -343,50 +430,111 @@
   var SUG = {
     actions:[
       ['JK', 'Name the Initech lead before Thursday’s 1:1', 'Sarah has asked 3 times. 2 actions wait on it.'],
-      ['SM', 'Send Initech the onboarding answer', 'Initech asked again on Nov 11. Sarah took it on Oct 27.']],
-    decisions:[
-      ['The Initech handover plan can slip to Nov 20', 'You agreed by email on Nov 16. It was never recorded.'],
-      ['Sarah answers Initech’s onboarding question', 'Agreed at the Sales standup on Oct 27.']]};
+      ['JK', 'Tell Sarah which quarter you want for the book of business', 'She asked on Nov 13. Her numbers wait on it.'],
+      ['SM', 'Tell Initech who their point of contact is', 'Decided at the standup on Nov 10. Initech hasn’t been told.'],
+      ['SM', 'Share the handover plan draft by Nov 20', 'You agreed by email the plan can slip to Nov 20.'],
+      ['SM', 'Flag Pendo’s budget pressure before the renewal call', 'Pendo’s champion raised it on Nov 13.'],
+      ['JK', 'Move Thursday’s 1:1 agenda to the Initech lead first', 'It has carried over from the last 3 meetings.']]};
   var PLUS = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
-  $$('[data-sug]').forEach(function(box){ var k = box.getAttribute('data-sug');
-    box.innerHTML = SUG[k].map(function(x, i){ var t = k === 'actions' ? x[1] : x[0], why = k === 'actions' ? x[2] : x[1];
-      return '<div class="row group relative" data-sug-row data-k="' + k + '" data-i="' + i + '"><div data-sug-body class="pr-16"><div class="rt">' + e(t) + '</div><div class="rm">' + e(why) + '</div></div>'
-        + '<div class="absolute right-3 top-2.5 flex items-center gap-0.5" data-sug-btns><button type="button" class="btn-out inline-flex items-center gap-1" style="padding:2px 8px;font-size:12px" data-sug-add>' + PLUS + 'Add</button><button type="button" class="opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-6 h-6" data-sug-x title="Dismiss">' + XI + '</button></div>'
-        + '<div data-sug-gone class="hidden items-center gap-2 text-[12px] text-slate-400"><span class="flex-1" data-sug-msg></span><button type="button" class="underline hover:text-slate-700" data-sug-undo>Undo</button></div></div>'; }).join(''); });
+  // Suggested: 3 show, the rest behind Show more. Add sits beside the text, never over it.
+  $$('[data-sug]').forEach(function(box){ var k = box.getAttribute('data-sug'), list = SUG[k], extra = list.length - 3;
+    box.innerHTML = list.map(function(x, i){ var t = k === 'actions' ? x[1] : x[0], why = k === 'actions' ? x[2] : x[1], w = k === 'actions' && WHO[x[0]];
+      return '<div class="row group' + (i > 2 ? ' hidden' : '') + '" data-sug-row data-k="' + k + '" data-i="' + i + '"' + (i > 2 ? ' data-sug-extra' : '') + '><div class="flex items-start gap-3">'
+        + '<div data-sug-body class="flex-1 min-w-0"><div class="rt">' + e(t) + '</div><div class="rm flex items-start gap-1.5">' + (w ? '<span class="w-4 h-4 mt-px shrink-0 rounded-full bg-gradient-to-br ' + w[1] + ' inline-flex items-center justify-center text-white text-[7.5px] font-semibold" title="' + w[0] + '">' + x[0] + '</span>' : '') + '<span>' + e(why) + '</span></div></div>'
+        + '<div class="shrink-0 flex items-center gap-0.5" data-sug-btns><button type="button" class="opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-6 h-6" data-sug-x title="Dismiss">' + XI + '</button><button type="button" class="btn-out inline-flex items-center gap-1" style="padding:2px 8px;font-size:12px" data-sug-add>' + PLUS + 'Add</button></div></div>'
+        + '<div data-sug-gone class="hidden items-center gap-2 text-[12px] text-slate-400"><span class="flex-1" data-sug-msg></span><button type="button" class="underline hover:text-slate-700" data-sug-undo>Undo</button></div></div>'; }).join('')
+      + (extra > 0 ? '<div class="border-t border-slate-100 px-4 py-2"><button type="button" class="text-[12px] text-brand-600 font-medium" data-sug-more data-n="' + extra + '">Show ' + extra + ' more</button></div>' : ''); });
   function sugAdd(r){
     var k = r.getAttribute('data-k'), x = SUG[k][+r.getAttribute('data-i')], list = $('[data-pane="' + k + '"] .divide-y'), el;
-    if (k === 'actions') { var d = document.createElement('div'); d.innerHTML = actRow([x[0], x[1], 'Just now', 'sx'], false); el = d.firstChild; }
-    else { el = list.querySelector('[data-zlrow]').cloneNode(true); var sp = el.querySelectorAll('span.block'); sp[0].textContent = 'Nov'; sp[1].textContent = '18'; el.querySelector('.zl-ttl').textContent = x[0]; el.querySelector('p').textContent = x[1]; el.querySelector('.mt-1\\.5 span').textContent = 'Added by Jared K.'; }
+    if (k === 'actions') { var d = document.createElement('div'); d.innerHTML = actRow([x[0], x[1], 'Just now', '', '', 1], false, true); el = d.firstChild; }
+    else { el = list.querySelector('[data-zlrow]').cloneNode(true); var sp = el.querySelectorAll('span.block'); sp[0].textContent = 'Nov'; sp[1].textContent = '18'; el.querySelector('.zl-ttl').textContent = x[0]; el.querySelector('p').textContent = x[1]; var mt = el.querySelector('.mt-1\\.5'), f = mt.querySelector('span'); f.textContent = 'Added by Jared K.'; f.insertAdjacentHTML('afterend', '<span class="text-slate-300">·</span>' + SUGB); }
     el.setAttribute('data-sug-added', ''); el.classList.add('bg-brand-50/40'); list.insertBefore(el, list.firstChild); r._added = el;
     sugGone(r, 'Added to ' + (k === 'actions' ? 'Actions' : 'Decisions') + '. Sarah sees it.');
   }
   function sugGone(r, msg){ r.querySelector('[data-sug-body]').classList.add('hidden'); r.querySelector('[data-sug-btns]').classList.add('hidden'); var g = r.querySelector('[data-sug-gone]'); g.classList.remove('hidden'); g.classList.add('flex'); r.querySelector('[data-sug-msg]').textContent = msg; }
   function sugUndo(r){ if (r._added) { r._added.remove(); r._added = null; } r.querySelector('[data-sug-body]').classList.remove('hidden'); r.querySelector('[data-sug-btns]').classList.remove('hidden'); var g = r.querySelector('[data-sug-gone]'); g.classList.add('hidden'); g.classList.remove('flex'); }
 
-  // ── Ask
-  var QA = {
-    'Where does Sarah stand on who leads Initech?': ['Sarah wants to lead it. She said so on Nov 5 and again on Nov 12, and asked for a decision before the handover plan is due.', ['1:1 · Nov 5', '1:1 · Nov 12']],
-    'What is blocking the handover plan?': ['Nothing Sarah has named. She committed to Nov 15 in the Sales standup and has not replied to your email of Nov 14.', ['Sales standup · Nov 10', 'Email · Nov 14']],
-    'What does Sarah need from me this week?': ['Two things: your sign-off on the Pendo renewal quote, and which quarter you want for the book of business numbers.', ['Email · Nov 14', 'Email · Nov 13']]
+  // ── Ask: two modes. "This context" answers from what happened between you two, with sources.
+  // "Sarah's AI" answers as Sarah would. It never commits to anything and always offers to ask Sarah for real.
+  var NM = '<svg width="14" height="14" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg>';
+  var ASK = {
+    ctx:{
+      sub:'Answers from your meetings and emails with Sarah.',
+      ph:'What did we agree on the Pendo renewal?',
+      foot:'Answers come only from this People Context. Every answer links to its source.',
+      none:['Nothing in this People Context covers that yet.', []],
+      qa:{
+        'What is still open between us?': ['Five items. The biggest is who leads Initech: raised in 3 meetings since Nov 5, with no decision. The Initech handover plan is 2 days late, and your Q1 targets draft is due today.', ['1:1 · Nov 5', '1:1 · Nov 12', 'Sales standup · Nov 10']],
+        'What is blocking the handover plan?': ['Nothing Sarah has named. She committed to Nov 15 in the Sales standup and has not replied to your email of Nov 14.', ['Sales standup · Nov 10', 'Email · Nov 14']],
+        'What does Sarah need from me this week?': ['Two things: your sign-off on the Pendo renewal quote, and which quarter you want for the book of business numbers.', ['Email · Nov 14', 'Email · Nov 13']]
+      },
+      asked:[]
+    },
+    sarah:{
+      sub:'Not Sarah. Built from 38 meetings and 212 emails you can see.',
+      ph:'How would you approach the Pendo renewal?',
+      foot:'Sarah’s AI only uses what you can already see, plus anything Sarah has added. Acme GTM controls who can use it. Sarah can see what you ask.',
+      none:['I haven’t said enough about that for my AI to answer. Ask me directly.', [], 'low'],
+      qa:{
+        'Would you take the Initech lead?': ['Yes. I’ve worked with their team since onboarding and I want to own the renewal. I’d want the handover plan signed off first so nothing drops.', ['1:1 · Nov 5', '1:1 · Nov 12'], 'high'],
+        'How would you run the Initech handover?': ['One point of contact the whole way through, since that’s what Initech asked for. Then hand over account by account, not all at once.', ['Sales standup · Nov 10'], 'medium'],
+        'What’s blocking you right now?': ['Mostly the lead decision. The handover plan and the Q1 targets both wait on it.', ['1:1 · Nov 12'], 'high']
+      },
+      asked:[]
+    }
   };
-  var asked = ['Where does Sarah stand on who leads Initech?'];
+  // One drawer, two clearly different looks.
+  // Sarah's AI: a chat with a person. Her colour, her ringed face, speech bubbles, first person.
+  // Ask Neuma: a lookup. Neutral, the Neuma square, the question as a heading, the answer as a card with sources.
+  var askMode = 'ctx', CONF = {high:'Likely', medium:'Fairly likely', low:'Not enough to go on'};
+  function aiRing(px, fs){ return '<span class="inline-flex rounded-full shrink-0" style="padding:2px;background:linear-gradient(45deg,#FF7A4D,#F59DA6 45%,#C5A6E8)"><span class="rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 inline-flex items-center justify-center text-white font-semibold ring-2 ring-white" style="width:' + px + 'px;height:' + px + 'px;font-size:' + fs + 'px">SM</span></span>'; }
+  function nmTile(px){ var k = Math.round(px * .5); return '<span class="rounded-lg bg-slate-900 inline-flex items-center justify-center shrink-0" style="width:' + px + 'px;height:' + px + 'px"><svg width="' + k + '" height="' + k + '" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg></span>'; }
+  var THEME = {
+    sarah:{bar:'linear-gradient(90deg,#34d399,#14b8a6)', head:'linear-gradient(180deg,#ecfdf5,#ffffff)', title:'Sarah’s AI', sw:'Ask Neuma instead', to:'ctx', ph:'Message Sarah’s AI…', send:'#0d9488', border:'#99f6e4',
+      hero:'Ask what you’d ask Sarah', heroSub:'It answers the way she would, in her words. It is not Sarah, and it can’t agree to anything for her.'},
+    ctx:{bar:'linear-gradient(90deg,#FF7A4D,#F59DA6 45%,#C5A6E8)', head:'#ffffff', title:'Ask Neuma', sw:'Talk to Sarah’s AI →', to:'profile', ph:'Ask about you and Sarah…', send:'#0f172a', border:'#cbd5e1',
+      hero:'Ask about you and Sarah', heroSub:'Neuma answers from your meetings and emails together. Every answer shows its sources.'}
+  };
+  function who(px, fs){ return askMode === 'sarah' ? aiRing(px, fs) : nmTile(px + 4); }
+  function starters(M){ return Object.keys(M.qa).filter(function(q){ return M.asked.indexOf(q) < 0; }).slice(0, 3); }
+  function askAnswer(q, idx){
+    var M = ASK[askMode], a = M.qa[q] || M.none;
+    if (askMode === 'ctx') return '<div class="mb-6"><div class="text-[15px] font-semibold text-slate-900 leading-snug">' + e(q) + '</div>'
+      + '<div class="mt-2 rounded-xl border border-slate-200 overflow-hidden"><div class="px-4 py-3"><div class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">' + NM + 'From the record</div><div class="mt-1.5 text-[13.5px] leading-[1.6] text-slate-800">' + e(a[0]) + '</div></div>'
+      + (a[1].length ? '<div class="border-t border-slate-100 bg-slate-50/60 px-4 py-2 flex flex-wrap items-center gap-1.5"><span class="text-[11px] text-slate-400 mr-0.5">Sources</span>' + a[1].map(function(x){ return '<span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11.5px] text-slate-600">' + e(x) + '</span>'; }).join('') + '</div>' : '') + '</div></div>';
+    var low = a[2] === 'low';
+    return '<div class="flex justify-end mb-3"><div class="max-w-[82%] rounded-2xl rounded-br-md bg-slate-900 px-3.5 py-2 text-[13.5px] leading-[1.5] text-white">' + e(q) + '</div></div>'
+      + '<div class="flex items-end gap-2 mb-5">' + aiRing(26, 9) + '<div class="max-w-[86%]"><div class="rounded-2xl rounded-bl-md border border-emerald-100 bg-emerald-50 px-3.5 py-2.5 text-[13.5px] leading-[1.6] text-slate-900">' + e(a[0]) + '</div>'
+      + '<div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400"><span class="font-medium text-teal-700">Sarah’s AI, not Sarah</span><span class="text-slate-300">·</span><span>' + CONF[a[2]] + '</span>' + a[1].map(function(x){ return '<span class="rounded-md border border-slate-200 px-1.5 py-px text-[11px] text-slate-500">' + e(x) + '</span>'; }).join('')
+      + '<span data-ask-realwrap><button type="button" data-ask-real="' + idx + '" class="' + (low ? 'rounded-full px-2.5 py-0.5 text-white font-medium' : 'font-medium text-teal-700 hover:underline') + '"' + (low ? ' style="background:#0d9488"' : '') + '>Ask Sarah</button></span></div></div></div>';
+  }
   function ask(){
-    $('[data-ask-log]').innerHTML = asked.map(function(q){ var a = QA[q] || ['Sarah has not said anything on that in this People Context.', []];
-      return '<div class="flex justify-end"><div class="max-w-[85%] rounded-xl bg-slate-100 px-3.5 py-2 text-[13.5px] text-slate-800">' + e(q) + '</div></div>'
-        + '<div class="text-[13.5px] leading-[1.6] text-slate-800">' + e(a[0]) + (a[1].length ? '<div class="mt-2 flex flex-wrap gap-1.5">' + a[1].map(function(s){ return '<span class="rounded-md border border-slate-200 px-2 py-0.5 text-[11.5px] text-slate-500">' + e(s) + '</span>'; }).join('') + '</div>' : '') + '</div>'; }).join('');
-    $('[data-ask-chips]').innerHTML = Object.keys(QA).filter(function(q){ return asked.indexOf(q) < 0; }).map(function(q){ return '<button type="button" data-ask-q="' + e(q) + '" class="rounded-full border border-slate-200 px-3 py-1 text-[12px] text-slate-600 hover:bg-slate-50">' + e(q) + '</button>'; }).join('');
-    var log = $('[data-ask-log]'); log.scrollTop = log.scrollHeight;
+    var M = ASK[askMode], T = THEME[askMode], sarah = askMode === 'sarah';
+    $('[data-ask-bar]').style.background = T.bar; $('[data-ask-head]').style.background = T.head;
+    $('[data-ask-who]').innerHTML = who(34, 12); $('[data-ask-inwho]').innerHTML = who(24, 9);
+    $('[data-ask-title]').textContent = T.title; $('[data-ask-sub]').textContent = M.sub; $('[data-ask-switch]').textContent = T.sw;
+    $('[data-ask-foot]').textContent = M.foot; $('[data-ask-in]').placeholder = T.ph; $('[data-ask-send]').style.background = T.send; $('[data-ask-inwrap]').style.borderColor = T.border;
+    var st = starters(M), log = $('[data-ask-log]');
+    if (!M.asked.length) {
+      log.innerHTML = '<div class="pt-8 flex flex-col items-center text-center">' + (sarah ? aiRing(76, 24).replace('padding:2px', 'padding:3px') : nmTile(64))
+        + '<div class="mt-4 text-[18px] font-semibold tracking-tight text-slate-900">' + T.hero + '</div><div class="mt-1 max-w-[340px] text-[13px] leading-[1.55] text-slate-500">' + T.heroSub + '</div></div>'
+        + '<div class="mt-6 space-y-2">' + st.map(function(q){ return '<button type="button" data-ask-q="' + e(q) + '" class="group w-full flex items-center gap-3 rounded-xl border px-4 py-3 text-left ' + (sarah ? 'border-emerald-100 bg-emerald-50/50 hover:bg-emerald-50' : 'border-slate-200 hover:bg-slate-50') + '"><span class="flex-1 text-[13.5px] font-medium text-slate-900">' + e(q) + '</span><span class="text-slate-300 group-hover:text-slate-700">→</span></button>'; }).join('') + '</div>';
+    } else {
+      log.innerHTML = M.asked.map(function(q, i){ return askAnswer(q, i); }).join('')
+        + (st.length ? '<div class="flex flex-wrap gap-2' + (sarah ? ' pl-9' : '') + '">' + st.map(function(q){ return '<button type="button" data-ask-q="' + e(q) + '" class="rounded-full border px-3 py-1 text-[12px] ' + (sarah ? 'border-emerald-200 text-teal-800 hover:bg-emerald-50' : 'border-slate-200 text-slate-600 hover:bg-slate-50') + '">' + e(q) + '</button>'; }).join('') + '</div>' : '');
+    }
+    log.scrollTop = log.scrollHeight;
   }
 
   // ── Wiring
   function tab(t){ $$('[data-ptabs] .tab').forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-t') === t); }); $$('[data-pane]').forEach(function(p){ p.classList.toggle('hidden', p.getAttribute('data-pane') !== t); }); }
   // ── Dismiss with reason (Screen 3 menu)
-  var DZ = {act:['Completed','Not relevant','No longer relevant','Wrong'], na:['Not for this meeting','No longer true','Not important','Wrong','Don\u2019t suggest items like this']};
+  var DZ = {ti:['Not relevant','Wrong'], ta:['Completed','Not relevant','No longer relevant','Wrong'], iss:['Not relevant','Wrong'], act:['Completed','Not relevant','No longer relevant','Wrong'], na:['Not for this meeting','No longer true','Not important','Wrong','Don\u2019t suggest items like this']};
   function dzClose(){ document.querySelectorAll('.dz-menu').forEach(function(m){ m.remove(); }); }
   function dzOpen(btn, row, kind){
     dzClose();
     var m = document.createElement('div'); m.className = 'dz-menu';
-    m.innerHTML = '<div class="dz-menu-h">' + (kind === 'na' ? 'Why dismiss this for you?' : 'Why dismiss this?') + '</div>' + DZ[kind].map(function(r){ return '<button type="button" data-dzr>' + r + '</button>'; }).join('');
+    m.innerHTML = '<div class="dz-menu-h">' + (/^(na|ti|ta)$/.test(kind) ? 'Why dismiss this for you?' : 'Why dismiss this?') + '</div>' + DZ[kind].map(function(r){ return '<button type="button" data-dzr>' + r + '</button>'; }).join('');
     m._row = row; m._kind = kind; document.body.appendChild(m);
     var br = btn.getBoundingClientRect(), top = br.bottom + 4;
     if (top + m.offsetHeight > window.innerHeight) top = br.top - m.offsetHeight - 4;
@@ -394,12 +542,13 @@
   }
   function dzApply(row, kind, why){
     row.querySelector('[data-dz-why]').textContent = why;
-    if (kind === 'act') { row.classList.add('is-gone'); return; }
+    if (kind === 'act' || kind === 'iss') { row.classList.add('is-gone'); return; }
     row.querySelector('[data-na-body]').classList.add('hidden'); var g = row.querySelector('[data-na-gone]'); g.classList.remove('hidden'); g.classList.add('flex');
   }
   document.addEventListener('click', function(ev){
+    var op = ev.target.closest('.dz-menu [data-owner-pick]'); if (op) { var b0 = op.closest('.dz-menu')._btn, row0 = b0.closest('[data-zlrow]'), o0 = op.getAttribute('data-owner-pick'); b0.outerHTML = ownerChip(o0, ''); if (row0) row0.setAttribute('data-owner', o0); dzClose(); return; }
     var r = ev.target.closest('.dz-menu [data-dzr]'); if (r) { var m = r.closest('.dz-menu'); dzApply(m._row, m._kind, r.textContent); dzClose(); return; }
-    if (!ev.target.closest('.dz-menu') && !ev.target.closest('[data-act-x],[data-na-x]')) dzClose();
+    if (!ev.target.closest('.dz-menu') && !ev.target.closest('[data-act-x],[data-na-x],[data-iss-x],[data-top-x],[data-owner-btn]')) dzClose();
   });
   document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') dzClose(); });
   window.addEventListener('scroll', dzClose, {passive:true});
@@ -409,30 +558,37 @@
     if (!ev.target.closest('[data-pmorewrap]')) $('[data-pmoremenu]').classList.add('hidden');
     if (ev.target.closest('[data-mtopicbtn]')) { $('[data-mtopicmenu]').classList.toggle('hidden'); return; }
     if (!ev.target.closest('[data-mtopicwrap]')) $('[data-mtopicmenu]').classList.add('hidden');
+    var sm = ev.target.closest('[data-sug-more]'); if (sm) { var box = sm.closest('[data-sug]'), open = !box.classList.contains('sug-open'); box.classList.toggle('sug-open', open); box.querySelectorAll('[data-sug-extra]').forEach(function(r){ r.classList.toggle('hidden', !open); }); sm.textContent = open ? 'Show less' : 'Show ' + sm.getAttribute('data-n') + ' more'; return; }
     var sa = ev.target.closest('[data-sug-add]'); if (sa) { sugAdd(sa.closest('[data-sug-row]')); return; }
     var sx = ev.target.closest('[data-sug-x]'); if (sx) { sugGone(sx.closest('[data-sug-row]'), 'Dismissed'); return; }
     var su = ev.target.closest('[data-sug-undo]'); if (su) { sugUndo(su.closest('[data-sug-row]')); return; }
     var nx = ev.target.closest('[data-na-x]'); if (nx) { dzOpen(nx, nx.closest('[data-na-row]'), 'na'); return; }
     var nu = ev.target.closest('[data-na-undo]'); if (nu) { var r3 = nu.closest('[data-na-row]'); r3.querySelector('[data-na-body]').classList.remove('hidden'); var g3 = r3.querySelector('[data-na-gone]'); g3.classList.add('hidden'); g3.classList.remove('flex'); return; }
     var ax = ev.target.closest('[data-act-x]'); if (ax) { dzOpen(ax, ax.closest('[data-zlrow]'), 'act'); return; }
+    var ob = ev.target.closest('[data-owner-btn]'); if (ob) { dzClose(); var om = document.createElement('div'); om.className = 'dz-menu'; om._btn = ob;
+      om.innerHTML = '<div class="dz-menu-h">Owner</div><button type="button" data-owner-pick="JK">Jared K. (you)</button><button type="button" data-owner-pick="SM">Sarah M.</button><button type="button" data-owner-pick="">No owner</button>';
+      document.body.appendChild(om); var br = ob.getBoundingClientRect(); om.style.top = (br.bottom + 4) + 'px'; om.style.left = Math.max(4, br.left) + 'px'; return; }
+    var tx = ev.target.closest('[data-top-x]'); if (tx) { dzOpen(tx, tx.closest('[data-na-row]'), tx.getAttribute('data-top-x')); return; }
+    var ix = ev.target.closest('[data-iss-x]'); if (ix) { dzOpen(ix, ix.closest('[data-zlrow]'), 'iss'); return; }
     var au = ev.target.closest('[data-act-undo]'); if (au) { au.closest('[data-zlrow]').classList.remove('is-gone'); return; }
     if (ev.target.closest('.is-gone')) return;
+    var tg = ev.target.closest('[data-top-go]'); if (tg && !ev.target.closest('button') && !tg.querySelector('[data-na-body].hidden')) { tab(tg.getAttribute('data-top-go')); history.replaceState(null, '', '#' + tg.getAttribute('data-top-go')); return; }
     var gm = ev.target.closest('[data-goto-m]'); if (gm) { setTopic('all'); st.m = gm.getAttribute('data-goto-m'); st.mtab = 'notes'; tab('meetings'); mlist(); history.replaceState(null, '', '#meetings'); return; }
-    var nm = ev.target.closest('[data-na-more]'); if (nm) { var open = nm.textContent === 'Show 2 more'; $$('[data-na-row]').forEach(function(r, i){ if (i > 2) r.classList.toggle('hidden', !open); }); nm.textContent = open ? 'Show less' : 'Show 2 more'; return; }
     var tk = ev.target.closest('[data-zltick]'); if (tk) { tk.closest('[data-zlrow]').classList.toggle('is-done'); return; }
     var dt = ev.target.closest('[data-done-toggle]'); if (dt) { var box = dt.parentNode, rows = box.querySelector('[data-done-rows]'), on = rows.classList.toggle('hidden'); var wd = dt.getAttribute('data-word'); dt.innerHTML = on ? rows.children.length + ' ' + wd + ' hidden <span class="text-brand-600 ml-1">Show</span>' : '<span class="text-brand-600">Hide ' + wd + '</span>'; return; }
-    var ux = ev.target.closest('[data-u-x]'); if (ux) { var r = ux.parentNode; r.querySelector('[data-u-body]').classList.add('hidden'); var g = r.querySelector('[data-u-gone]'); g.classList.remove('hidden'); g.classList.add('flex'); ux.classList.add('hidden'); return; }
-    var uu = ev.target.closest('[data-u-undo]'); if (uu) { var r2 = uu.closest('[data-useful-row]'); r2.querySelector('[data-u-body]').classList.remove('hidden'); var g2 = r2.querySelector('[data-u-gone]'); g2.classList.add('hidden'); g2.classList.remove('flex'); r2.querySelector('[data-u-x]').classList.remove('hidden'); return; }
-    var ur = ev.target.closest('[data-useful-row]'); if (ur) { location.href = 'contexts.html#contexts'; return; }
+    var um = ev.target.closest('[data-u-more]'); if (um) { var bx = um.closest('[data-useful]'), op = !bx.classList.contains('u-open'); bx.classList.toggle('u-open', op); bx.querySelectorAll('[data-u-extra]').forEach(function(r){ r.classList.toggle('hidden', !op); }); um.textContent = op ? 'Show less' : 'Show ' + um.getAttribute('data-n') + ' more'; return; }
+    var ux = ev.target.closest('[data-u-x]'); if (ux) { var r = ux.closest('[data-useful-row]'); r.querySelector('[data-u-body]').classList.add('hidden'); var g = r.querySelector('[data-u-gone]'); g.classList.remove('hidden'); g.classList.add('flex'); r.querySelector('[data-u-btns]').classList.add('hidden'); return; }
+    var uu = ev.target.closest('[data-u-undo]'); if (uu) { var r2 = uu.closest('[data-useful-row]'); r2.querySelector('[data-u-body]').classList.remove('hidden'); var g2 = r2.querySelector('[data-u-gone]'); g2.classList.add('hidden'); g2.classList.remove('flex'); r2.querySelector('[data-u-btns]').classList.remove('hidden'); return; }
+    var ur = ev.target.closest('[data-useful-row]'); if (ur && !ev.target.closest('button') && !ur.querySelector('[data-u-body].hidden')) { location.href = 'contexts.html#contexts'; return; }
     var t = ev.target.closest('[data-t]'); if (t) { tab(t.getAttribute('data-t')); history.replaceState(null, '', '#' + t.getAttribute('data-t')); return; }
-    var m = ev.target.closest('[data-m]'); if (m) { st.m = m.getAttribute('data-m'); st.fu = false; mlist(); return; }
-    if (ev.target.closest('[data-fu]')) { st.fu = !st.fu; mdetail(); return; }
-    if (ev.target.closest('[data-fu-x]')) { st.fu = false; mdetail(); return; }
+    var m = ev.target.closest('[data-m]'); if (m) { st.m = m.getAttribute('data-m'); mlist(); return; }
     var mt = ev.target.closest('[data-mtab]'); if (mt) { st.mtab = mt.getAttribute('data-mtab'); mdetail(); return; }
-    if (ev.target.closest('[data-ask-open]')) { $('[data-ask]').classList.remove('hidden'); ask(); return; }
+    var ao = ev.target.closest('[data-ask-open]'); if (ao) { if (ao.getAttribute('data-ask-mode-open')) askMode = ao.getAttribute('data-ask-mode-open'); $('[data-ask]').classList.remove('hidden'); ask(); return; }
     if (ev.target.closest('[data-ask-close]')) { $('[data-ask]').classList.add('hidden'); return; }
-    var q = ev.target.closest('[data-ask-q]'); if (q) { asked.push(q.getAttribute('data-ask-q')); ask(); return; }
-    if (ev.target.closest('[data-ask-send]')) { var i = $('[data-ask-in]'); if (i.value.trim()) { asked.push(i.value.trim()); i.value = ''; ask(); } }
+    if (ev.target.closest('[data-ask-switch]')) { if (THEME[askMode].to === 'profile') { location.href = 'profile.html'; return; } askMode = THEME[askMode].to; ask(); return; }
+    var ar = ev.target.closest('[data-ask-real]'); if (ar) { ar.parentNode.innerHTML = '<span class="text-slate-500">Drafted to Sarah. <a class="text-teal-700 font-medium cursor-pointer hover:underline">Open draft</a></span>'; return; }
+    var q = ev.target.closest('[data-ask-q]'); if (q) { ASK[askMode].asked.push(q.getAttribute('data-ask-q')); ask(); return; }
+    if (ev.target.closest('[data-ask-send]')) { var i = $('[data-ask-in]'); if (i.value.trim()) { ASK[askMode].asked.push(i.value.trim()); i.value = ''; ask(); } }
   });
   $('[data-ask-in]').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') $('[data-ask-send]').click(); });
   $('[data-mtopicmenu]').addEventListener('change', function(ev){ setTopic(ev.target.value); $('[data-mtopicmenu]').classList.add('hidden'); mlist(); });

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Jobs · Landing view</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; padding:32px; font-family: Inter, system-ui, sans-serif; background:#f8fafc; color:#0f172a; -webkit-font-smoothing:antialiased; }
+  section { margin-top:56px; }
+  .lab { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#94a3b8; font-family:ui-monospace,monospace; }
+  h1 { font-size:24px; font-weight:600; margin:4px 0 0; }
+  .intro { font-size:13.5px; color:#64748b; margin:4px 0 0; max-width:900px; line-height:1.55; }
+  .sh { display:flex; align-items:baseline; justify-content:space-between; gap:24px; margin-bottom:12px; }
+  .sh b { font-size:16px; font-weight:600; display:block; }
+  .sh span { font-size:13px; color:#64748b; display:block; margin-top:2px; max-width:980px; line-height:1.5; }
+  .frame { background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden; display:flex; max-width:1280px; }
+  .side { width:200px; border-right:1px solid #e2e8f0; background:#fafbfc; padding:22px 14px; flex-shrink:0; }
+  .brand { display:flex; align-items:center; gap:8px; padding:0 8px; margin-bottom:24px; font-weight:600; font-size:15px; }
+  .mk { width:18px; height:18px; background:linear-gradient(135deg,#FF7A4D,#F59DA6 45%,#C5A6E8); clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,55% 15%,55% 45%,85% 45%,85% 15%,55% 15%); }
+  .nl { font-size:13px; padding:5px 9px; border-radius:6px; color:#0f172a; margin-bottom:2px; border:1px solid transparent; display:flex; justify-content:space-between; align-items:center; }
+  .nl.on { background:#fff; border-color:#e2e8f0; }
+  .nl em { font-style:normal; font-size:10.5px; font-weight:600; background:#4f46e5; color:#fff; border-radius:99px; padding:0 6px; line-height:16px; }
+  .main { flex:1; min-width:0; padding:36px 48px 40px; }
+  .col { max-width:940px; margin:0 auto; }
+  .crumb { font-size:13px; color:#64748b; }
+  .crumb b { color:#0f172a; font-weight:500; }
+  .pt { font-size:28px; font-weight:600; letter-spacing:-.02em; margin-top:2px; }
+  .sum { display:flex; gap:8px; align-items:center; margin-top:8px; font-size:14px; color:#475569; }
+  .me { width:18px; height:18px; border-radius:5px; background:linear-gradient(135deg,#FF7A4D,#C5A6E8); flex-shrink:0; }
+  .wk { font-size:12.5px; color:#64748b; margin-top:6px; padding-left:26px; }
+  .wk b { color:#0f172a; font-weight:600; }
+  .ask { border:1px solid #e2e8f0; border-radius:12px; padding:9px 9px 9px 14px; font-size:13.5px; color:#94a3b8; display:flex; justify-content:space-between; align-items:center; margin-top:20px; }
+  .ask b { color:#475569; font-weight:500; }
+  .go { font-size:12.5px; font-weight:500; padding:7px 12px; border-radius:8px; background:#0f172a; color:#fff; white-space:nowrap; }
+  .h { font-size:15px; font-weight:600; display:flex; align-items:baseline; gap:8px; margin-top:34px; }
+  .n { font-size:12.5px; color:#94a3b8; font-weight:500; }
+  .box { border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; background:#fff; margin-top:12px; }
+  .row { border-top:1px solid #f1f5f9; padding:13px 16px; display:flex; gap:14px; align-items:center; }
+  .row:first-child { border-top:0; }
+  .ic { width:30px; height:30px; border-radius:8px; background:#f1f5f9; color:#475569; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .ic svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .ic.warn { background:#fffbeb; color:#b45309; }
+  .t { font-size:14px; font-weight:600; }
+  .m { font-size:12.5px; color:#475569; line-height:1.45; margin-top:2px; }
+  .grow { flex:1; min-width:0; }
+  .b { font-size:12px; font-weight:500; padding:5px 12px; border-radius:7px; border:1px solid #e2e8f0; background:#fff; white-space:nowrap; }
+  .bp { background:#0f172a; color:#fff; border-color:#0f172a; }
+  .tabs { display:flex; align-items:center; gap:4px; margin-top:34px; border-bottom:1px solid #e2e8f0; }
+  .tab { font-size:13.5px; padding:8px 12px; color:#64748b; border-bottom:2px solid transparent; margin-bottom:-1px; }
+  .tab.on { color:#0f172a; font-weight:600; border-bottom-color:#0f172a; }
+  .tab small { font-size:12px; color:#94a3b8; font-weight:500; margin-left:4px; }
+  .flt { margin-left:auto; font-size:12.5px; color:#475569; border:1px solid #e2e8f0; border-radius:7px; padding:4px 10px; }
+  .g { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,.95fr) minmax(0,1.15fr) minmax(0,1.35fr) 40px; gap:14px; align-items:center; padding:11px 16px; font-size:13px; color:#475569; }
+  .g.th { font-size:11.5px; color:#94a3b8; padding-top:12px; padding-bottom:6px; }
+  .g + .g, .grp + .g, .g + .grp { border-top:1px solid #f1f5f9; }
+  .g b { font-weight:600; font-size:13.5px; color:#0f172a; }
+  .g a { color:#475569; text-decoration:underline; text-decoration-color:#cbd5e1; text-underline-offset:3px; }
+  .grp { font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#94a3b8; font-family:ui-monospace,monospace; padding:9px 16px; background:#fafbfc; }
+  .sw { width:30px; height:18px; border-radius:99px; background:#0f172a; position:relative; justify-self:end; }
+  .sw::after { content:""; position:absolute; top:2px; left:14px; width:14px; height:14px; border-radius:50%; background:#fff; }
+  .sw.off { background:#cbd5e1; } .sw.off::after { left:2px; }
+  .st { font-size:11px; font-weight:600; padding:2px 8px; border-radius:99px; white-space:nowrap; display:inline-block; }
+  .slip { background:#fffbeb; color:#b45309; } .stuck { background:#f1f5f9; color:#475569; } .ok { background:#ecfdf5; color:#047857; } .need { background:#eef2ff; color:#4338ca; }
+  .more { font-size:12.5px; color:#64748b; margin-top:10px; }
+  .meta { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:22px; }
+  .card { border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px; background:#fff; }
+  .card small { font-size:11.5px; color:#94a3b8; display:block; }
+  .card b { font-size:13.5px; font-weight:600; display:block; margin-top:3px; }
+  .card span { font-size:12px; color:#64748b; display:block; margin-top:2px; }
+  .g2 { grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.5fr) 40px; }
+  .offer { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:12px; }
+  .of { border:1px solid #e2e8f0; border-radius:12px; padding:16px; background:#fff; display:flex; flex-direction:column; gap:6px; }
+  .of .top { display:flex; align-items:center; gap:10px; }
+  .of .m { margin-top:0; }
+  .of .ft { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px; font-size:12px; color:#94a3b8; }
+  .empty { border:1px dashed #cbd5e1; border-radius:12px; padding:18px 20px; margin-top:20px; font-size:13.5px; color:#475569; line-height:1.55; background:#fafbfc; }
+  .empty b { color:#0f172a; font-weight:600; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="i-stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></symbol>
+</defs></svg>
+
+<div>
+  <div class="lab">Mockups · Jobs</div>
+  <h1>Jobs · what you land on</h1>
+  <p class="intro">Jobs replaces Agents in the left nav. The page leads with status, not a catalogue. It answers four questions in order: does anything need me, is anything broken, what is Neuma doing, and what else could it do. Three screens: the landing view, one job opened, and the first visit.</p>
+</div>
+
+<!-- ============ 1 ============ -->
+<section>
+  <div class="sh"><div><b>1 · Landing view</b><span>One sentence says how much Neuma covers and whether anything is wrong. Exceptions sit above the list and disappear when there are none. Running is the default tab. Rows are grouped by team. A job paused on one Context shows as “17 of 18”.</span></div></div>
+  <div class="frame">
+    <div class="side">
+      <div class="brand"><span class="mk"></span>neuma</div>
+      <div class="nl">For you</div><div class="nl">Contexts</div><div class="nl">People</div><div class="nl on">Jobs<em>3</em></div><div class="nl">Settings</div>
+    </div>
+    <div class="main"><div class="col">
+      <div class="pt">Jobs</div>
+      <div class="sum"><span class="me"></span>I’m running 14 jobs across 212 Contexts. 3 need you. 1 has stopped.</div>
+      <div class="wk">This week: <b>4</b> decisions unblocked · <b>11</b> actions closed · <b>2</b> renewals rescued</div>
+      <div class="ask"><span>Give me a job. <b>“Get Globex renewed by Nov 30”</b></span><span class="go">Hand it over</span></div>
+
+      <div class="h">Needs you <span class="n">3</span></div>
+      <div class="box">
+        <div class="row"><span class="ic warn"><svg><use href="#i-stop"/></svg></span>
+          <div class="grow"><div class="t">Deal Desk has stopped</div><div class="m">The Salesforce sign-in expired on Monday. 22 deals aren’t covered until it’s reconnected.</div></div>
+          <span class="b bp">Reconnect</span></div>
+        <div class="row"><span class="ic"><svg><use href="#i-doc"/></svg></span>
+          <div class="grow"><div class="t">Departing employee handover · Sam Kelly</div><div class="m">Ready for Tom Harris. 14 open actions, 3 accounts and 5 promises to customers. Sam leaves Friday.</div></div>
+          <span class="b">Review</span></div>
+        <div class="row"><span class="ic"><svg><use href="#i-mail"/></svg></span>
+          <div class="grow"><div class="t">Follow-up draft · Acme quarterly review</div><div class="m">Drafted Monday 4:10pm. 3 actions and 2 decisions. Waiting for your OK to send.</div></div>
+          <span class="b">Review</span></div>
+      </div>
+
+      <div class="tabs"><span class="tab on">Running<small>14</small></span><span class="tab">Could take on<small>8</small></span><span class="tab">Done</span><span class="flt">Team: All ▾</span></div>
+      <div class="box" style="margin-top:14px">
+        <div class="g th"><span>Job</span><span>Running on</span><span>Next run</span><span>Last output</span><span></span></div>
+        <div class="grp">Everyone</div>
+        <div class="g"><b>Meeting prep</b><span>31 meetings</span><span>Today 1:30pm · Initech</span><a>Leadership sync brief</a><i class="sw"></i></div>
+        <div class="g"><b>Follow-up draft</b><span>31 meetings</span><span>After each meeting</span><a>Acme quarterly review</a><i class="sw"></i></div>
+        <div class="g"><b>Commitment check-ins</b><span>6 meetings</span><span>Mon 9:00am · Leadership sync</span><a>Opener sent Monday</a><i class="sw"></i></div>
+        <div class="g"><b>Action nudges</b><span>212 Contexts</span><span>When an action stalls</span><span>4 owners nudged today</span><i class="sw"></i></div>
+        <div class="grp">Customer Success</div>
+        <div class="g"><b>Renewal prep</b><span>17 of 18 accounts</span><span>Fri · Globex</span><a>Pendo renewal pack</a><i class="sw"></i></div>
+        <div class="g"><b>Account risk watch</b><span>18 accounts</span><span>Always on</span><span>Globex flagged Tuesday</span><i class="sw"></i></div>
+        <div class="g"><b>QBR prep</b><span>18 accounts</span><span>Dec 3 · Acme</span><a>Figma QBR pack</a><i class="sw"></i></div>
+        <div class="grp">Sales</div>
+        <div class="g"><b>Sales to CS handover</b><span>Every Closed Won deal</span><span>On close</span><a>Figma handover</a><i class="sw"></i></div>
+        <div class="g"><b>Deal Desk</b><span>22 deals</span><span><span class="st slip">Stopped</span></span><span>Last ran Monday</span><i class="sw off"></i></div>
+        <div class="grp">Leadership</div>
+        <div class="g"><b>Rising issues</b><span>Leadership Roll up</span><span>Mon 8:00am</span><a>Leadership brief</a><i class="sw"></i></div>
+        <div class="g"><b>Weekly team update</b><span>9 teams</span><span>Fri 3:00pm</span><a>Customer Success update</a><i class="sw"></i></div>
+        <div class="grp">Handed to me</div>
+        <div class="g"><b>Get Globex renewed by Nov 30</b><span>Globex</span><span><span class="st need">Needs you</span></span><span>2 of 5 steps done</span><i class="sw"></i></div>
+        <div class="g"><b>Board deck ready by Dec 2</b><span>Board prep</span><span>Waiting on Priya, due Fri</span><span>2 of 6 steps done</span><i class="sw"></i></div>
+      </div>
+      <div class="more">2 more running in People. Open a job to see every Context it runs on.</div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+  <div class="sh"><div><b>2 · One job, every Context</b><span>Open a job to see where it runs. This is the level missing from Screens 18 and 20.1. The four cards say when it runs, how, where and what it makes. The table has one row per Context with its status and output. Owners pause a job on their own Context. Admins switch it on by Context type.</span></div></div>
+  <div class="frame">
+    <div class="side">
+      <div class="brand"><span class="mk"></span>neuma</div>
+      <div class="nl">For you</div><div class="nl">Contexts</div><div class="nl">People</div><div class="nl on">Jobs<em>3</em></div><div class="nl">Settings</div>
+    </div>
+    <div class="main"><div class="col">
+      <div class="crumb">Jobs / <b>Renewal prep</b></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><div class="pt">Renewal prep</div><div style="display:flex;gap:8px;align-items:center"><span class="b">Edit</span><i class="sw"></i></div></div>
+      <div class="sum"><span class="me"></span>I build a renewal pack for each account before its renewal date. 17 are covered. 1 needs you.</div>
+      <div class="meta">
+        <div class="card"><small>Runs when</small><b>75 days before renewal</b><span>Then updates weekly</span></div>
+        <div class="card"><small>Playbook</small><b>Renewal template</b><span>Company · edited by Dana</span></div>
+        <div class="card"><small>Runs on</small><b>Every Account Context</b><span>17 of 18 · 1 paused</span></div>
+        <div class="card"><small>Output goes to</small><b>The CSM and their manager</b><span>Kept on the account</span></div>
+      </div>
+
+      <div class="tabs"><span class="tab on">Contexts<small>18</small></span><span class="tab">Outputs<small>9</small></span><span class="tab">History</span><span class="flt">Status: All ▾</span></div>
+      <div class="box" style="margin-top:14px">
+        <div class="g g2 th"><span>Context</span><span>Renews</span><span>Status</span><span>Output</span><span></span></div>
+        <div class="g g2"><b>Globex</b><span>Nov 30 · $210K</span><span><span class="st need">Needs you</span></span><span>The security review has no owner</span><i class="sw"></i></div>
+        <div class="g g2"><b>Pendo</b><span>Dec 9 · $120K</span><span><span class="st ok">Pack ready</span></span><a>Pendo renewal pack</a><i class="sw"></i></div>
+        <div class="g g2"><b>Hooli</b><span>Dec 15 · $85K</span><span><span class="st stuck">Building</span></span><span>Ready Thursday</span><i class="sw"></i></div>
+        <div class="g g2"><b>Figma</b><span>Jan 15 · $180K</span><span><span class="st ok">Pack ready</span></span><a>Figma renewal pack</a><i class="sw"></i></div>
+        <div class="g g2"><b>Acme</b><span>Feb 2 · $140K</span><span><span class="st stuck">Starts Dec 4</span></span><span>Not due yet</span><i class="sw"></i></div>
+        <div class="g g2"><b>Umbrella</b><span>Mar 1 · $60K</span><span><span class="st stuck">Paused</span></span><span>Paused by Priya S. on Nov 12</span><i class="sw off"></i></div>
+      </div>
+      <div class="more">12 more accounts. Each row opens the account Context on its Outputs tab.</div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <div class="sh"><div><b>3 · First visit</b><span>Nothing is running yet, so the default flips to Could take on. The four jobs that need only meeting transcripts come first, each one click to turn on. Jobs that need a connection say which one.</span></div></div>
+  <div class="frame">
+    <div class="side">
+      <div class="brand"><span class="mk"></span>neuma</div>
+      <div class="nl">For you</div><div class="nl">Contexts</div><div class="nl">People</div><div class="nl on">Jobs</div><div class="nl">Settings</div>
+    </div>
+    <div class="main"><div class="col">
+      <div class="pt">Jobs</div>
+      <div class="sum"><span class="me"></span>I’m not running any jobs yet. These four work from your meetings alone.</div>
+      <div class="ask"><span>Give me a job. <b>“Get Globex renewed by Nov 30”</b></span><span class="go">Hand it over</span></div>
+
+      <div class="tabs"><span class="tab">Running<small>0</small></span><span class="tab on">Could take on<small>22</small></span><span class="tab">Done</span><span class="flt">Team: All ▾</span></div>
+
+      <div class="h" style="margin-top:22px">Ready now <span class="n">from your 7 recurring meetings</span></div>
+      <div class="offer">
+        <div class="of"><div class="top"><span class="ic"><svg><use href="#i-cal"/></svg></span><span class="t">Meeting prep</span></div><div class="m">A brief before each meeting: who’s coming, where things stand and what you said you’d do.</div><div class="ft"><span>Would run on 7 meetings</span><span class="b bp">Turn on</span></div></div>
+        <div class="of"><div class="top"><span class="ic"><svg><use href="#i-mail"/></svg></span><span class="t">Follow-up draft</span></div><div class="m">After each meeting you host, a draft with the decisions and actions agreed, ready to send.</div><div class="ft"><span>Would run on 4 meetings you host</span><span class="b bp">Turn on</span></div></div>
+        <div class="of"><div class="top"><span class="ic"><svg><use href="#i-check"/></svg></span><span class="t">Commitment check-ins</span></div><div class="m">Asks each owner where their commitments stand and opens the meeting with the answer.</div><div class="ft"><span>I found 14 commitments in Leadership sync</span><span class="b bp">Turn on</span></div></div>
+        <div class="of"><div class="top"><span class="ic"><svg><use href="#i-bell"/></svg></span><span class="t">Action nudges</span></div><div class="m">Reminds owners before an action goes stale and asks who should take the ones nobody owns.</div><div class="ft"><span>9 actions have no owner today</span><span class="b bp">Turn on</span></div></div>
+      </div>
+
+      <div class="h">Needs a connection <span class="n">18 more</span></div>
+      <div class="box">
+        <div class="row"><div class="grow"><div class="t">Sales to CS handover, Renewal prep, QBR prep, Account risk watch</div><div class="m">Run on your accounts and deals.</div></div><span class="b">Connect Salesforce</span></div>
+        <div class="row"><div class="grow"><div class="t">Departing employee handover, New hire starter pack</div><div class="m">Run when a last day or a start date is set.</div></div><span class="b">Connect your HR system</span></div>
+        <div class="row"><div class="grow"><div class="t">Rising issues, Weekly team update, Voice of customer</div><div class="m">Need about three weeks of meetings first. I’ll offer them when there’s enough to work from.</div></div><span class="st stuck">Ready around Dec 16</span></div>
+      </div>
+      <div class="empty"><b>Nothing runs without you turning it on.</b> Each job only uses what the people receiving it can already see, and every output is kept on the Context it came from.</div>
+    </div></div>
+  </div>
+</section>
+
+</body>
+</html>

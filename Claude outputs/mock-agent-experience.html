@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Neuma · The agent experience</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; padding:32px; font-family: Inter, system-ui, sans-serif; background:#f8fafc; color:#0f172a; -webkit-font-smoothing:antialiased; }
+  section { margin-top:60px; max-width:1280px; }
+  .lab { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#94a3b8; font-family:ui-monospace,monospace; }
+  h1 { font-size:24px; font-weight:600; margin:4px 0 0; }
+  h2 { font-size:19px; font-weight:600; margin:4px 0 0; }
+  .intro { font-size:13.5px; color:#64748b; margin:4px 0 0; max-width:920px; line-height:1.55; }
+  .sh { margin-bottom:12px; }
+  .sh b { font-size:15px; font-weight:600; display:block; }
+  .sh span { font-size:13px; color:#64748b; display:block; margin-top:2px; line-height:1.5; }
+  .two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 24px; margin-top:22px; }
+  .frame { background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden; }
+  .mk { width:18px; height:18px; background:linear-gradient(135deg,#FF7A4D,#F59DA6 45%,#C5A6E8); clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,55% 15%,55% 45%,85% 45%,85% 15%,55% 15%); flex-shrink:0; }
+  .me { width:18px; height:18px; border-radius:5px; background:linear-gradient(135deg,#FF7A4D,#C5A6E8); flex-shrink:0; }
+  .b { font-size:12px; font-weight:500; padding:5px 12px; border-radius:7px; border:1px solid #e2e8f0; background:#fff; white-space:nowrap; display:inline-block; }
+  .bp { background:#0f172a; color:#fff; border-color:#0f172a; }
+  .st { font-size:11px; font-weight:600; padding:2px 8px; border-radius:99px; white-space:nowrap; display:inline-block; }
+  .slip { background:#fffbeb; color:#b45309; } .stuck { background:#f1f5f9; color:#475569; } .ok { background:#ecfdf5; color:#047857; } .need { background:#eef2ff; color:#4338ca; }
+
+  /* chat surface (Slack-like) */
+  .ch { height:44px; display:flex; align-items:center; gap:9px; padding:0 16px; border-bottom:1px solid #e2e8f0; font-size:13.5px; font-weight:600; }
+  .ch small { margin-left:auto; font-size:11.5px; font-weight:400; color:#94a3b8; }
+  .ch i { width:14px; height:14px; border-radius:3px; background:#e2e8f0; display:inline-block; }
+  .cb { padding:16px 16px 18px; display:flex; flex-direction:column; gap:14px; min-height:330px; }
+  .msg { display:grid; grid-template-columns:30px minmax(0,1fr); gap:0 10px; }
+  .av { width:30px; height:30px; border-radius:7px; background:#0f172a; display:flex; align-items:center; justify-content:center; }
+  .av.h { background:#0e7490; color:#fff; font-size:10.5px; font-weight:600; }
+  .who { font-size:13.5px; font-weight:600; display:flex; align-items:baseline; gap:7px; }
+  .who em { font-style:normal; font-size:9px; font-weight:600; letter-spacing:.04em; color:#64748b; background:#f1f5f9; border-radius:3px; padding:1px 4px; }
+  .who time { font-size:11px; font-weight:400; color:#94a3b8; }
+  .tx { font-size:13.5px; line-height:1.5; margin-top:2px; }
+  .tx b { font-weight:600; }
+  .q { margin-top:8px; border-left:3px solid #e2e8f0; padding:2px 0 2px 11px; font-size:13px; line-height:1.5; color:#334155; }
+  .q small { display:block; font-size:11px; color:#94a3b8; margin-bottom:2px; }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .src { margin-top:8px; font-size:11.5px; color:#64748b; }
+  .src u { text-decoration-color:#cbd5e1; text-underline-offset:3px; }
+  .plan { margin-top:8px; border:1px solid #e2e8f0; border-radius:9px; overflow:hidden; }
+  .plan div { display:flex; gap:9px; align-items:center; padding:7px 11px; font-size:12.5px; color:#334155; border-top:1px solid #f1f5f9; }
+  .plan div:first-child { border-top:0; }
+  .tk { width:14px; height:14px; border-radius:50%; border:1.5px solid #cbd5e1; flex-shrink:0; }
+  .tk.d { background:#0f172a; border-color:#0f172a; }
+  .tk.n { border-color:#4f46e5; box-shadow:0 0 0 3px #eef2ff; }
+  .plan .dn { color:#94a3b8; text-decoration:line-through; }
+  .plan small { margin-left:auto; font-size:11px; color:#94a3b8; white-space:nowrap; }
+  .also { display:flex; gap:6px; flex-wrap:wrap; padding:10px 16px; border-top:1px solid #f1f5f9; background:#fafbfc; font-size:11.5px; color:#64748b; align-items:center; }
+  .also span { border:1px solid #e2e8f0; background:#fff; border-radius:99px; padding:2px 9px; }
+  .cmp { margin-top:auto; border:1px solid #e2e8f0; border-radius:9px; padding:9px 12px; font-size:13px; color:#94a3b8; }
+
+  /* app frames */
+  .app { display:flex; }
+  .side { width:190px; border-right:1px solid #e2e8f0; background:#fafbfc; padding:22px 14px; flex-shrink:0; }
+  .brand { display:flex; align-items:center; gap:8px; padding:0 8px; margin-bottom:24px; font-weight:600; font-size:15px; }
+  .nl { font-size:13px; padding:5px 9px; border-radius:6px; margin-bottom:2px; border:1px solid transparent; display:flex; justify-content:space-between; align-items:center; }
+  .nl.on { background:#fff; border-color:#e2e8f0; }
+  .nl em { font-style:normal; font-size:10.5px; font-weight:600; background:#4f46e5; color:#fff; border-radius:99px; padding:0 6px; line-height:16px; }
+  .main { flex:1; min-width:0; padding:34px 44px 38px; }
+  .col { max-width:760px; margin:0 auto; }
+  .col.w { max-width:960px; }
+  .pt { font-size:26px; font-weight:600; letter-spacing:-.02em; }
+  .sub { font-size:13px; color:#64748b; margin-top:2px; }
+  .sum { display:flex; gap:8px; align-items:flex-start; margin-top:10px; font-size:14px; color:#334155; line-height:1.5; }
+  .sum .me { margin-top:2px; }
+  .ask { border:1px solid #cbd5e1; border-radius:14px; padding:14px 12px 14px 18px; font-size:15px; color:#94a3b8; display:flex; justify-content:space-between; align-items:center; margin-top:20px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .ask b { color:#475569; font-weight:500; }
+  .go { font-size:12.5px; font-weight:500; padding:8px 13px; border-radius:9px; background:#0f172a; color:#fff; white-space:nowrap; }
+  .h { font-size:15px; font-weight:600; display:flex; align-items:baseline; gap:8px; margin-top:32px; }
+  .n { font-size:12.5px; color:#94a3b8; font-weight:500; }
+  .box { border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; background:#fff; margin-top:12px; }
+  .row { border-top:1px solid #f1f5f9; padding:13px 16px; display:flex; gap:14px; align-items:center; }
+  .row:first-child { border-top:0; }
+  .grow { flex:1; min-width:0; }
+  .t { font-size:14px; font-weight:600; }
+  .m { font-size:12.5px; color:#475569; line-height:1.5; margin-top:2px; }
+  .nm { font-size:12.5px; color:#4338ca; line-height:1.45; display:flex; gap:7px; align-items:flex-start; margin-top:4px; }
+  .nm i { width:12px; height:12px; border-radius:3px; background:linear-gradient(135deg,#FF7A4D,#C5A6E8); flex-shrink:0; margin-top:3px; }
+  .done { font-size:13px; color:#94a3b8; display:flex; gap:9px; align-items:center; padding:5px 0; }
+  .cur { border:1px solid #cbd5e1; border-radius:14px; padding:18px 20px; margin-top:14px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .cur .tx { font-size:14.5px; }
+  .next { font-size:12.5px; color:#94a3b8; margin-top:12px; }
+  .job { border:1px solid #e2e8f0; border-radius:12px; padding:16px 18px; background:#fff; margin-top:12px; }
+  .job .top { display:flex; align-items:center; gap:10px; }
+  .job .top small { font-size:12px; color:#94a3b8; }
+  .job .top .st { margin-left:auto; }
+  .steps { display:flex; gap:5px; margin-top:12px; }
+  .steps i { height:4px; flex:1; border-radius:9px; background:#e2e8f0; }
+  .steps i.d { background:#0f172a; } .steps i.n { background:#4f46e5; }
+  .tabs { display:flex; gap:4px; margin-top:22px; border-bottom:1px solid #e2e8f0; }
+  .tab { font-size:13.5px; padding:8px 12px; color:#64748b; border-bottom:2px solid transparent; margin-bottom:-1px; }
+  .tab.on { color:#0f172a; font-weight:600; border-bottom-color:#0f172a; }
+  .tab.new::after { content:"new"; font-size:9.5px; font-weight:600; letter-spacing:.04em; background:#eef2ff; color:#4338ca; border-radius:99px; padding:1px 6px; margin-left:6px; }
+  .split { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:22px; margin-top:20px; }
+  .pan { border:1px solid #e2e8f0; border-radius:12px; padding:14px 16px; background:#fafbfc; }
+  .pan + .pan { margin-top:12px; }
+  .pan h4 { margin:0 0 8px; font-size:13px; font-weight:600; display:flex; gap:7px; align-items:center; }
+  .pan p { margin:0; font-size:12.5px; color:#334155; line-height:1.5; padding:7px 0; border-top:1px solid #e2e8f0; }
+  .pan p:first-of-type { border-top:0; padding-top:0; }
+  .pan p small { display:block; color:#94a3b8; font-size:11.5px; }
+  .lk { font-size:12.5px; color:#475569; margin-top:22px; }
+  .lk u { text-underline-offset:3px; text-decoration-color:#cbd5e1; }
+
+  /* ladder + map */
+  .lad { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:18px; }
+  .lad div { border:1px solid #e2e8f0; border-radius:12px; background:#fff; padding:14px; }
+  .lad small { font-family:ui-monospace,monospace; font-size:11px; color:#94a3b8; }
+  .lad b { display:block; font-size:14px; font-weight:600; margin-top:4px; }
+  .lad p { margin:4px 0 10px; font-size:12.5px; color:#475569; line-height:1.45; }
+  .lad span { display:block; font-size:11.5px; color:#64748b; border-top:1px solid #f1f5f9; padding-top:8px; line-height:1.5; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; margin-top:18px; font-size:13px; }
+  th { text-align:left; font-size:11.5px; font-weight:500; color:#94a3b8; padding:10px 14px; background:#fafbfc; border-bottom:1px solid #e2e8f0; }
+  td { padding:10px 14px; border-top:1px solid #f1f5f9; vertical-align:top; line-height:1.45; color:#334155; }
+  td:first-child { font-weight:600; color:#0f172a; white-space:nowrap; }
+  td small { color:#94a3b8; font-weight:400; }
+  .mo { font-size:11px; font-weight:600; padding:2px 8px; border-radius:99px; white-space:nowrap; display:inline-block; }
+  .m1 { background:#fff4ef; color:#c2410c; } .m2 { background:#eef2ff; color:#4338ca; } .m3 { background:#ecfdf5; color:#047857; } .m4 { background:#fdf4ff; color:#a21caf; } .m5 { background:#f1f5f9; color:#475569; } .m6 { background:#fff; color:#64748b; border:1px solid #e2e8f0; }
+  .gap { border:1px dashed #cbd5e1; border-radius:12px; background:#fafbfc; padding:16px 20px; margin-top:18px; font-size:13.5px; line-height:1.6; color:#334155; }
+  .gap b { font-weight:600; color:#0f172a; }
+  .gap ol { margin:6px 0 0; padding-left:20px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A4D"/><stop offset=".45" stop-color="#F59DA6"/><stop offset="1" stop-color="#C5A6E8"/></linearGradient><symbol id="nm" viewBox="0 0 64 64"><path d="M8 8H56V56H8ZM34 14V30H50V14Z" fill="url(#ng)" fill-rule="evenodd"/></symbol></defs></svg>
+
+<div>
+  <div class="lab">Mockups · The agent experience</div>
+  <h1>How people experience Neuma</h1>
+  <p class="intro">You experience a teammate through moments. A page is only where you go for more. Most of the experience happens outside the app, and the app is where you steer Neuma and check its work. Four parts: the four moments, the app, the autonomy ladder, and a map of every existing screen. One story runs through all of it: the Globex renewal.</p>
+</div>
+
+<!-- ============ PART 1 ============ -->
+<section>
+  <div class="lab">Part 1</div>
+  <h2>The four moments</h2>
+  <p class="intro">Everything in the product serves one of these. They happen where the person already is. Shown in Slack. The same messages arrive by email when Slack isn’t connected.</p>
+
+  <div class="two">
+    <!-- 1 -->
+    <div>
+      <div class="sh"><b>1 · It comes to you</b><span>Neuma speaks first, and rarely. One thing at a time, always with the move it would make. Everything that can wait is batched into the morning.</span></div>
+      <div class="frame">
+        <div class="ch"><i></i>Neuma<small>Direct message · Wed 8:30am</small></div>
+        <div class="cb">
+          <div class="msg"><span class="av"><svg width="16" height="16"><use href="#nm"/></svg></span><div>
+            <div class="who">Neuma<em>APP</em><time>8:30 AM</time></div>
+            <div class="tx">Morning, Jared. <b>3 things need you today.</b> About 5 minutes. First one:</div>
+            <div class="tx" style="margin-top:8px">Globex renews in 5 days and the security review hasn’t started. It took 9 days last year. Nobody owns it. I’d ask Tom. He ran it last year.</div>
+            <div class="q"><small>To Tom Harris</small>Tom, Globex renews Nov 30 and their security review hasn’t started. You ran it last year. Can you own it and start today? Their questionnaire is attached.</div>
+            <div class="btns"><span class="b bp">Send it</span><span class="b">Ask Mia instead</span><span class="b">Edit</span><span class="b">Not now</span></div>
+          </div></div>
+          <div class="cmp">Reply to Neuma, or say “next”…</div>
+        </div>
+        <div class="also">1 of 3 · Up next: Sam Kelly’s handover, then the Q4 pricing call</div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div>
+      <div class="sh"><b>2 · You ask it</b><span>Anywhere, in plain words. The answer comes first, then the dated facts behind it, each with its source. The same Neuma answers in every place.</span></div>
+      <div class="frame">
+        <div class="ch"><i></i># customer-success<small>Thread</small></div>
+        <div class="cb">
+          <div class="msg"><span class="av h">PS</span><div>
+            <div class="who">Priya S.<time>11:02 AM</time></div>
+            <div class="tx"><b>@Neuma</b> where are we with Globex?</div>
+          </div></div>
+          <div class="msg"><span class="av"><svg width="16" height="16"><use href="#nm"/></svg></span><div>
+            <div class="who">Neuma<em>APP</em><time>11:02 AM</time></div>
+            <div class="tx"><b>At risk, and moving.</b> The renewal is Nov 30. The security review started this morning.</div>
+            <div class="tx" style="margin-top:6px"><b>Today.</b> Tom took the review at 8:41am. He’s sending the questionnaire by Friday.<br><b>Nov 12.</b> Their IT lead said they were waiting on us.<br><b>Still open.</b> Their CFO hasn’t confirmed the renewal call.</div>
+            <div class="src">From <u>Globex</u> · <u>CS huddle, Nov 24</u> · <u>Globex QBR, Nov 12</u></div>
+            <div class="btns"><span class="b">Open in Neuma</span></div>
+          </div></div>
+        </div>
+        <div class="also">Same answer in <span>Slack</span><span>Neuma</span><span>Claude</span><span>ChatGPT</span></div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div>
+      <div class="sh"><b>3 · You hand it something</b><span>A sentence with an outcome and a date. Neuma writes the plan, says where it will start, and tells you when it will need you.</span></div>
+      <div class="frame">
+        <div class="ch"><i></i>Neuma<small>Direct message · Wed 8:34am</small></div>
+        <div class="cb">
+          <div class="msg"><span class="av h" style="background:#4f46e5">JK</span><div>
+            <div class="who">Jared K.<time>8:34 AM</time></div>
+            <div class="tx">Get Globex renewed by Nov 30.</div>
+          </div></div>
+          <div class="msg"><span class="av"><svg width="16" height="16"><use href="#nm"/></svg></span><div>
+            <div class="who">Neuma<em>APP</em><time>8:34 AM</time></div>
+            <div class="tx"><b>On it.</b> Here’s my plan. I’ll come back when I need you, and I’ll tell you if the date is at risk.</div>
+            <div class="plan">
+              <div><i class="tk n"></i>Get the security review an owner<small>today</small></div>
+              <div><i class="tk"></i>Send Globex the completed questionnaire<small>by Fri</small></div>
+              <div><i class="tk"></i>Confirm renewal terms with Finance<small>by Fri</small></div>
+              <div><i class="tk"></i>Book the renewal call with their CFO<small>by Mon</small></div>
+              <div><i class="tk"></i>Send the order form<small>by Nov 27</small></div>
+            </div>
+            <div class="btns"><span class="b bp">Go</span><span class="b">Change the plan</span></div>
+          </div></div>
+        </div>
+        <div class="also">It lives on the Globex Context and in Jobs</div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div>
+      <div class="sh"><b>4 · It reports back</b><span>In the same place you handed it over. What happened, what it did, and one thing it would do differently. Then it offers to take that on.</span></div>
+      <div class="frame">
+        <div class="ch"><i></i>Neuma<small>Direct message · Fri Nov 27</small></div>
+        <div class="cb">
+          <div class="msg"><span class="av"><svg width="16" height="16"><use href="#nm"/></svg></span><div>
+            <div class="who">Neuma<em>APP</em><time>3:12 PM</time></div>
+            <div class="tx"><b>Globex is renewed.</b> Signed today, $210K, three days early.</div>
+            <div class="plan">
+              <div><i class="tk d"></i><span class="dn">Security review owned by Tom</span><small>Wed</small></div>
+              <div><i class="tk d"></i><span class="dn">Questionnaire sent to Globex</span><small>Thu</small></div>
+              <div><i class="tk d"></i><span class="dn">Terms confirmed with Finance</span><small>Thu</small></div>
+              <div><i class="tk d"></i><span class="dn">Renewal call with their CFO</span><small>Fri 10am</small></div>
+              <div><i class="tk d"></i><span class="dn">Order form signed</span><small>Fri 2:40pm</small></div>
+            </div>
+            <div class="tx" style="margin-top:10px">You stepped in once, to approve the note to Tom. One thing I’d change: security reviews stall 4 of 6 renewals. I can start them 60 days out from now on.</div>
+            <div class="btns"><span class="b bp">Hand it to me</span><span class="b">Not now</span></div>
+          </div></div>
+        </div>
+        <div class="also">The record of what it did is kept on the Globex Context</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 2 ============ -->
+<section>
+  <div class="lab">Part 2</div>
+  <h2>The app: where you steer and check</h2>
+  <p class="intro">Three screens. For you is the conversation. A Context is what Neuma knows about one thing and what it’s doing about it. Jobs is everything it’s working on. The tables sit one click behind each.</p>
+
+  <div style="margin-top:22px">
+    <div class="sh"><b>A · For you is the conversation</b><span>The same standup as moment 1, for people who open the app. What’s done scrolls up. One item is in front of you. You answer in words or with a button.</span></div>
+    <div class="frame app">
+      <div class="side"><div class="brand"><span class="mk"></span>neuma</div><div class="nl on">For you<em>2</em></div><div class="nl">Contexts</div><div class="nl">People</div><div class="nl">Jobs</div><div class="nl">Settings</div></div>
+      <div class="main"><div class="col">
+        <div class="sub">Wednesday, Nov 25 · Morning standup · 2 of 3</div>
+        <div style="margin-top:14px">
+          <div class="done"><i class="tk d"></i>Globex: note sent to Tom. I’ll check Friday.</div>
+        </div>
+        <div class="cur">
+          <div class="msg"><span class="me" style="width:22px;height:22px;border-radius:6px;margin-top:2px"></span><div>
+            <div class="tx">Sam Kelly leaves Friday. I’ve built the handover for Tom: 14 open actions, 3 accounts and 5 promises Sam made to customers.</div>
+            <div class="tx" style="margin-top:8px">One thing to check. Sam told Pendo they’d get 20 more seats at the current price. That isn’t written down anywhere else.</div>
+            <div class="btns"><span class="b bp">Approve the handover</span><span class="b">Open it</span><span class="b">Ask Sam first</span><span class="b">Not now</span></div>
+          </div></div>
+        </div>
+        <div class="next">Up next: the Q4 pricing call. Then 9 things I handled overnight.</div>
+        <div class="ask" style="margin-top:26px"><span>Reply, ask me anything, or give me a job…</span><span class="go">Send</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div style="margin-top:34px">
+    <div class="sh"><b>B · A Context shows what Neuma is doing about it</b><span>The record stays: Issues, Actions, Decisions, Sources. Three things are new. A goal and status in the header. Neuma’s move on each item. A panel of what it’s working on here, with an Outputs tab for what it made.</span></div>
+    <div class="frame app">
+      <div class="side"><div class="brand"><span class="mk"></span>neuma</div><div class="nl">For you<em>2</em></div><div class="nl on">Contexts</div><div class="nl">People</div><div class="nl">Jobs</div><div class="nl">Settings</div></div>
+      <div class="main"><div class="col w">
+        <div class="sub">Contexts / Globex</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:2px"><div class="pt">Globex</div><span class="st slip">At risk</span><span style="margin-left:auto;display:flex;gap:8px"><span class="b">Ask Neuma</span><span class="b">Share</span></span></div>
+        <div class="sum"><span class="me"></span><span><b style="font-weight:600">Goal: renewed by Nov 30 · $210K.</b> The security review started today. I’m on the questionnaire and the renewal call.</span></div>
+        <div class="tabs"><span class="tab on">Summary</span><span class="tab">Issues</span><span class="tab">Actions</span><span class="tab">Decisions</span><span class="tab new">Outputs</span><span class="tab">Sources</span></div>
+        <div class="split">
+          <div>
+            <div class="h" style="margin-top:0">Needs attention <span class="n">suggested by Neuma</span></div>
+            <div class="box">
+              <div class="row"><div class="grow"><div class="t">The renewal call with their CFO isn’t booked</div><div class="m">Why: Raised Nov 12. Finance needs it before the order form goes out.</div><div class="nm"><i></i>I found two times that work for both. Thursday 2pm is best.</div></div><span class="b bp">Book Thu 2pm</span></div>
+              <div class="row"><div class="grow"><div class="t">The security questionnaire is due Friday</div><div class="m">Why: Tom took it this morning. It took 9 days last year, and there are 5.</div><div class="nm"><i></i>I pre-filled 31 of 40 answers from last year’s. Tom has the rest.</div></div><span class="m" style="margin:0;white-space:nowrap;color:#94a3b8">Nothing from you</span></div>
+              <div class="row"><div class="grow"><div class="t">SSO won’t ship before the renewal</div><div class="m">Why: Engineering moved it to January on Nov 10. Globex was told November.</div><div class="nm"><i></i>I drafted a note with the January date. It needs a person to send it.</div></div><span class="b">Review draft</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="pan"><h4><span class="me" style="width:14px;height:14px;border-radius:4px"></span>Working on this</h4>
+              <p>Get Globex renewed by Nov 30<small>1 of 5 steps · needs you once</small></p>
+              <p>Renewal prep<small>Pack ready Thursday</small></p>
+              <p>Account risk watch<small>Flagged Tuesday · still at risk</small></p>
+              <p>Meeting prep<small>Next: check-in, Thu 10am</small></p>
+            </div>
+            <div class="pan"><h4>Latest outputs</h4>
+              <p>Note to Tom on the security review<small>Sent today 8:41am</small></p>
+              <p>Globex QBR pack<small>Nov 12</small></p>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div style="margin-top:34px">
+    <div class="sh"><b>C · Jobs is what Neuma is working on</b><span>Outcomes with a plan, written as sentences. Standing jobs collapse into a few lines. Neuma proposes what else it could take on. The table of every job and Context is one click away, for admins.</span></div>
+    <div class="frame app">
+      <div class="side"><div class="brand"><span class="mk"></span>neuma</div><div class="nl">For you<em>2</em></div><div class="nl">Contexts</div><div class="nl">People</div><div class="nl on">Jobs</div><div class="nl">Settings</div></div>
+      <div class="main"><div class="col">
+        <div class="pt">Jobs</div>
+        <div class="ask" style="margin-top:14px"><span>Give me a job. <b>“Board deck ready by Dec 2”</b></span><span class="go">Hand it over</span></div>
+
+        <div class="h">I’m working on <span class="n">4 · 1 needs you</span></div>
+        <div class="job"><div class="top"><span class="t">Get Globex renewed</span><small>by Nov 30 · $210K</small><span class="st need">Needs you</span></div>
+          <div class="m">Tom owns the security review as of this morning. I need you to pick a time for the CFO call.</div>
+          <div class="steps"><i class="d"></i><i class="n"></i><i></i><i></i><i></i></div>
+          <div class="btns"><span class="b bp">Book Thu 2pm</span><span class="b">See the plan</span></div></div>
+        <div class="job"><div class="top"><span class="t">Ship the Q4 pricing change</span><small>by Dec 15</small><span class="st ok">On track</span></div>
+          <div class="m">It’s on Thursday’s leadership sync with both options written up. I’ll record what’s decided.</div>
+          <div class="steps"><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="job"><div class="top"><span class="t">Board deck ready</span><small>by Dec 2</small><span class="st stuck">Waiting on Priya</span></div>
+          <div class="m">The outline is drafted. Priya owes the Q4 numbers by Friday. I reminded her yesterday.</div>
+          <div class="steps"><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i></div></div>
+
+        <div class="h">Keeping things moving <span class="n">this week</span></div>
+        <div class="box">
+          <div class="row"><div class="grow"><div class="m" style="margin:0;font-size:13.5px;color:#334155">I prepped 9 meetings and drafted 6 follow-ups. 1 follow-up is waiting for your OK.</div></div><span class="b">Review</span></div>
+          <div class="row"><div class="grow"><div class="m" style="margin:0;font-size:13.5px;color:#334155">I chased 11 actions. 8 are closed and 3 owners haven’t answered yet.</div></div></div>
+          <div class="row"><div class="grow"><div class="m" style="margin:0;font-size:13.5px;color:#334155">I’m watching 18 accounts. Globex is the only one at risk.</div></div></div>
+          <div class="row"><div class="grow"><div class="m" style="margin:0;font-size:13.5px;color:#b45309">I can’t run Deal Desk. The Salesforce sign-in expired on Monday.</div></div><span class="b bp">Reconnect</span></div>
+        </div>
+
+        <div class="h">I could take these on <span class="n">spotted across your Contexts</span></div>
+        <div class="box">
+          <div class="row"><div class="grow"><div class="t">Start security reviews 60 days before every renewal</div><div class="m">They stall 4 of 6 renewals. $610K is waiting on one.</div></div><span class="b">Hand it to me</span></div>
+          <div class="row"><div class="grow"><div class="t">Close out late leadership sync actions</div><div class="m">4 of 9 from the last 3 syncs are late.</div></div><span class="b">Hand it to me</span></div>
+        </div>
+        <div class="lk"><u>All jobs</u> · every job, every Context it runs on, and what’s switched on →</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 3 ============ -->
+<section>
+  <div class="lab">Part 3</div>
+  <h2>Autonomy is earned, job by job</h2>
+  <p class="intro">Every job sits on one of five rungs. The person moves it up when they trust it. A new workspace starts everything on rung 2.</p>
+  <div class="lad">
+    <div><small>1</small><b>Notice</b><p>“Globex’s security review has no owner.”</p><span>Rising issues · Account risk watch</span></div>
+    <div><small>2</small><b>Propose</b><p>“I’d ask Tom. Here’s the note.”</p><span>The default for every new job</span></div>
+    <div><small>3</small><b>Act when approved</b><p>“Send it?” Then it sends.</p><span>Follow-up drafts · Handovers · Anything to a customer</span></div>
+    <div><small>4</small><b>Act within your rules</b><p>“Discounts under $5K are approved.”</p><span>Action nudges · Check-ins · Meeting prep</span></div>
+    <div><small>5</small><b>Report after</b><p>“I handled 9 things overnight.”</p><span>Recaps · Reminders · Small approvals you’ve set</span></div>
+  </div>
+</section>
+
+<!-- ============ PART 4 ============ -->
+<section>
+  <div class="lab">Part 4</div>
+  <h2>Every existing screen, mapped</h2>
+  <p class="intro">Each screen in neuma-v3 against the four moments. What doesn’t serve a moment is either the notebook (the record Neuma keeps) or the control room (setup and admin).</p>
+  <table>
+    <tr><th>Screen</th><th>Serves</th><th>What it is in this model</th><th>Change</th></tr>
+    <tr><td>5 · Meeting Brief</td><td><span class="mo m1">Comes to you</span></td><td>The brief before a meeting, in Slack and in the call.</td><td>Keep. It’s excluded from V2 today.</td></tr>
+    <tr><td>19 · Check-ins</td><td><span class="mo m1">Comes to you</span></td><td>The check-in, the opener and the confirm.</td><td>Keep. Parked today.</td></tr>
+    <tr><td>Standup <small>Nov 25, round 2</small></td><td><span class="mo m1">Comes to you</span></td><td>The morning standup. One thing at a time.</td><td>Make it For you, and send it to Slack.</td></tr>
+    <tr><td>20 · Today brief</td><td><span class="mo m1">Comes to you</span></td><td>The same morning moment, written as prose.</td><td>Merge into the standup.</td></tr>
+    <tr><td>1, 1.2 · Feed, For you CEO</td><td><span class="mo m1">Comes to you</span></td><td>A list of cards to scan.</td><td>Replace with the standup. Already parked.</td></tr>
+    <tr><td>6 · Slack</td><td><span class="mo m2">You ask</span></td><td>Ask in a channel, a DM, or about a customer.</td><td>Keep. Excluded from V2 today.</td></tr>
+    <tr><td>10 · AI Tools MCP</td><td><span class="mo m2">You ask</span></td><td>Ask from Claude or ChatGPT.</td><td>Keep. In V2.</td></tr>
+    <tr><td>15 · Person profile</td><td><span class="mo m2">You ask</span></td><td>Ask a person’s AI.</td><td>Keep.</td></tr>
+    <tr><td>Hand Neuma the outcome <small>Nov 25</small></td><td><span class="mo m3">You hand it</span></td><td>Give it a job with an outcome and a date.</td><td>Becomes the Jobs landing (screen C).</td></tr>
+    <tr><td>1.2 · Watch something</td><td><span class="mo m3">You hand it</span></td><td>“Tell me if Globex comes up anywhere.”</td><td>Fold into “Give me a job”.</td></tr>
+    <tr><td>20.1 · Running for you</td><td><span class="mo m4">Reports back</span></td><td>What we did: every draft and result.</td><td>Becomes “Keeping things moving” and the Outputs tab.</td></tr>
+    <tr><td>3 · Context</td><td><span class="mo m5">Notebook</span></td><td>What Neuma knows about one thing.</td><td>Add the goal, Neuma’s moves, Working on this and Outputs (screen B).</td></tr>
+    <tr><td>13 · People Context</td><td><span class="mo m5">Notebook</span></td><td>The record between two people.</td><td>Same additions as a Context.</td></tr>
+    <tr><td>4 · Roll up</td><td><span class="mo m5">Notebook</span></td><td>The record across several Contexts.</td><td>Home for the leadership jobs and their outputs.</td></tr>
+    <tr><td>2, 16 · Contexts, People</td><td><span class="mo m5">Notebook</span></td><td>The directories.</td><td>Add status so they show what needs a move.</td></tr>
+    <tr><td>12 · Decision log</td><td><span class="mo m5">Notebook</span></td><td>A Context that agents write to.</td><td>The pattern for trackers, such as product signals.</td></tr>
+    <tr><td>18 · Agents</td><td><span class="mo m6">Control room</span></td><td>The directory of job types.</td><td>Becomes “All jobs”, behind the Jobs landing.</td></tr>
+    <tr><td>7, 8 · Integrations, Settings</td><td><span class="mo m6">Control room</span></td><td>Connections, people and roles.</td><td>No change.</td></tr>
+    <tr><td>11 · Onboarding</td><td><span class="mo m6">Control room</span></td><td>Sign in, connect, first Contexts.</td><td>End on the first standup, not on a table.</td></tr>
+  </table>
+  <div class="gap"><b>What the map shows</b>
+    <ol>
+      <li><b>“Reports back” has almost no screen.</b> Screen 20.1 is the only one. It needs the Slack report (moment 4) and the Outputs tab.</li>
+      <li><b>The strongest agent moments are the ones outside V2.</b> Meeting Brief, Check-ins and Slack are all parked or excluded. V2 as scoped is the notebook and the control room.</li>
+      <li><b>“Comes to you” has four overlapping designs.</b> Feed, For you CEO, Today brief and the standup. Pick the standup and retire the rest.</li>
+      <li><b>Neuma needs a channel.</b> Without Slack it can only reach people by email or by waiting for them to open the app.</li>
+    </ol>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* PROTOTYPE CHROME. Not product. Do not ship.
+   1. State switching: a block with data-state="a b" shows only when <html data-current-state> is a or b.
+   2. The switcher bar. 3. Skeleton and caret helpers used by the loading states (these two ARE product visuals). */
+html[data-current-state="default"] [data-state]:not([data-state~="default"]),
+html[data-current-state="empty"] [data-state]:not([data-state~="empty"]),
+html[data-current-state="loading"] [data-state]:not([data-state~="loading"]),
+html[data-current-state="error"] [data-state]:not([data-state~="error"]),
+html[data-current-state="active-interaction"] [data-state]:not([data-state~="active-interaction"]),
+html[data-current-state="variant-dm"] [data-state]:not([data-state~="variant-dm"]),
+html[data-current-state="variant-private-answer"] [data-state]:not([data-state~="variant-private-answer"]),
+html[data-current-state="variant-past-employees"] [data-state]:not([data-state~="variant-past-employees"]) { display: none !important; }
+
+.hf-switch { position: fixed; right: 12px; top: 46px; z-index: 9999; display: flex; align-items: center; gap: 2px; padding: 5px 6px 5px 14px; border-radius: 9999px; background: #0b0e2e; color: #b7bee6; font: 500 11.5px/1 Inter, system-ui, sans-serif; box-shadow: 0 12px 32px -8px rgb(11 14 46 / .45); white-space: nowrap; }
+.hf-switch > span { margin-right: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.hf-switch button { padding: 6px 10px; border-radius: 9999px; color: #cbd5e1; font: inherit; cursor: pointer; }
+.hf-switch button:hover { background: rgb(255 255 255 / .1); }
+.hf-switch button.on { background: #fff; color: #0b0e2e; }
+.hf-switch i { width: 1px; height: 14px; background: rgb(255 255 255 / .2); margin: 0 4px; }
+html[data-chrome="0"] .hf-switch { display: none; }
+@media (max-width: 520px) { .hf-switch { left: 8px; right: 8px; top: auto; bottom: 8px; overflow-x: auto; } }
+
+/* Product visuals for loading states */
+.hf-skel { display: block; border-radius: 6px; background: linear-gradient(90deg, #eef0f4 25%, #f6f7f9 37%, #eef0f4 63%); background-size: 400% 100%; animation: hfShimmer 1.4s ease infinite; }
+@keyframes hfShimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+.hf-caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -2px; background: #4a5bff; animation: hfBlink 1s steps(2, start) infinite; }
+@keyframes hfBlink { to { visibility: hidden; } }
+html[data-chrome="0"] .hf-skel, html[data-chrome="0"] .hf-caret { animation: none; }

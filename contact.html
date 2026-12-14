@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1440" />
+<title>Neuma · People Context · Outside contact</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="shared/tailwind-config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Geist:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/neuma.css">
+<style>
+  /* Same parts as Screen 13 (person.html). New here: the stats strip, the Why line, Where it's at, and the Since you last spoke card. */
+  #contact .tab { cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; background:none; }
+  #contact .tab:hover { color:#0f172a; }
+  #contact .tab.on { color:#05061a; border-bottom-color:#05061a; }
+  #contact .card { border:1px solid #e2e8f0; border-radius:12px; background:#fff; overflow:hidden; }
+  #contact .card-h { padding:10px 16px; border-bottom:1px solid #f1f5f9; display:flex; align-items:center; gap:8px; }
+  #contact .card-t { font-size:13px; font-weight:600; color:#0f172a; }
+  #contact .who { font-size:11px; color:#94a3b8; margin-left:auto; display:inline-flex; align-items:center; gap:4px; }
+  #contact .row { padding:12px 16px; border-top:1px solid #f1f5f9; }
+  #contact .row:first-child { border-top:0; }
+  #contact .row:hover { background:#f8fafc; }
+  #contact .rt { font-size:13.5px; font-weight:500; color:#0f172a; line-height:1.375; }
+  #contact .rm { font-size:12.5px; line-height:1.5; color:#64748b; margin-top:4px; }
+  #contact .rm b { font-weight:500; color:#475569; }
+  #contact .sm .row { padding:10px 16px; }
+  #contact .sm .rt { font-size:12.5px; }
+  #contact .sm .rm { font-size:11.5px; line-height:1.45; margin-top:2px; }
+  /* Stats strip: four numbers that say where the relationship is before you read anything. */
+  #contact .stat { padding:14px 18px; }
+  #contact .stat + .stat { border-left:1px solid #f1f5f9; }
+  #contact .stat-l { font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#94a3b8; }
+  #contact .stat-v { margin-top:4px; font-size:20px; font-weight:600; letter-spacing:-.01em; color:#0f172a; font-variant-numeric:tabular-nums; line-height:1.1; }
+  #contact .stat-s { margin-top:3px; font-size:12px; color:#64748b; }
+  /* Since you last spoke: three groups, each a small uppercase label and plain lines. */
+  #contact .sl { font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; padding:10px 16px 4px; }
+  #contact .sl.settled { color:#059669; } #contact .sl.new { color:#4a5bff; } #contact .sl.open { color:#d97706; }
+  #contact .si { padding:3px 16px 6px; font-size:12.5px; line-height:1.5; color:#334155; }
+  #contact .where { padding:12px 16px; border-top:1px solid #f1f5f9; background:#fafafa; font-size:12.5px; line-height:1.55; color:#475569; }
+  #contact .where b { font-weight:600; color:#0f172a; }
+  #contact .li { padding:14px 16px; border-top:1px solid #f1f5f9; cursor:pointer; border-left:2px solid transparent; }
+  #contact .li:first-child { border-top:0; }
+  #contact .li:hover { background:#f8fafc; }
+  #contact .li.on { background:#eef1ff; border-left-color:#4a5bff; }
+  #contact .lt { font-size:13.5px; font-weight:500; color:#0f172a; line-height:1.375; margin-top:3px; }
+  #contact .ls { font-size:12.5px; color:#64748b; line-height:1.5; margin-top:3px; }
+  #contact .lm { font-size:11.5px; color:#94a3b8; display:flex; align-items:center; gap:6px; }
+  #contact .sec { font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:#94a3b8; margin:18px 0 6px; }
+  #contact .ts { font-family:'JetBrains Mono',monospace; font-size:11px; color:#94a3b8; width:48px; flex:none; padding-top:3px; }
+  #contact [data-zlrow].is-done .zl-ttl { text-decoration:line-through; color:#94a3b8; }
+  #contact .chip { display:inline-flex; align-items:center; padding:2px 8px; border-radius:6px; font-size:11.5px; font-weight:500; background:#f1f5f9; color:#475569; }
+</style>
+</head>
+<body class="antialiased">
+<script>document.write('<scr'+'ipt src="shared/nav.js?t='+Date.now()+'"></scr'+'ipt>')</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pc-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF7A4D"/><stop offset="45%" stop-color="#F59DA6"/><stop offset="100%" stop-color="#C5A6E8"/></linearGradient></defs></svg>
+
+<!-- ═════════════════════  SCREEN 13.1 · PEOPLE CONTEXT · OUTSIDE CONTACT  ═════════════════════ -->
+<section id="contact" class="mb max-w-[1440px] mx-auto px-8 pt-12 pb-12">
+  <div class="flex items-end justify-between mb-4 gap-8">
+    <div class="shrink-0">
+      <div class="eyebrow">Screen 13.1</div>
+      <h2 class="text-[22px] font-semibold tracking-tight mt-1">People Context · Outside contact · Dana Whitfield</h2>
+    </div>
+    <div class="text-sm text-slate-500 max-w-[860px] text-right">The same People Context as Screen 13, for someone outside the company. Dana is not on Neuma, so only you see this. Four things are new. A stats strip under the name: meetings, last spoke, next meeting, and what is waiting, split by side. Each Needs attention item carries a Why line with its date, so you can see what it rests on. Where it’s at: one plain sentence on the state of the relationship. Since you last spoke: what settled, what is new and what is still open since the last meeting, so you can walk into the next one without reading anything else. Next meeting sits on the right and says plainly when nothing is booked. Dana has no AI and no profile, so there is no ring on her avatar and no Ask her AI. Ask Neuma answers from your meetings and emails with Dana. Issues, Actions, Decisions and Meetings are the Screen 13 tabs.</div>
+  </div>
+
+  <div class="relative rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-card">
+    <div class="flex min-h-[980px]">
+      <aside class="w-[240px] border-r border-slate-200 bg-slate-50/50 px-4 pt-8 pb-6 flex flex-col shrink-0">
+        <div class="flex items-center gap-2 mb-8 px-2"><svg width="28" height="28" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><div class="nm-wordmark text-[18px]">neuma</div></div>
+        <nav class="flex flex-col gap-0.5">
+          <a class="nav-link on" href="contexts.html#contexts">Contexts</a>
+          <a class="nav-link" href="people.html">People</a>
+          <a class="nav-link" href="agents.html">Jobs</a>
+          <a class="nav-link" href="settings.html">Settings</a>
+        </nav>
+        <div class="mt-auto pt-4 border-t border-slate-200"><div class="w-full flex items-center gap-2 text-xs px-2 py-1.5"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-pink-500 flex items-center justify-center text-white text-[10px] font-semibold">JK</div><div class="text-left"><div class="font-medium text-slate-900">Jared K.</div><div class="text-slate-500">acmegtm.com</div></div></div></div>
+      </aside>
+
+      <main class="flex-1 min-w-0 px-10 pt-8 pb-10">
+        <div class="flex items-center justify-between gap-4"><a href="contexts.html#contexts" class="inline-flex items-center gap-1 text-[13px] text-slate-500 hover:text-slate-900 cursor-pointer"><svg style="margin-left:-3px" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Contexts</a><span class="inline-flex items-center gap-1 text-[12.5px] text-slate-400 whitespace-nowrap" title="Dana is not on Neuma. Nobody else at acmegtm.com can open this."><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you can see this</span></div>
+        <div class="mt-3 flex items-start gap-3">
+          <span class="w-11 h-11 mt-0.5 shrink-0 rounded-full bg-gradient-to-br from-rose-400 to-red-500 flex items-center justify-center text-white text-[14px] font-semibold" title="Dana is not on Neuma">DW</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 min-w-0"><h1 class="text-[24px] font-semibold tracking-tight text-slate-900 leading-tight truncate">Dana Whitfield</h1><span class="chip">Investor</span><span class="text-[12.5px] text-slate-400">northline.vc</span></div>
+            <div class="mt-1 text-[13.5px] text-slate-500 leading-snug">Partner at Northline Ventures. Called you for a reference on Leo, and is keen to get to know Acme.</div>
+          </div>
+          <button type="button" data-ask-open class="btn-out inline-flex items-center gap-1.5 whitespace-nowrap" title="Answers from your meetings and emails with Dana"><svg width="13" height="13" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg>Ask Neuma</button>
+          <div class="relative" data-pmorewrap><button type="button" class="btn-out inline-flex items-center justify-center w-9 px-0" title="More" data-pmore>⋯</button><div class="hidden absolute right-0 top-full mt-1 w-[180px] rounded-lg border border-slate-200 bg-white py-1 z-40 text-left" data-pmoremenu style="box-shadow:0 16px 40px -8px rgba(15,23,42,.2)"><button type="button" data-pmenu-item class="w-full px-3 py-2 text-[13px] text-slate-700 hover:bg-slate-50 text-left">Copy link</button><div class="my-1 h-px bg-slate-100"></div><button type="button" data-pmenu-item class="w-full px-3 py-2 text-[13px] text-slate-700 hover:bg-slate-50 text-left">Hide for me</button></div></div>
+        </div>
+
+        <!-- Stats strip -->
+        <div class="mt-5 card grid grid-cols-4">
+          <div class="stat"><div class="stat-l">Meetings</div><div class="stat-v">2</div><div class="stat-s">since Sep 23</div></div>
+          <div class="stat"><div class="stat-l">Last spoke</div><div class="stat-v">5 days ago</div><div class="stat-s">Dec 2 · Reference call</div></div>
+          <div class="stat"><div class="stat-l">Next meeting</div><div class="stat-v text-slate-400">—</div><div class="stat-s">Nothing booked</div></div>
+          <div class="stat"><div class="stat-l">Waiting</div><div class="stat-v">1</div><div class="stat-s">1 on you · 0 on Dana</div></div>
+        </div>
+
+        <div class="mt-5 flex items-end border-b border-slate-200" data-ptabs>
+          <button type="button" class="tab on" data-t="summary">Summary</button>
+          <button type="button" class="tab" data-t="issues">Issues</button>
+          <button type="button" class="tab" data-t="actions">Actions</button>
+          <button type="button" class="tab" data-t="decisions">Decisions</button>
+          <button type="button" class="tab" data-t="meetings">Meetings</button>
+        </div>
+
+        <!-- Summary -->
+        <div data-pane="summary" class="mt-6 grid grid-cols-[1fr_360px] gap-6 items-start">
+          <div class="space-y-5 min-w-0">
+            <div class="card mb-card">
+              <div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Needs attention</span><span class="text-[11px] font-semibold nm-rank-text">suggested by Neuma</span><span class="who" title="Dana is not on Neuma"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you</span></div>
+              <div data-na></div>
+              <div class="where"><b>Where it’s at:</b> Warming up. Dana organised coffee at the Ace Hotel on Sep 23, then came back to you on Dec 2 for a reference she trusted and suggested coffee in the New Year. Nothing is booked in the next 21 days.</div>
+            </div>
+            <div data-acts></div>
+          </div>
+          <div class="space-y-5">
+            <div class="card">
+              <div class="card-h"><span class="card-t">Next meeting</span><span class="who"><a class="text-brand-600 font-medium cursor-pointer hover:underline">Check calendar</a></span></div>
+              <div class="px-4 py-3"><div class="text-[14px] font-semibold text-slate-900">Nothing booked</div><div class="mt-0.5 text-[12.5px] text-slate-500">No event with Dana in the next 30 days.</div></div>
+            </div>
+            <div class="card mb-card">
+              <div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Since you last spoke</span><span class="who"><a class="text-slate-500 hover:text-slate-900 hover:underline decoration-slate-300 underline-offset-[3px] cursor-pointer" data-goto-m="m1" title="Reference call with Dana Whitfield on founder Leo">Dec 2</a></span></div>
+              <div class="pb-2" data-since></div>
+            </div>
+            <div class="card mb-card sm">
+              <div class="card-h mb-wash"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><span class="card-t">Worth knowing</span><span class="text-[11px] font-semibold nm-rank-text">found by Neuma</span><span class="who" title="Only you see this"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only you</span></div>
+              <div data-useful></div>
+            </div>
+          </div>
+        </div>
+
+        <div data-pane="issues" class="hidden mt-6 grid grid-cols-[1fr_360px] gap-6 items-start"><div data-s3-mirror class="min-w-0" data-issues></div><div></div></div>
+        <div data-pane="actions" class="hidden mt-6 grid grid-cols-[1fr_360px] gap-6 items-start"><div data-s3-mirror class="min-w-0" data-acts data-full></div><div></div></div>
+        <div data-pane="decisions" class="hidden mt-6 grid grid-cols-[1fr_360px] gap-6 items-start"><div data-s3-mirror class="min-w-0" data-decs></div><div></div></div>
+
+        <!-- Meetings -->
+        <div data-pane="meetings" class="hidden mt-6 grid grid-cols-[340px_1fr] gap-5 items-start">
+          <div class="card"><div class="flex items-center gap-2 px-4 py-2.5 border-b border-slate-100"><span class="text-[13px] font-semibold text-slate-900">Meetings</span><span class="ml-auto num font-mono text-[11px] text-slate-400">2 meetings</span></div><div data-mlist></div></div>
+          <div class="card" data-mdetail></div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Ask panel -->
+    <div data-ask class="hidden">
+      <div class="absolute inset-0 bg-slate-900/20 z-20" data-ask-close></div>
+      <aside class="absolute top-0 right-0 bottom-0 w-[480px] bg-white border-l border-slate-200 z-30 shadow-2xl flex flex-col">
+        <div style="height:3px;background:linear-gradient(90deg,#FF7A4D,#F59DA6 50%,#C5A6E8)"></div>
+        <div class="px-5 py-3.5 border-b border-slate-100 flex items-center gap-3">
+          <svg width="20" height="20" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg>
+          <div class="flex-1 min-w-0"><div class="text-[15px] font-semibold text-slate-900 leading-tight">Ask Neuma</div><div class="text-[12px] text-slate-500 truncate">From your meetings and emails with Dana</div></div>
+          <button type="button" data-ask-close aria-label="Close" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 text-[18px] leading-none">×</button>
+        </div>
+        <div class="flex-1 overflow-y-auto px-5 py-5" data-ask-log></div>
+        <div class="px-5 pb-4 pt-2">
+          <div class="flex items-center gap-2 rounded-full border border-slate-200 bg-white pl-4 pr-1.5 py-1.5"><input data-ask-in type="text" placeholder="Ask about Dana…" class="flex-1 min-w-0 text-[13.5px] outline-none bg-transparent placeholder:text-slate-400"><button type="button" data-ask-send aria-label="Send" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-white" style="background:#0f172a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button></div>
+          <div class="mt-2 px-2 text-[11.5px] leading-[1.5] text-slate-400">Answers cite the meeting or email they come from. Dana never sees this.</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var sec = document.getElementById('contact');
+  function $(q){ return sec.querySelector(q); }
+  function $$(q){ return [].slice.call(sec.querySelectorAll(q)); }
+  function e(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  var LOGO = '<svg width="16" height="16" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg>';
+  var THUMB = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
+  var XI = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+  var TICK = '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+  var CHEV = '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+
+  // ── Needs attention. Each item: what to raise, then Why with its date. Only you see it: Dana is not on Neuma.
+  var NA = [
+    ['Get her VC read on how Acme now tells its story and which market it targets', 'On Dec 2 you said the story and market are changing. Dana wants to hear more.', 'Dec 2', 'm1'],
+    ['Ask how Leo is going after the investment, and how his accelerator application went', 'On Dec 2 you vouched for Leo, and Leo is applying to YC.', 'Dec 2', 'm1'],
+    ['Ask what Northline looks for at pre-seed, and whether she knows CEOs who could be design partners', 'She said on Dec 2 that the product side was hard to check quickly. Acme is booking design partners now.', 'Dec 2', 'm1'],
+    ['Compare notes on the personal OS apps you have both built with AI', 'Building with AI was the easy rapport point on Dec 2.', 'Dec 2', 'm1']
+  ];
+  $('[data-na]').innerHTML = NA.map(function(x, i){ return '<div class="row group" data-na-row>'
+    + '<div class="flex items-start gap-3" data-na-body><span class="w-[20px] shrink-0 flex justify-center pt-[3px]"><span class="mb-rk nm-rank-text" style="font-size:14px">' + (i + 1) + '</span></span><div class="flex-1 min-w-0"><div class="rt">' + e(x[0]) + '</div><div class="rm"><b>Why:</b> ' + e(x[1]) + ' · <a class="text-slate-500 hover:text-slate-900 hover:underline decoration-slate-300 underline-offset-[3px] cursor-pointer" data-goto-m="' + x[3] + '">' + x[2] + '</a></div></div>'
+    + '<span class="shrink-0 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity"><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-brand-600 hover:bg-brand-50 w-6 h-6" title="Useful">' + THUMB + '</button><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-6 h-6" data-na-x title="Dismiss">' + XI + '</button></span></div>'
+    + '<div class="hidden items-center gap-2 text-[12px] text-slate-400" data-na-gone><span class="flex-1">Dismissed · <span class="text-slate-500" data-dz-why></span></span><button type="button" class="underline hover:text-slate-700" data-na-undo>Undo</button></div></div>'; }).join('');
+
+  // ── Since you last spoke: the delta since the last meeting. Settled, New, Still open.
+  var SINCE = [
+    ['settled', 'Settled', ['You gave Leo a strong reference: execution, urgency, coachability.']],
+    ['new', 'New', ['Dana brought in her colleague Elli H. for a quick reference on Leo.', 'Northline has invested in Leo’s new business.', 'You told Dana that Acme’s story and target market are changing.']],
+    ['open', 'Still open', ['New Year coffee to catch up properly on Acme is not booked yet.']]
+  ];
+  $('[data-since]').innerHTML = SINCE.map(function(g){ return '<div class="sl ' + g[0] + '">' + g[1] + '</div>' + g[2].map(function(t){ return '<div class="si">' + e(t) + '</div>'; }).join(''); }).join('');
+
+  // ── Actions. One list, owner shown by initials. The source is a meeting (opens on the Meetings tab) or an email.
+  var WHO = {JK:['Jared K.', 'from-amber-400 to-pink-500'], DW:['Dana W.', 'from-rose-400 to-red-500']};
+  var SRC = {m1:['Reference call', 'Reference call with Dana Whitfield on founder Leo'], m0:['Coffee', 'Coffee with Dana Whitfield at the Ace Hotel'], e1:['Email', 'Re: Leo reference']};
+  var ACTS = {open:[['JK', 'Book the New Year coffee Dana suggested on Dec 2 to catch up properly on Acme', '5 days ago', 'm1']],
+    done:[['JK', 'Take Dana’s reference call on Leo', '6 days ago', 'e1'], ['DW', 'Send over the Northline pre-seed memo', '10 weeks ago', 'm0']]};
+  function owner(o){ var w = WHO[o]; return '<span class="w-4 h-4 shrink-0 rounded-full bg-gradient-to-br ' + w[1] + ' inline-flex items-center justify-center text-white text-[7.5px] font-semibold" title="Owner: ' + w[0] + '">' + o + '</span>'; }
+  function actRow(a, done){
+    return '<div class="group px-4 py-3 cursor-pointer hover:bg-slate-50' + (done ? ' is-done' : '') + '" data-zlrow><div class="flex items-start gap-2.5">'
+      + '<span class="w-[18px] shrink-0 flex justify-center pt-[2px]"><button type="button" class="zl-tick" data-zltick title="Mark complete">' + TICK + '</button></span>'
+      + '<div class="flex-1 min-w-0"><div class="zl-ttl text-[13.5px] font-medium text-slate-900 leading-snug">' + e(a[1]) + '</div>'
+      + '<div class="mt-1 flex items-center gap-1.5 text-[11.5px] text-slate-400 min-w-0">' + owner(a[0]) + '<span class="whitespace-nowrap">' + e(a[2]) + '</span><span class="text-slate-300">·</span>'
+      + '<a class="truncate text-slate-500 hover:text-slate-900 hover:underline decoration-slate-300 underline-offset-[3px] cursor-pointer"' + (a[3].charAt(0) === 'm' ? ' data-goto-m="' + a[3] + '"' : '') + ' title="' + e(SRC[a[3]][1]) + '">' + e(SRC[a[3]][0]) + '</a>'
+      + '<span class="ml-auto shrink-0 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity"><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-6 h-6" data-act-x title="Dismiss">' + XI + '</button></span>'
+      + '</div></div></div><div class="hidden items-center gap-2 text-[12px] text-slate-400" data-zlgone><span class="flex-1">Dismissed · <span class="text-slate-500" data-dz-why></span></span><button type="button" class="underline hover:text-slate-700" data-act-undo>Undo</button></div></div>';
+  }
+  function head(title, n, full, sub){ return '<div class="flex items-center gap-2 px-4 py-2.5 border-b border-slate-100"><span class="text-[13px] font-semibold text-slate-900">' + title + '</span><span class="ml-1 num font-mono text-[11px] text-slate-400">' + n + '</span>' + (sub ? '<span class="text-[11.5px] text-slate-400">' + sub + '</span>' : '') + (full ? '' : '<a class="ml-auto text-[12px] text-brand-600 font-medium cursor-pointer" data-t="actions">See all</a>') + '</div>'; }
+  $$('[data-acts]').forEach(function(box){ var full = box.hasAttribute('data-full');
+    box.innerHTML = '<div class="rounded-xl border border-slate-200 bg-white overflow-hidden">' + head('Actions', ACTS.open.length, full, '· 1 waiting on you')
+      + '<div class="divide-y divide-slate-100">' + ACTS.open.map(function(a){ return actRow(a, false); }).join('') + (full ? ACTS.done.map(function(a){ return actRow(a, true); }).join('') : '') + '</div>'
+      + (full ? '' : '<div class="px-4 py-1.5 border-t border-slate-100 text-[11.5px] font-medium text-slate-500">' + ACTS.done.length + ' done hidden <a class="text-brand-600 ml-1 cursor-pointer" data-t="actions">Show</a></div>') + '</div>'; });
+
+  // ── Worth knowing: from other Contexts you can open. Only you see it.
+  var USEFUL = [
+    ['Leo’s company is on the design partner list', 'Mia R. added it on Nov 28. Dana now sits on its board.', 'Design partners', 'Nov 28'],
+    ['Northline led two pre-seed rounds this quarter', 'Both were in B2B software, said Sam T. at the leadership sync.', 'Weekly leadership sync', 'Nov 23'],
+    ['The new story goes to the board on Dec 15', 'Dana should hear it after that, not before.', 'Board prep', 'Dec 1']];
+  $('[data-useful]').innerHTML = '<div class="divide-y divide-slate-100">' + USEFUL.map(function(x){ return '<div class="group relative px-4 py-2.5 pr-16 cursor-pointer hover:bg-slate-50" title="Open ' + e(x[2]) + '"><span class="absolute right-3 top-2.5 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity"><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-brand-600 hover:bg-brand-50 w-6 h-6" title="Useful">' + THUMB + '</button><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-6 h-6" title="Dismiss">' + XI + '</button></span>'
+    + '<div class="text-[12.5px] font-medium text-slate-900 leading-snug">' + e(x[0]) + '</div><p class="mt-0.5 text-[11.5px] leading-[1.45] text-slate-500">' + e(x[1]) + '</p><div class="mt-1 text-[11px] text-slate-400"><span class="text-slate-500 group-hover:underline decoration-slate-300 underline-offset-[3px]">' + e(x[2]) + '</span> · ' + x[3] + '</div></div>'; }).join('') + '</div>';
+
+  // ── Issues: what was said, plus what Neuma observes, labelled.
+  var PRI = {Critical:'bg-rose-50 text-rose-700', High:'bg-amber-50 text-amber-700', Medium:'bg-slate-100 text-slate-600', Low:'bg-slate-50 text-slate-500'};
+  var DOT = {Critical:'bg-rose-500', High:'bg-amber-400', Medium:'bg-slate-300', Low:'bg-slate-200'};
+  var NB = '<span class="inline-flex items-center px-1.5 py-px rounded bg-[#fdf3ef] text-[10.5px] font-semibold whitespace-nowrap"><span class="nm-rank-text">Identified by Neuma</span></span>';
+  var ISS = [
+    ['Dana has not heard Acme’s current story', 'You told her on Dec 2 it is changing. She asked to hear more and nothing has been sent or booked since.', true, '5d ago', 'Medium'],
+    ['Nothing is booked with Dana in the next 30 days', 'She suggested coffee in the New Year. The ask is on you and the invite is not out.', true, '5d ago', 'Low'],
+    ['The product side was hard for Dana to check quickly', 'Her words on Dec 2, about Leo. It also says what she will want from Acme: something she can check fast.', false, '5d ago', 'Low']];
+  $('[data-issues]').innerHTML = '<div class="rounded-xl border border-slate-200 bg-white overflow-hidden">' + head('Issues', ISS.length, true) + '<div class="divide-y divide-slate-100">' + ISS.map(function(a){
+    return '<div class="group px-4 py-3 cursor-pointer hover:bg-slate-50" data-zlrow><div class="flex items-start gap-2.5"><span class="zl-rk w-[18px] shrink-0 flex justify-center pt-[6px] relative"><span class="zl-dot w-2 h-2 rounded-full ' + DOT[a[4]] + '"></span><button type="button" class="zl-tick" data-zltick title="Mark resolved">' + TICK + '</button></span>'
+      + '<div class="flex-1 min-w-0"><div class="zl-ttl text-[13.5px] font-medium text-slate-900 leading-snug">' + e(a[0]) + '</div><p class="zl-clamp1 mt-0.5 text-[12.5px] leading-[1.5] text-slate-500">' + e(a[1]) + '</p>'
+      + '<div class="mt-1.5 flex items-center gap-1.5 text-[11px] text-slate-400"><span>' + a[3] + '</span><span class="text-slate-300">·</span><button type="button" class="badge ' + PRI[a[4]] + ' inline-flex items-center gap-0.5" style="padding:1px 4px 1px 6px;font-size:10.5px;" title="Change priority">' + a[4] + CHEV + '</button>' + (a[2] ? '<span class="text-slate-300">·</span>' + NB : '')
+      + '<span class="ml-auto flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity"><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-brand-600 hover:bg-brand-50 w-6 h-6" title="Useful">' + THUMB + '</button><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-6 h-6" data-act-x title="Dismiss">' + XI + '</button></span></div></div></div>'
+      + '<div class="hidden items-center gap-2 text-[12px] text-slate-400" data-zlgone><span class="flex-1">Dismissed · <span class="text-slate-500" data-dz-why></span></span><button type="button" class="underline hover:text-slate-700" data-act-undo>Undo</button></div></div>'; }).join('') + '</div></div>';
+
+  // ── Decisions
+  var DECS = [
+    ['Dec', '2', 'Coffee in the New Year to catch up properly on Acme', 'Dana suggested it. You agreed and took the booking.', 'Reference call · Dec 2', 'm1'],
+    ['Dec', '2', 'You give Leo a strong reference', 'Execution, urgency and coachability. Dana’s colleague Elli H. heard the same.', 'Reference call · Dec 2', 'm1'],
+    ['Sep', '23', 'Keep in touch as Acme’s story firms up', 'No pitch yet. Dana asked to hear it once the market is settled.', 'Coffee · Sep 23', 'm0']];
+  function decRow(d){ return '<div class="group px-4 py-3 cursor-pointer hover:bg-slate-50" data-zlrow><div class="flex items-start gap-2.5"><span class="w-[22px] shrink-0 text-center leading-none pt-[3px]"><span class="block font-mono text-[9px] uppercase tracking-wider text-slate-400">' + d[0] + '</span><span class="block mt-0.5 num text-[13px] font-semibold text-slate-700">' + d[1] + '</span></span>'
+    + '<div class="flex-1 min-w-0"><div class="zl-ttl text-[13.5px] font-medium text-slate-900 leading-snug">' + e(d[2]) + '</div><p class="zl-clamp1 mt-0.5 text-[12.5px] leading-[1.5] text-slate-500">' + e(d[3]) + '</p><div class="mt-1.5 flex items-center gap-1.5 text-[11px] text-slate-400"><a class="truncate text-slate-500 hover:text-slate-900 hover:underline decoration-slate-300 underline-offset-[3px] cursor-pointer" data-goto-m="' + d[5] + '" title="' + e(SRC[d[5]][1]) + '">' + e(d[4]) + '</a><span class="ml-auto flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity"><button type="button" class="inline-flex items-center justify-center rounded-md text-slate-400 hover:text-brand-600 hover:bg-brand-50 w-6 h-6" title="Useful">' + THUMB + '</button></span></div></div></div></div>'; }
+  $('[data-decs]').innerHTML = '<div class="rounded-xl border border-slate-200 bg-white overflow-hidden">' + head('Decisions', DECS.length, true) + '<div class="divide-y divide-slate-100">' + DECS.map(decRow).join('') + '</div></div>';
+
+  // ── Meetings. The coffee has no transcript: it came from the calendar, so it holds notes only.
+  var MEET = [
+    {id:'m1', date:'Dec 2', day:'Tuesday, Dec 2', title:'Reference call with Dana Whitfield on founder Leo', sum:'Dana asked for a reference on Leo. You said the Acme story and market are changing.', tool:'Zoom', lines:96,
+     notes:['Dana and her colleague Elli H. asked for a reference on Leo. You gave a strong one: execution, urgency, coachability.', 'Northline has invested in Leo’s new business. Leo is applying to YC.', 'Dana said the product side was hard to check quickly.', 'You said Acme’s story and target market are changing. Dana wants to hear more.', 'Dana suggested coffee in the New Year.'],
+     actions:[['Book the New Year coffee Dana suggested on Dec 2 to catch up properly on Acme', 'JK']],
+     decisions:['Coffee in the New Year to catch up properly on Acme', 'You give Leo a strong reference'],
+     tr:[['00:00', 'Dana W.', 'Thanks for making time. Elli is on too. We are close on Leo and wanted one more read on him.'], ['00:22', 'Jared K.', 'Happy to. Short version: he executes, he moves fast, and he takes feedback. I would back him again.'], ['04:51', 'Dana W.', 'The product side was hard for us to check quickly, so that helps. How is Acme going?'], ['05:10', 'Jared K.', 'The story and the market we are going after are changing. I would rather show you properly than rush it now.'], ['05:30', 'Dana W.', 'Let’s do coffee in the New Year then. I want to hear it.']]},
+    {id:'m0', date:'Sep 23', day:'Tuesday, Sep 23', title:'Coffee with Dana Whitfield at the Ace Hotel', sum:'First meeting. Dana organised it. Keep in touch as the story firms up.', tool:'Calendar', lines:0,
+     notes:['From your calendar. No transcript.', 'Dana organised the coffee. You talked about Acme at a high level and about building with AI.', 'Agreed to keep in touch once the market is settled.'],
+     actions:[['Send over the Northline pre-seed memo', 'DW']], decisions:['Keep in touch as Acme’s story firms up'], tr:[]}
+  ];
+  var st = {m:'m1', mtab:'notes'};
+  function mlist(){
+    $('[data-mlist]').innerHTML = MEET.map(function(m){ return '<div class="li' + (m.id === st.m ? ' on' : '') + '" data-m="' + m.id + '"><div class="lm">' + m.date + '</div><div class="lt">' + e(m.title) + '</div><div class="ls">' + e(m.sum) + '</div></div>'; }).join('');
+    mdetail();
+  }
+  function mdetail(){
+    var m = MEET.filter(function(x){ return x.id === st.m; })[0], tr = m.tr.length;
+    var h = '<div class="px-7 pt-6"><div class="flex items-center gap-2 text-[13px] text-slate-500"><span class="w-2 h-2 rounded-full" style="background:' + (m.tool === 'Zoom' ? '#2D8CFF' : '#94a3b8') + '"></span>' + m.tool + '<span class="text-slate-300">·</span>' + m.day + '</div>'
+      + '<h3 class="mt-3 text-[18px] font-semibold tracking-tight text-slate-900">' + e(m.title) + '</h3>'
+      + '<div class="mt-2 flex items-center gap-2 text-[12px] text-slate-500">' + (m.actions.length ? '<span>' + m.actions.length + (m.actions.length === 1 ? ' action' : ' actions') + '</span>' : '') + (m.actions.length && m.decisions.length ? '<span class="text-slate-300">·</span>' : '') + (m.decisions.length ? '<span>' + m.decisions.length + (m.decisions.length === 1 ? ' decision' : ' decisions') + '</span>' : '') + '</div>'
+      + '<div class="mt-4 flex items-end border-b border-slate-200"><button type="button" class="tab' + (st.mtab === 'notes' ? ' on' : '') + '" data-mtab="notes">Notes and actions</button>' + (tr ? '<button type="button" class="tab' + (st.mtab === 'tr' ? ' on' : '') + '" data-mtab="tr">Transcript</button>' : '') + '</div></div><div class="px-7 pb-7">';
+    if (st.mtab === 'notes' || !tr) {
+      h += '<div class="sec">Notes</div><ul class="space-y-1.5">' + m.notes.map(function(n){ return '<li class="text-[13.5px] leading-[1.5] text-slate-700 flex gap-2"><span class="text-slate-300">•</span><span>' + e(n) + '</span></li>'; }).join('') + '</ul>';
+      if (m.actions.length) h += '<div class="sec">Actions</div><div class="rounded-xl border border-slate-200 overflow-hidden divide-y divide-slate-100">' + m.actions.map(function(a){ var d = !ACTS.open.some(function(x){ return x[1] === a[0]; }); return '<div class="group flex items-center gap-2.5 px-4 py-2 hover:bg-slate-50' + (d ? ' is-done' : '') + '" data-zlrow><span class="w-[18px] shrink-0 flex justify-center"><button type="button" class="zl-tick" data-zltick title="Mark complete">' + TICK + '</button></span><span class="zl-ttl flex-1 min-w-0 truncate text-[13.5px] text-slate-900">' + e(a[0]) + '</span>' + owner(a[1]) + '</div>'; }).join('') + '</div>';
+      if (m.decisions.length) h += '<div class="sec">Decisions</div><div class="rounded-xl border border-slate-200 overflow-hidden divide-y divide-slate-100">' + m.decisions.map(function(t){ var d = DECS.filter(function(x){ return x[2] === t; })[0]; return '<div class="flex items-center gap-2.5 px-4 py-2 hover:bg-slate-50"><span class="w-[18px] shrink-0 flex justify-center"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span></span><div class="flex-1 min-w-0 truncate"><span class="text-[13.5px] text-slate-900">' + e(t) + '</span>' + (d ? '<span class="text-[12.5px] text-slate-400"> · ' + e(d[3]) + '</span>' : '') + '</div></div>'; }).join('') + '</div>';
+    } else {
+      h += '<div class="mt-4 text-[12.5px] text-slate-400">' + m.lines + ' lines from ' + m.tool + ' · saved ' + m.date + '</div>' + m.tr.map(function(l){ return '<div class="mt-5 flex gap-3"><span class="ts">' + l[0] + '</span><div><div class="text-[13.5px] font-semibold" style="color:#2a2fa6">' + e(l[1]) + '</div><div class="mt-0.5 text-[13.5px] leading-[1.6] text-slate-700">' + e(l[2]) + '</div></div></div>'; }).join('');
+    }
+    $('[data-mdetail]').innerHTML = h + '</div>';
+  }
+  mlist();
+
+  // ── Ask Neuma: answers from this Context, with sources.
+  var QA = [['Where did we leave it with Dana?', 'Warming up. She suggested coffee in the New Year on Dec 2 and wants to hear the new story. Nothing is booked. The ask is on you.', 'Reference call · Dec 2'],
+    ['What did I say about Leo?', 'You gave a strong reference: execution, urgency, coachability. You said you would back him again.', 'Reference call · Dec 2']];
+  function askRow(q, a, s){ return '<div class="mb-4 flex justify-end"><div class="rounded-2xl rounded-br-md bg-slate-100 px-3.5 py-2 text-[13.5px] text-slate-800 max-w-[85%]">' + e(q) + '</div></div><div class="mb-5 flex gap-2.5"><span class="shrink-0 mt-0.5">' + LOGO + '</span><div class="min-w-0"><div class="text-[13.5px] leading-[1.55] text-slate-800">' + e(a) + '</div><div class="mt-1.5 text-[11.5px] text-slate-400">From <a class="text-slate-500 hover:text-slate-900 hover:underline decoration-slate-300 underline-offset-[3px] cursor-pointer" data-goto-m="m1">' + e(s) + '</a></div></div></div>'; }
+  function ask(){ var log = $('[data-ask-log]'); if (!log.innerHTML) log.innerHTML = askRow(QA[0][0], QA[0][1], QA[0][2]); }
+  function askSend(){ var inp = $('[data-ask-in]'), q = inp.value.trim(); if (!q) return; var a = QA[1]; $('[data-ask-log]').insertAdjacentHTML('beforeend', askRow(q, a[1], a[2])); inp.value = ''; var log = $('[data-ask-log]'); log.scrollTop = log.scrollHeight; }
+
+  // ── Tabs, dismiss with reason, menus
+  function tab(t){ $$('[data-ptabs] .tab').forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-t') === t); }); $$('[data-pane]').forEach(function(p){ p.classList.toggle('hidden', p.getAttribute('data-pane') !== t); }); }
+  var DZ = {na:['Not for this meeting','No longer true','Not important','Wrong','Don’t suggest items like this'], act:['Completed','Not relevant','No longer relevant','Wrong']};
+  function dzClose(){ document.querySelectorAll('.dz-menu').forEach(function(m){ m.remove(); }); }
+  function dzOpen(btn, row, kind){
+    dzClose(); var m = document.createElement('div'); m.className = 'dz-menu';
+    m.innerHTML = '<div class="dz-menu-h">Why dismiss this?</div>' + DZ[kind].map(function(r){ return '<button type="button" data-dzr>' + r + '</button>'; }).join('');
+    m._row = row; m._kind = kind; document.body.appendChild(m);
+    var br = btn.getBoundingClientRect(), top = br.bottom + 4; if (top + m.offsetHeight > window.innerHeight) top = br.top - m.offsetHeight - 4;
+    m.style.top = Math.max(4, top) + 'px'; m.style.left = Math.max(4, br.right - m.offsetWidth) + 'px';
+  }
+  function dzApply(row, kind, why){
+    row.querySelector('[data-dz-why]').textContent = why;
+    if (kind === 'act') { row.classList.add('is-gone'); return; }
+    row.querySelector('[data-na-body]').classList.add('hidden'); var g = row.querySelector('[data-na-gone]'); g.classList.remove('hidden'); g.classList.add('flex');
+  }
+  document.addEventListener('click', function(ev){
+    var r = ev.target.closest('.dz-menu [data-dzr]'); if (r) { var m = r.closest('.dz-menu'); dzApply(m._row, m._kind, r.textContent); dzClose(); return; }
+    if (!ev.target.closest('.dz-menu') && !ev.target.closest('[data-act-x],[data-na-x]')) dzClose();
+  });
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') { dzClose(); $('[data-ask]').classList.add('hidden'); } });
+  sec.addEventListener('click', function(ev){
+    if (ev.target.closest('[data-pmore]')) { $('[data-pmoremenu]').classList.toggle('hidden'); return; }
+    if (ev.target.closest('[data-pmenu-item]')) { $('[data-pmoremenu]').classList.add('hidden'); return; }
+    if (!ev.target.closest('[data-pmorewrap]')) $('[data-pmoremenu]').classList.add('hidden');
+    var gm = ev.target.closest('[data-goto-m]'); if (gm) { ev.stopPropagation(); st.m = gm.getAttribute('data-goto-m'); st.mtab = 'notes'; $('[data-ask]').classList.add('hidden'); tab('meetings'); mlist(); return; }
+    var t = ev.target.closest('[data-t]'); if (t) { tab(t.getAttribute('data-t')); return; }
+    var mi = ev.target.closest('[data-m]'); if (mi) { st.m = mi.getAttribute('data-m'); st.mtab = 'notes'; mlist(); return; }
+    var mt = ev.target.closest('[data-mtab]'); if (mt) { st.mtab = mt.getAttribute('data-mtab'); mdetail(); return; }
+    var tk = ev.target.closest('[data-zltick]'); if (tk) { ev.stopPropagation(); tk.closest('[data-zlrow]').classList.toggle('is-done'); return; }
+    var nx = ev.target.closest('[data-na-x]'); if (nx) { dzOpen(nx, nx.closest('[data-na-row]'), 'na'); return; }
+    var nu = ev.target.closest('[data-na-undo]'); if (nu) { var row = nu.closest('[data-na-row]'); row.querySelector('[data-na-body]').classList.remove('hidden'); var g = row.querySelector('[data-na-gone]'); g.classList.add('hidden'); g.classList.remove('flex'); return; }
+    var ax = ev.target.closest('[data-act-x]'); if (ax) { ev.stopPropagation(); dzOpen(ax, ax.closest('[data-zlrow]'), 'act'); return; }
+    var au = ev.target.closest('[data-act-undo]'); if (au) { au.closest('[data-zlrow]').classList.remove('is-gone'); return; }
+    if (ev.target.closest('[data-ask-open]')) { $('[data-ask]').classList.remove('hidden'); ask(); $('[data-ask-in]').focus(); return; }
+    if (ev.target.closest('[data-ask-close]')) { $('[data-ask]').classList.add('hidden'); return; }
+    if (ev.target.closest('[data-ask-send]')) { askSend(); return; }
+  });
+  $('[data-ask-in]').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') askSend(); });
+})();
+</script>
+</body>
+</html>

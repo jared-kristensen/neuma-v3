@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For you · Contexts that need a move</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: Inter, system-ui, sans-serif; background:#f8fafc; color:#0f172a; }
+  .frame { background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden; }
+  .side { width:200px; border-right:1px solid #e2e8f0; background:#fafbfc; padding:22px 14px; flex-shrink:0; }
+  .nl { font-size:13px; padding:5px 9px; border-radius:6px; color:#0f172a; }
+  .nl.on { background:#fff; border:1px solid #e2e8f0; }
+  .mk { width:18px; height:18px; background:linear-gradient(135deg,#FF7A4D,#F59DA6 45%,#C5A6E8); clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,55% 15%,55% 45%,85% 45%,85% 15%,55% 15%); }
+  .me { width:18px; height:18px; border-radius:5px; background:linear-gradient(135deg,#FF7A4D,#C5A6E8); flex-shrink:0; }
+  .ask { border:1px solid #e2e8f0; border-radius:12px; padding:9px 9px 9px 14px; font-size:13.5px; color:#94a3b8; display:flex; justify-content:space-between; align-items:center; }
+  .box { border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; background:#fff; }
+  .row { border-top:1px solid #f1f5f9; padding:13px 16px; display:flex; gap:14px; align-items:center; }
+  .row:first-child { border-top:0; }
+  .row:hover { background:#fafbfc; }
+  .ic { width:30px; height:30px; border-radius:8px; background:#f1f5f9; color:#475569; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .t { font-size:14px; font-weight:600; }
+  .ty { font-size:11.5px; color:#94a3b8; font-weight:500; }
+  .m { font-size:12.5px; color:#475569; line-height:1.45; }
+  .nm { font-size:12px; color:#4f46e5; line-height:1.4; display:flex; gap:6px; align-items:center; }
+  .nm i { width:12px; height:12px; border-radius:3px; background:linear-gradient(135deg,#FF7A4D,#C5A6E8); display:inline-block; flex-shrink:0; }
+  .st { font-size:11px; font-weight:600; padding:2px 8px; border-radius:99px; white-space:nowrap; }
+  .risk { background:#fff1f2; color:#be123c; } .slip { background:#fffbeb; color:#b45309; } .stuck { background:#f1f5f9; color:#475569; } .ok { background:#ecfdf5; color:#047857; }
+  .b { font-size:12px; padding:5px 12px; border-radius:7px; border:1px solid #e2e8f0; background:#fff; white-space:nowrap; }
+  .bp { background:#0f172a; color:#fff; border-color:#0f172a; }
+  .h { font-size:15px; font-weight:600; display:flex; align-items:baseline; gap:8px; }
+  .n { font-size:12.5px; color:#94a3b8; font-weight:500; }
+  .lab { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#94a3b8; font-family:ui-monospace,monospace; }
+  .card { border:1px solid #e2e8f0; border-radius:10px; padding:11px 12px; background:#fff; }
+  .bar { height:6px; border-radius:9px; background:#f1f5f9; overflow:hidden; display:flex; }
+</style>
+</head>
+<body class="p-8 space-y-14">
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="acc" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="pro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="prj" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="tm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="mt" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M8 2v4M16 2v4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="ru" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</defs></svg>
+
+<div>
+  <div class="lab">Mockups · For you</div>
+  <h1 class="text-[24px] font-semibold mt-1">Contexts that need a move</h1>
+  <p class="text-[13.5px] text-slate-500 mt-1 max-w-[900px]">Every Context has a goal. Neuma moves each one toward it and shows only the ones that need a move. Your to-dos come from those rows. Same data in all three: 26 Contexts, 5 need a move, 21 on track.</p>
+</div>
+
+<!-- ============ A ============ -->
+<section>
+  <div class="flex items-baseline justify-between mb-3"><div><div class="text-[16px] font-semibold">A · One ranked list</div><div class="text-[13px] text-slate-500 mt-0.5">The Contexts that need a move, ranked by what's at stake. One row each: where it stands, what's blocking it, what I'm doing, what I need from you. Calmest and fastest to read.</div></div><div class="text-[16px] font-semibold">8/10</div></div>
+  <div class="frame flex" style="max-width:1280px">
+    <div class="side">
+      <div class="flex items-center gap-2 px-2 mb-6"><span class="mk"></span><span class="font-semibold text-[15px]">neuma</span></div>
+      <div class="space-y-0.5"><div class="nl on">For you</div><div class="nl">Contexts</div><div class="nl">People</div><div class="nl">Jobs</div><div class="nl">Settings</div></div>
+    </div>
+    <div class="flex-1 px-12 py-9">
+      <div class="max-w-[820px] mx-auto">
+        <div class="text-[13px] text-slate-500">Wednesday, Nov 25</div>
+        <div class="text-[28px] font-semibold tracking-tight">Good morning, Jared.</div>
+        <div class="flex gap-2 mt-2 items-center"><span class="me"></span><div class="text-[14px] text-slate-600">5 of your 26 Contexts need a move. 2 need you. The rest I'm handling.</div></div>
+        <div class="ask mt-5">Ask me anything…<span class="w-8 h-8 rounded-lg bg-slate-900"></span></div>
+
+        <div class="h mt-9">Needs a move <span class="n">5 · ranked by what's at stake</span></div>
+        <div class="box mt-3">
+          <div class="row"><span class="ic"><svg width="15" height="15"><use href="#acc"/></svg></span>
+            <div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="t">Globex</span><span class="ty">Account</span><span class="st risk">At risk</span><span class="ty">· $210K · renews Nov 30</span></div>
+              <div class="m mt-1">The security review hasn't started. It took 9 days last year.</div>
+              <div class="nm mt-1"><i></i>I asked Tom to own it today. Checking again Friday.</div></div>
+            <span class="text-[12px] text-slate-400 whitespace-nowrap">Nothing from you</span></div>
+          <div class="row"><span class="ic"><svg width="15" height="15"><use href="#prj"/></svg></span>
+            <div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="t">Q4 pricing change</span><span class="ty">Project</span><span class="st slip">Slipping</span><span class="ty">· $310K of Q4</span></div>
+              <div class="m mt-1">Sales and Finance disagree on uplift for existing customers.</div>
+              <div class="nm mt-1"><i></i>A group call. I can put it on Thursday's leadership sync with both options written up.</div></div>
+            <button class="b bp">Add to agenda</button></div>
+          <div class="row"><span class="ic"><svg width="15" height="15"><use href="#pro"/></svg></span>
+            <div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="t">Initech</span><span class="ty">Prospect</span><span class="st stuck">Stuck 3 weeks</span><span class="ty">· $90K</span></div>
+              <div class="m mt-1">No deal lead. Their champion has asked twice who their contact is.</div>
+              <div class="nm mt-1"><i></i>I drafted a note asking Daniel and Sarah to agree a lead by Friday.</div></div>
+            <button class="b bp">Send</button></div>
+          <div class="row"><span class="ic"><svg width="15" height="15"><use href="#mt"/></svg></span>
+            <div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="t">Leadership sync</span><span class="ty">Meeting</span><span class="st slip">Actions slipping</span></div>
+              <div class="m mt-1">4 of 9 actions from the last 3 syncs are late.</div>
+              <div class="nm mt-1"><i></i>Chasing all 4 owners. They lead Thursday's agenda.</div></div>
+            <span class="text-[12px] text-slate-400 whitespace-nowrap">Nothing from you</span></div>
+          <div class="row"><span class="ic"><svg width="15" height="15"><use href="#ru"/></svg></span>
+            <div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="t">Renewals this quarter</span><span class="ty">Roll up</span><span class="st risk">Pattern</span><span class="ty">· $610K waiting</span></div>
+              <div class="m mt-1">Security reviews are stalling 4 of 6 renewals.</div>
+              <div class="nm mt-1"><i></i>I can start reviews 60 days before every renewal from now on.</div></div>
+            <button class="b">Turn on</button></div>
+        </div>
+        <div class="mt-3 flex items-center justify-between text-[13px] text-slate-500 px-1"><span><span class="st ok mr-2">On track</span>21 Contexts. Next steps, owners and dates are all set.</span><a class="text-indigo-600 font-medium">See them</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ B ============ -->
+<section>
+  <div class="flex items-baseline justify-between mb-3"><div><div class="text-[16px] font-semibold">B · Board by status</div><div class="text-[13px] text-slate-500 mt-0.5">Every Context as a card in At risk, Slipping, Stuck and On track. Shows the whole portfolio at once. Less clear about what to do first, and On track takes the most space.</div></div><div class="text-[16px] font-semibold">6/10</div></div>
+  <div class="frame flex" style="max-width:1280px">
+    <div class="side">
+      <div class="flex items-center gap-2 px-2 mb-6"><span class="mk"></span><span class="font-semibold text-[15px]">neuma</span></div>
+      <div class="space-y-0.5"><div class="nl on">For you</div><div class="nl">Contexts</div><div class="nl">People</div><div class="nl">Jobs</div><div class="nl">Settings</div></div>
+    </div>
+    <div class="flex-1 px-10 py-9">
+      <div class="flex items-end justify-between">
+        <div><div class="text-[13px] text-slate-500">Wednesday, Nov 25</div><div class="text-[28px] font-semibold tracking-tight">Good morning, Jared.</div></div>
+        <div class="ask w-[380px]">Ask me anything…<span class="w-8 h-8 rounded-lg bg-slate-900"></span></div>
+      </div>
+      <div class="grid grid-cols-4 gap-4 mt-8">
+        <div><div class="flex items-center gap-2 mb-2.5"><span class="st risk">At risk</span><span class="n">2</span></div>
+          <div class="space-y-2.5">
+            <div class="card"><div class="flex items-center gap-1.5 ty"><svg width="12" height="12"><use href="#acc"/></svg>Account · $210K</div><div class="t mt-1">Globex</div><div class="m mt-0.5">Security review not started. Renews Nov 30.</div><div class="nm mt-2"><i></i>Asked Tom today</div></div>
+            <div class="card"><div class="flex items-center gap-1.5 ty"><svg width="12" height="12"><use href="#ru"/></svg>Roll up · $610K</div><div class="t mt-1">Renewals this quarter</div><div class="m mt-0.5">Reviews stall 4 of 6.</div><div class="mt-2"><button class="b">Turn on early reviews</button></div></div>
+          </div></div>
+        <div><div class="flex items-center gap-2 mb-2.5"><span class="st slip">Slipping</span><span class="n">2</span></div>
+          <div class="space-y-2.5">
+            <div class="card"><div class="flex items-center gap-1.5 ty"><svg width="12" height="12"><use href="#prj"/></svg>Project · $310K</div><div class="t mt-1">Q4 pricing change</div><div class="m mt-0.5">Sales and Finance disagree.</div><div class="mt-2"><button class="b bp">Add to agenda</button></div></div>
+            <div class="card"><div class="flex items-center gap-1.5 ty"><svg width="12" height="12"><use href="#mt"/></svg>Meeting</div><div class="t mt-1">Leadership sync</div><div class="m mt-0.5">4 of 9 actions late.</div><div class="nm mt-2"><i></i>Chasing 4 owners</div></div>
+          </div></div>
+        <div><div class="flex items-center gap-2 mb-2.5"><span class="st stuck">Stuck</span><span class="n">1</span></div>
+          <div class="space-y-2.5">
+            <div class="card"><div class="flex items-center gap-1.5 ty"><svg width="12" height="12"><use href="#pro"/></svg>Prospect · $90K</div><div class="t mt-1">Initech</div><div class="m mt-0.5">No deal lead for 3 weeks.</div><div class="mt-2"><button class="b bp">Send drafted note</button></div></div>
+          </div></div>
+        <div><div class="flex items-center gap-2 mb-2.5"><span class="st ok">On track</span><span class="n">21</span></div>
+          <div class="space-y-2">
+            <div class="card py-2"><div class="t text-[13px]">Pendo</div><div class="ty">Account · renews Dec 9</div></div>
+            <div class="card py-2"><div class="t text-[13px]">SOC 2 Type II</div><div class="ty">Project · audit Jan 15</div></div>
+            <div class="card py-2"><div class="t text-[13px]">Acme Corp</div><div class="ty">Prospect · proposal sent</div></div>
+            <div class="card py-2"><div class="t text-[13px]">Customer Success</div><div class="ty">Team</div></div>
+            <div class="text-[12px] text-indigo-600 font-medium px-1">17 more</div>
+          </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ C ============ -->
+<section>
+  <div class="flex items-baseline justify-between mb-3"><div><div class="text-[16px] font-semibold">C · By Context type</div><div class="text-[13px] text-slate-500 mt-0.5">A health line per type, then the Contexts that need a move under each. Reads like an operating review. Good for a CEO, but it splits the ranking: the biggest risk may not be at the top.</div></div><div class="text-[16px] font-semibold">7/10</div></div>
+  <div class="frame flex" style="max-width:1280px">
+    <div class="side">
+      <div class="flex items-center gap-2 px-2 mb-6"><span class="mk"></span><span class="font-semibold text-[15px]">neuma</span></div>
+      <div class="space-y-0.5"><div class="nl on">For you</div><div class="nl">Contexts</div><div class="nl">People</div><div class="nl">Jobs</div><div class="nl">Settings</div></div>
+    </div>
+    <div class="flex-1 px-12 py-9">
+      <div class="max-w-[860px] mx-auto">
+        <div class="text-[13px] text-slate-500">Wednesday, Nov 25</div>
+        <div class="text-[28px] font-semibold tracking-tight">Good morning, Jared.</div>
+        <div class="ask mt-5">Ask me anything…<span class="w-8 h-8 rounded-lg bg-slate-900"></span></div>
+
+        <div class="grid grid-cols-4 gap-3 mt-8">
+          <div class="card"><div class="flex items-center gap-1.5 ty"><svg width="12" height="12"><use href="#acc"/></svg>Accounts</div><div class="mt-1 text-[13px]"><span class="font-semibold">1</span> of 18 at risk</div><div class="bar mt-2"><span style="width:6%;background:#f43f5e"></span><span style="width:94%;background:#a7f3d0"></span></div></div>
+          <div class="card"><div class="flex items-center gap-1.5 ty"><svg width="12" height="12"><use href="#pro"/></svg>Prospects</div><div class="mt-1 text-[13px]"><span class="font-semibold">1</span> of 9 stuck</div><div class="bar mt-2"><span style="width:11%;background:#94a3b8"></span><span style="width:89%;background:#a7f3d0"></span></div></div>
+          <div class="card"><div class="flex items-center gap-1.5 ty"><svg width="12" height="12"><use href="#prj"/></svg>Projects</div><div class="mt-1 text-[13px]"><span class="font-semibold">1</span> of 5 slipping</div><div class="bar mt-2"><span style="width:20%;background:#f59e0b"></span><span style="width:80%;background:#a7f3d0"></span></div></div>
+          <div class="card"><div class="flex items-center gap-1.5 ty"><svg width="12" height="12"><use href="#mt"/></svg>Meetings</div><div class="mt-1 text-[13px]"><span class="font-semibold">1</span> of 6 slipping</div><div class="bar mt-2"><span style="width:17%;background:#f59e0b"></span><span style="width:83%;background:#a7f3d0"></span></div></div>
+        </div>
+
+        <div class="h mt-9"><svg width="14" height="14" class="text-slate-500 self-center"><use href="#acc"/></svg>Accounts <span class="n">$210K at risk</span></div>
+        <div class="box mt-2.5"><div class="row"><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="t">Globex</span><span class="st risk">At risk</span><span class="ty">renews Nov 30</span></div><div class="m mt-1">Security review not started.</div><div class="nm mt-1"><i></i>I asked Tom to own it today.</div></div><span class="text-[12px] text-slate-400">Nothing from you</span></div></div>
+
+        <div class="h mt-7"><svg width="14" height="14" class="text-slate-500 self-center"><use href="#pro"/></svg>Prospects <span class="n">$90K stuck</span></div>
+        <div class="box mt-2.5"><div class="row"><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="t">Initech</span><span class="st stuck">Stuck 3 weeks</span></div><div class="m mt-1">No deal lead.</div><div class="nm mt-1"><i></i>I drafted a note to Daniel and Sarah.</div></div><button class="b bp">Send</button></div></div>
+
+        <div class="h mt-7"><svg width="14" height="14" class="text-slate-500 self-center"><use href="#prj"/></svg>Projects and meetings <span class="n">2 slipping</span></div>
+        <div class="box mt-2.5">
+          <div class="row"><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="t">Q4 pricing change</span><span class="st slip">Slipping</span></div><div class="m mt-1">Sales and Finance disagree. $310K of Q4.</div><div class="nm mt-1"><i></i>Ready for Thursday's sync with both options.</div></div><button class="b bp">Add to agenda</button></div>
+          <div class="row"><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="t">Leadership sync</span><span class="st slip">Actions slipping</span></div><div class="m mt-1">4 of 9 actions late.</div><div class="nm mt-1"><i></i>Chasing all 4 owners.</div></div><span class="text-[12px] text-slate-400">Nothing from you</span></div>
+        </div>
+
+        <div class="mt-6 card flex items-center gap-3"><svg width="14" height="14" class="text-slate-500"><use href="#ru"/></svg><div class="flex-1 text-[13px]"><span class="font-medium">Across your renewals:</span> security reviews stall 4 of 6. $610K waiting.</div><button class="b">Start reviews 60 days out</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

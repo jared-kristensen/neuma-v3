@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1440" />
+<title>Neuma · Person profile</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="shared/tailwind-config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Geist:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/neuma.css">
+<style>
+  :is(#profile,#profile-chat) .pc { border:1px solid #e2e8f0; border-radius:12px; background:#fff; overflow:hidden; }
+  :is(#profile,#profile-chat) .pc-h { padding:10px 16px; border-bottom:1px solid #f1f5f9; display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:#0f172a; }
+  :is(#profile,#profile-chat) .pc-h span { font-size:11.5px; font-weight:400; color:#94a3b8; }
+  :is(#profile,#profile-chat) .ref { display:inline-flex; align-items:center; border:1px solid #e2e8f0; background:#fff; border-radius:6px; padding:1px 7px; font-size:11.5px; color:#475569; }
+</style>
+</head>
+<body class="antialiased">
+<script>document.write('<scr'+'ipt src="shared/nav.js?t='+Date.now()+'"></scr'+'ipt>')</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pc-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF7A4D"/><stop offset="45%" stop-color="#F59DA6"/><stop offset="100%" stop-color="#C5A6E8"/></linearGradient></defs></svg>
+
+
+<!-- ═════════════════════  SCREEN 15 · PERSON PROFILE  ═════════════════════ -->
+<section id="profile" class="mb max-w-[1440px] mx-auto px-8 pt-12 pb-12">
+  <div class="flex items-end justify-between mb-4 gap-8">
+    <div class="shrink-0">
+      <div class="eyebrow">Screen 15</div>
+      <h2 class="text-[22px] font-semibold tracking-tight mt-1">Person profile · Sarah M.</h2>
+    </div>
+    <div class="text-sm text-slate-500 max-w-[860px] text-right">Every person has a profile, and the profile is where their AI lives. It is made automatically and on by default. The ring around the avatar marks it. Anyone at the company can open it, but the AI only uses what the person asking can already see, plus anything Sarah adds. Sarah can see what people ask and correct any answer. The company controls who can use it and whether it is on. This is separate from the People Context (Screen 13), which is the private record between two people. The page is the person, like a social profile: a large picture inside the ring, with a green dot when their AI is on. The chat follows the standard pattern. The box is pinned to the bottom of the page. Once you ask, the profile shrinks to a compact row at the top and the conversation fills the space between, scrolling on its own. Your messages are blue bubbles. The AI’s replies carry its ring, a confidence level and sources. Type in the box to try it.</div>
+  </div>
+
+  <div class="relative rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-card">
+    <div class="flex h-[860px]">
+      <aside class="w-[240px] border-r border-slate-200 bg-slate-50/50 px-4 pt-8 pb-6 flex flex-col shrink-0">
+        <div class="flex items-center gap-2 mb-8 px-2"><svg width="28" height="28" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><div class="nm-wordmark text-[18px]">neuma</div></div>
+        <nav class="flex flex-col gap-0.5">
+          <a class="nav-link" href="contexts.html#contexts">Contexts</a>
+          <a class="nav-link on" href="people.html">People</a>
+          
+          <a class="nav-link" href="agents.html">Jobs</a>
+          
+          <a class="nav-link" href="settings.html">Settings</a>
+        </nav>
+        <div class="mt-auto pt-4 border-t border-slate-200"><div class="w-full flex items-center gap-2 text-xs px-2 py-1.5"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-pink-500 flex items-center justify-center text-white text-[10px] font-semibold">JK</div><div class="text-left"><div class="font-medium text-slate-900">Jared K.</div><div class="text-slate-500">acmegtm.com</div></div></div></div>
+      </aside>
+      <main class="flex-1 min-w-0 relative overflow-hidden flex flex-col">
+        <!-- A touch of colour: a soft wash behind the profile, fading to white -->
+        <div class="absolute inset-x-0 top-0 h-[240px] pointer-events-none" style="background:linear-gradient(90deg,#fff3ee 0%,#fbf1f6 50%,#f4f1ff 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%)"></div>
+        <div class="relative flex-1 min-h-0 flex flex-col px-10 pt-8 pb-5">
+        <div class="flex items-center justify-between gap-4">
+          <a href="people.html" class="inline-flex items-center gap-1 text-[13px] text-slate-500 hover:text-slate-900 cursor-pointer"><svg style="margin-left:-3px" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>People</a>
+        </div>
+
+          <!-- Profile: big and centred until you start talking, then a compact row so the conversation gets the room -->
+          <div data-pf-full class="flex-1 flex flex-col items-center justify-center text-center pb-6">
+            <span class="relative inline-flex"><span class="rounded-full inline-flex" style="padding:4px;background:conic-gradient(from 210deg,#FF7A4D,#F59DA6,#C5A6E8,#8e9eff,#C5A6E8,#F59DA6,#FF7A4D);box-shadow:0 20px 44px -18px rgb(226 104 138 / .65)"><span class="block rounded-full bg-white" style="padding:4px"><span class="w-[128px] h-[128px] rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white text-[42px] font-semibold">SM</span></span></span><span class="absolute rounded-full bg-emerald-500" title="Sarah’s AI is on" aria-label="Sarah’s AI is on" style="width:20px;height:20px;right:12px;bottom:12px;box-shadow:0 0 0 3.5px #fff"></span></span>
+            <h1 class="mt-4 text-[30px] font-semibold tracking-tight text-slate-900 leading-tight">Sarah M.</h1>
+            <div class="mt-1 text-[14px] text-slate-500">Customer Success Manager</div>
+          </div>
+          <div data-pf-mini class="hidden mt-2 mx-auto w-full max-w-[720px] flex items-center gap-3 pl-0.5 pb-3 border-b border-slate-100">
+            <span class="relative inline-flex shrink-0"><span class="rounded-full inline-flex" style="padding:2.5px;background:conic-gradient(from 210deg,#FF7A4D,#F59DA6,#C5A6E8,#8e9eff,#C5A6E8,#F59DA6,#FF7A4D)"><span class="block rounded-full bg-white" style="padding:2px"><span class="w-11 h-11 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white text-[14px] font-semibold">SM</span></span></span><span class="absolute rounded-full bg-emerald-500" title="Sarah’s AI is on" style="width:11px;height:11px;right:2px;bottom:2px;box-shadow:0 0 0 2.5px #fff"></span></span>
+            <div class="flex-1 min-w-0"><div class="text-[16px] font-semibold tracking-tight text-slate-900 leading-tight">Sarah M.</div><div class="mt-0.5 text-[12.5px] text-slate-500">Customer Success Manager</div></div>
+            <button type="button" data-pf-new class="text-[13px] font-medium text-brand-600 hover:underline underline-offset-[3px] whitespace-nowrap">+ New chat</button>
+          </div>
+
+          <!-- Chat, centred -->
+          <div data-pf-chatwrap class="flex flex-col min-h-0 w-full max-w-[720px] mx-auto">
+            <div class="hidden flex-1 min-h-0 overflow-y-auto px-1 py-5" data-pf-log></div>
+            <div class="pt-2">
+                <div class="rounded-2xl p-[1.5px]" style="background:linear-gradient(90deg,#FF7A4D,#F59DA6 45%,#C5A6E8)"><div class="flex items-center gap-2 rounded-[15px] bg-white pl-4 pr-1.5 py-1.5"><input data-pf-in type="text" placeholder="Ask Sarah’s AI anything…" class="flex-1 min-w-0 bg-transparent outline-none text-[14px] placeholder:text-slate-400"><button type="button" data-pf-send aria-label="Send" class="w-9 h-9 rounded-xl inline-flex items-center justify-center text-white" style="background:#0f172a"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button></div></div>
+              <div class="mt-2 text-center text-[11.5px] leading-[1.5] text-slate-400">Sarah’s AI, not Sarah. It only uses what you can already see, plus anything Sarah has added. Sarah can see what you ask, and it can’t agree to anything for her.</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var root = document.getElementById('profile'); function $(s){ return root.querySelector(s); }
+  function e(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+  var G = 'linear-gradient(45deg,#FF7A4D,#F59DA6 45%,#C5A6E8)';
+  function ring(px, fs){ return '<span class="rounded-full inline-flex shrink-0" style="padding:3px;background:' + G + '"><span class="rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 inline-flex items-center justify-center text-white font-semibold" style="width:' + px + 'px;height:' + px + 'px;font-size:' + fs + 'px;box-shadow:0 0 0 1.5px #fff">SM</span></span>'; }
+  var CONF = {high:'Likely', medium:'Fairly likely', low:'Not enough to go on'};
+  var QA = {
+    'Would you take the Initech lead?': ['Yes. I’ve worked with their team since onboarding and I want to own the renewal. I’d want the handover plan signed off first so nothing drops.', ['1:1 · Nov 5', '1:1 · Nov 12'], 'high'],
+    'How would you run the Initech handover?': ['One point of contact the whole way through, since that’s what Initech asked for. Then hand over account by account, not all at once.', ['Sales standup · Nov 10'], 'medium'],
+    'What’s blocking you right now?': ['Mostly the lead decision. The handover plan and the Q1 targets both wait on it.', ['1:1 · Nov 12'], 'high'],
+    'What would you need to hit the handover date?': ['A decision on the Initech lead first. Then 3 more days, which is why I asked to move it to Nov 20.', ['Email · Nov 16', '1:1 · Nov 12'], 'high'],
+    'How do you like to run renewals?': ['Start with a health check before any talk of price. Then one clear owner per account through to signature.', ['How I run renewals · added by Sarah'], 'high']
+  };
+  var OFTEN = [['How long does onboarding take?', 'Plan for 3 to 4 weeks with a new admin. Faster if they’ve used a similar tool before.', ['Corrected by Sarah · Nov 3'], 'high', 9], ['How do you like to run renewals?', 'Start with a health check before any talk of price. Then one clear owner per account through to signature.', ['How I run renewals · added by Sarah'], 'high', 5], ['Who owns the Figma account?', 'I do, through the January renewal.', ['1:1 · Oct 29'], 'high', 4]];
+  OFTEN.forEach(function(o){ QA[o[0]] = [o[1], o[2], o[3]]; });
+  var NONE = ['I haven’t said enough about that for my AI to answer. Ask me directly.', [], 'low'];
+  var asked = [], log = $('[data-pf-log]');
+  function you(t){ return '<div class="flex justify-end mb-4"><div class="max-w-[75%] rounded-2xl rounded-br-md px-3.5 py-2 text-[13.5px] leading-[1.5] text-white" style="background:#4a5bff">' + e(t) + '</div></div>'; }
+  function ans(q){ var a = QA[q] || NONE, low = a[2] === 'low';
+    return '<div class="flex items-start gap-2.5 mb-5">' + ring(24, 9) + '<div class="flex-1 min-w-0 max-w-[82%]"><div class="flex items-baseline gap-1.5"><span class="text-[12.5px] font-semibold text-slate-900">Sarah’s AI</span><span class="text-[11px] text-slate-400">not Sarah · ' + CONF[a[2]] + '</span></div>'
+      + '<div class="mt-0.5 text-[13.5px] leading-[1.6] text-slate-800">' + e(a[0]) + '</div>'
+      + '<div class="mt-1.5 flex flex-wrap items-center gap-1.5">' + a[1].map(function(x){ return '<span class="ref">' + e(x) + '</span>'; }).join('') + '</div></div></div>'; }
+  var OQ = OFTEN.map(function(o){ return o[0]; });
+  function rest(){ return Object.keys(QA).filter(function(q){ return asked.indexOf(q) < 0 && OQ.indexOf(q) < 0; }); }
+  function fade(){ var m = log.scrollTop > 4 ? 'linear-gradient(to bottom, transparent 0, #000 36px)' : 'none'; log.style.webkitMaskImage = m; log.style.maskImage = m; }
+  log.addEventListener('scroll', fade);
+  function render(){
+    var on = asked.length > 0;
+    $('[data-pf-full]').classList.toggle('hidden', on); var mini = $('[data-pf-mini]'); mini.classList.toggle('hidden', !on); mini.classList.toggle('flex', on);
+    $('[data-pf-chatwrap]').classList.toggle('flex-1', on);
+    log.classList.toggle('hidden', !on);
+    log.innerHTML = asked.map(function(q){ return you(q) + ans(q); }).join('');
+    log.scrollTop = log.scrollHeight; fade();
+  }
+  function send(t){ t = (t || '').trim(); if (!t) return; asked.push(t); render(); }
+  var inp = $('[data-pf-in]');
+  inp.addEventListener('keydown', function(ev){ if (ev.key === 'Enter') { send(inp.value); inp.value = ''; } });
+  root.addEventListener('click', function(ev){
+    if (ev.target.closest('[data-pf-send]')) { send(inp.value); inp.value = ''; return; }
+    var q = ev.target.closest('[data-pf-q]'); if (q) { send(q.getAttribute('data-pf-q')); return; }
+    if (ev.target.closest('[data-pf-new]')) { asked = []; render(); return; }
+    var r = ev.target.closest('[data-pf-real]'); if (r) { r.outerHTML = '<span class="text-[11.5px] text-slate-500">Drafted to Sarah. <a class="font-medium text-brand-600 cursor-pointer hover:underline">Open draft</a></span>'; }
+  });
+
+  render();
+})();
+</script>
+
+<!-- ═════════════════════  SCREEN 15.1 · PERSON PROFILE, IN A CONVERSATION  ═════════════════════ -->
+<section id="profile-chat" class="mb max-w-[1440px] mx-auto px-8 pt-12 pb-12">
+  <div class="flex items-end justify-between mb-4 gap-8">
+    <div class="shrink-0">
+      <div class="eyebrow">Screen 15.1</div>
+      <h2 class="text-[22px] font-semibold tracking-tight mt-1">Person profile · Sarah M. · in a conversation</h2>
+    </div>
+    <div class="text-sm text-slate-500 max-w-[860px] text-right">The same page once you start asking. The profile shrinks to a compact row at the top, the conversation fills the space, and the box stays pinned to the bottom. New chat goes back to Screen 15.</div>
+  </div>
+
+  <div class="relative rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-card">
+    <div class="flex h-[860px]">
+      <aside class="w-[240px] border-r border-slate-200 bg-slate-50/50 px-4 pt-8 pb-6 flex flex-col shrink-0">
+        <div class="flex items-center gap-2 mb-8 px-2"><svg width="28" height="28" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><div class="nm-wordmark text-[18px]">neuma</div></div>
+        <nav class="flex flex-col gap-0.5">
+          <a class="nav-link" href="contexts.html#contexts">Contexts</a>
+          <a class="nav-link on" href="people.html">People</a>
+          
+          <a class="nav-link" href="agents.html">Jobs</a>
+          
+          <a class="nav-link" href="settings.html">Settings</a>
+        </nav>
+        <div class="mt-auto pt-4 border-t border-slate-200"><div class="w-full flex items-center gap-2 text-xs px-2 py-1.5"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-pink-500 flex items-center justify-center text-white text-[10px] font-semibold">JK</div><div class="text-left"><div class="font-medium text-slate-900">Jared K.</div><div class="text-slate-500">acmegtm.com</div></div></div></div>
+      </aside>
+      <main class="flex-1 min-w-0 relative overflow-hidden flex flex-col">
+        <!-- A touch of colour: a soft wash behind the profile, fading to white -->
+        <div class="absolute inset-x-0 top-0 h-[240px] pointer-events-none" style="background:linear-gradient(90deg,#fff3ee 0%,#fbf1f6 50%,#f4f1ff 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%)"></div>
+        <div class="relative flex-1 min-h-0 flex flex-col px-10 pt-8 pb-5">
+        <div class="flex items-center justify-between gap-4">
+          <a href="people.html" class="inline-flex items-center gap-1 text-[13px] text-slate-500 hover:text-slate-900 cursor-pointer"><svg style="margin-left:-3px" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>People</a>
+        </div>
+
+          <!-- Profile: big and centred until you start talking, then a compact row so the conversation gets the room -->
+          <div data-pf-full class="flex-1 flex flex-col items-center justify-center text-center pb-6">
+            <span class="relative inline-flex"><span class="rounded-full inline-flex" style="padding:4px;background:conic-gradient(from 210deg,#FF7A4D,#F59DA6,#C5A6E8,#8e9eff,#C5A6E8,#F59DA6,#FF7A4D);box-shadow:0 20px 44px -18px rgb(226 104 138 / .65)"><span class="block rounded-full bg-white" style="padding:4px"><span class="w-[128px] h-[128px] rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white text-[42px] font-semibold">SM</span></span></span><span class="absolute rounded-full bg-emerald-500" title="Sarah’s AI is on" aria-label="Sarah’s AI is on" style="width:20px;height:20px;right:12px;bottom:12px;box-shadow:0 0 0 3.5px #fff"></span></span>
+            <h1 class="mt-4 text-[30px] font-semibold tracking-tight text-slate-900 leading-tight">Sarah M.</h1>
+            <div class="mt-1 text-[14px] text-slate-500">Customer Success Manager</div>
+          </div>
+          <div data-pf-mini class="hidden mt-2 mx-auto w-full max-w-[720px] flex items-center gap-3 pl-0.5 pb-3 border-b border-slate-100">
+            <span class="relative inline-flex shrink-0"><span class="rounded-full inline-flex" style="padding:2.5px;background:conic-gradient(from 210deg,#FF7A4D,#F59DA6,#C5A6E8,#8e9eff,#C5A6E8,#F59DA6,#FF7A4D)"><span class="block rounded-full bg-white" style="padding:2px"><span class="w-11 h-11 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white text-[14px] font-semibold">SM</span></span></span><span class="absolute rounded-full bg-emerald-500" title="Sarah’s AI is on" style="width:11px;height:11px;right:2px;bottom:2px;box-shadow:0 0 0 2.5px #fff"></span></span>
+            <div class="flex-1 min-w-0"><div class="text-[16px] font-semibold tracking-tight text-slate-900 leading-tight">Sarah M.</div><div class="mt-0.5 text-[12.5px] text-slate-500">Customer Success Manager</div></div>
+            <button type="button" data-pf-new class="text-[13px] font-medium text-brand-600 hover:underline underline-offset-[3px] whitespace-nowrap">+ New chat</button>
+          </div>
+
+          <!-- Chat, centred -->
+          <div data-pf-chatwrap class="flex flex-col min-h-0 w-full max-w-[720px] mx-auto">
+            <div class="hidden flex-1 min-h-0 overflow-y-auto px-1 py-5" data-pf-log></div>
+            <div class="pt-2">
+                <div class="rounded-2xl p-[1.5px]" style="background:linear-gradient(90deg,#FF7A4D,#F59DA6 45%,#C5A6E8)"><div class="flex items-center gap-2 rounded-[15px] bg-white pl-4 pr-1.5 py-1.5"><input data-pf-in type="text" placeholder="Ask Sarah’s AI anything…" class="flex-1 min-w-0 bg-transparent outline-none text-[14px] placeholder:text-slate-400"><button type="button" data-pf-send aria-label="Send" class="w-9 h-9 rounded-xl inline-flex items-center justify-center text-white" style="background:#0f172a"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button></div></div>
+              <div class="mt-2 text-center text-[11.5px] leading-[1.5] text-slate-400">Sarah’s AI, not Sarah. It only uses what you can already see, plus anything Sarah has added. Sarah can see what you ask, and it can’t agree to anything for her.</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var root = document.getElementById('profile-chat'); function $(s){ return root.querySelector(s); }
+  function e(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+  var G = 'linear-gradient(45deg,#FF7A4D,#F59DA6 45%,#C5A6E8)';
+  function ring(px, fs){ return '<span class="rounded-full inline-flex shrink-0" style="padding:3px;background:' + G + '"><span class="rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 inline-flex items-center justify-center text-white font-semibold" style="width:' + px + 'px;height:' + px + 'px;font-size:' + fs + 'px;box-shadow:0 0 0 1.5px #fff">SM</span></span>'; }
+  var CONF = {high:'Likely', medium:'Fairly likely', low:'Not enough to go on'};
+  var QA = {
+    'Would you take the Initech lead?': ['Yes. I’ve worked with their team since onboarding and I want to own the renewal. I’d want the handover plan signed off first so nothing drops.', ['1:1 · Nov 5', '1:1 · Nov 12'], 'high'],
+    'How would you run the Initech handover?': ['One point of contact the whole way through, since that’s what Initech asked for. Then hand over account by account, not all at once.', ['Sales standup · Nov 10'], 'medium'],
+    'What’s blocking you right now?': ['Mostly the lead decision. The handover plan and the Q1 targets both wait on it.', ['1:1 · Nov 12'], 'high'],
+    'What would you need to hit the handover date?': ['A decision on the Initech lead first. Then 3 more days, which is why I asked to move it to Nov 20.', ['Email · Nov 16', '1:1 · Nov 12'], 'high'],
+    'How do you like to run renewals?': ['Start with a health check before any talk of price. Then one clear owner per account through to signature.', ['How I run renewals · added by Sarah'], 'high']
+  };
+  var OFTEN = [['How long does onboarding take?', 'Plan for 3 to 4 weeks with a new admin. Faster if they’ve used a similar tool before.', ['Corrected by Sarah · Nov 3'], 'high', 9], ['How do you like to run renewals?', 'Start with a health check before any talk of price. Then one clear owner per account through to signature.', ['How I run renewals · added by Sarah'], 'high', 5], ['Who owns the Figma account?', 'I do, through the January renewal.', ['1:1 · Oct 29'], 'high', 4]];
+  OFTEN.forEach(function(o){ QA[o[0]] = [o[1], o[2], o[3]]; });
+  var NONE = ['I haven’t said enough about that for my AI to answer. Ask me directly.', [], 'low'];
+  var asked = ['Would you take the Initech lead?', 'How would you run the Initech handover?'], log = $('[data-pf-log]');
+  function you(t){ return '<div class="flex justify-end mb-4"><div class="max-w-[75%] rounded-2xl rounded-br-md px-3.5 py-2 text-[13.5px] leading-[1.5] text-white" style="background:#4a5bff">' + e(t) + '</div></div>'; }
+  function ans(q){ var a = QA[q] || NONE, low = a[2] === 'low';
+    return '<div class="flex items-start gap-2.5 mb-5">' + ring(24, 9) + '<div class="flex-1 min-w-0 max-w-[82%]"><div class="flex items-baseline gap-1.5"><span class="text-[12.5px] font-semibold text-slate-900">Sarah’s AI</span><span class="text-[11px] text-slate-400">not Sarah · ' + CONF[a[2]] + '</span></div>'
+      + '<div class="mt-0.5 text-[13.5px] leading-[1.6] text-slate-800">' + e(a[0]) + '</div>'
+      + '<div class="mt-1.5 flex flex-wrap items-center gap-1.5">' + a[1].map(function(x){ return '<span class="ref">' + e(x) + '</span>'; }).join('') + '</div></div></div>'; }
+  var OQ = OFTEN.map(function(o){ return o[0]; });
+  function rest(){ return Object.keys(QA).filter(function(q){ return asked.indexOf(q) < 0 && OQ.indexOf(q) < 0; }); }
+  function fade(){ var m = log.scrollTop > 4 ? 'linear-gradient(to bottom, transparent 0, #000 36px)' : 'none'; log.style.webkitMaskImage = m; log.style.maskImage = m; }
+  log.addEventListener('scroll', fade);
+  function render(){
+    var on = asked.length > 0;
+    $('[data-pf-full]').classList.toggle('hidden', on); var mini = $('[data-pf-mini]'); mini.classList.toggle('hidden', !on); mini.classList.toggle('flex', on);
+    $('[data-pf-chatwrap]').classList.toggle('flex-1', on);
+    log.classList.toggle('hidden', !on);
+    log.innerHTML = asked.map(function(q){ return you(q) + ans(q); }).join('');
+    log.scrollTop = log.scrollHeight; fade();
+  }
+  function send(t){ t = (t || '').trim(); if (!t) return; asked.push(t); render(); }
+  var inp = $('[data-pf-in]');
+  inp.addEventListener('keydown', function(ev){ if (ev.key === 'Enter') { send(inp.value); inp.value = ''; } });
+  root.addEventListener('click', function(ev){
+    if (ev.target.closest('[data-pf-send]')) { send(inp.value); inp.value = ''; return; }
+    var q = ev.target.closest('[data-pf-q]'); if (q) { send(q.getAttribute('data-pf-q')); return; }
+    if (ev.target.closest('[data-pf-new]')) { asked = []; render(); return; }
+    var r = ev.target.closest('[data-pf-real]'); if (r) { r.outerHTML = '<span class="text-[11.5px] text-slate-500">Drafted to Sarah. <a class="font-medium text-brand-600 cursor-pointer hover:underline">Open draft</a></span>'; }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1440" />
+<title>Neuma · People</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="shared/tailwind-config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Geist:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/neuma.css">
+<style>
+  #people .chip { border-radius:9999px; padding:4px 11px; font-size:12.5px; color:#64748b; cursor:pointer; }
+  #people .chip:hover { background:#f1f5f9; }
+  #people .chip.on { background:#0f172a; color:#fff; font-weight:500; }
+  #people .chip .n { margin-left:4px; font-family:'JetBrains Mono',monospace; font-size:10.5px; opacity:.6; }
+  #people tr.row { cursor:pointer; }
+  #people tr.row:hover { background:#f8fafc; }
+  #people tr.row .ask { opacity:0; transition:opacity .12s; }
+  #people tr.row:hover .ask { opacity:1; }
+  #people .pt { padding:0 0 10px; margin-right:22px; font-size:14px; color:#64748b; border-bottom:2px solid transparent; margin-bottom:-1px; cursor:pointer; }
+  #people .pt:hover { color:#0f172a; }
+  #people .pt.on { color:#05061a; font-weight:500; border-bottom-color:#05061a; }
+  #people .pt span { margin-left:6px; font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#94a3b8; font-weight:400; }
+</style>
+</head>
+<body class="antialiased">
+<script>document.write('<scr'+'ipt src="shared/nav.js?t='+Date.now()+'"></scr'+'ipt>')</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pc-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF7A4D"/><stop offset="45%" stop-color="#F59DA6"/><stop offset="100%" stop-color="#C5A6E8"/></linearGradient></defs></svg>
+
+
+<!-- ═════════════════════  SCREEN 16 · PEOPLE  ═════════════════════ -->
+<section id="people" class="mb max-w-[1440px] mx-auto px-8 pt-12 pb-12">
+  <div class="flex items-end justify-between mb-4 gap-8">
+    <div class="shrink-0">
+      <div class="eyebrow">Screen 16</div>
+      <h2 class="text-[22px] font-semibold tracking-tight mt-1">People</h2>
+    </div>
+    <div class="text-sm text-slate-500 max-w-[860px] text-right">The home for person profiles. Two tabs: All (the default) and Past employees. Every view lists the people you interact with most first. A ring and a green dot on an avatar mean that person’s AI is on. Former employees keep their AI, built from everything up to the day they left: their ring stays, the green dot goes, and their row is marked Past employee. A row opens the profile (Screen 15). Search covers everyone.</div>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-card">
+    <div class="flex min-h-[820px]">
+      <aside class="w-[240px] border-r border-slate-200 bg-slate-50/50 px-4 pt-8 pb-6 flex flex-col shrink-0">
+        <div class="flex items-center gap-2 mb-8 px-2"><svg width="28" height="28" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><div class="nm-wordmark text-[18px]">neuma</div></div>
+        <nav class="flex flex-col gap-0.5">
+          <a class="nav-link" href="contexts.html#contexts">Contexts</a>
+          <a class="nav-link on" href="people.html">People</a>
+          
+          <a class="nav-link" href="agents.html">Jobs</a>
+          
+          <a class="nav-link" href="settings.html">Settings</a>
+        </nav>
+        <div class="mt-auto pt-4 border-t border-slate-200"><div class="w-full flex items-center gap-2 text-xs px-2 py-1.5"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-pink-500 flex items-center justify-center text-white text-[10px] font-semibold">JK</div><div class="text-left"><div class="font-medium text-slate-900">Jared K.</div><div class="text-slate-500">acmegtm.com</div></div></div></div>
+      </aside>
+      <main class="flex-1 min-w-0 px-12 pt-10 pb-14"><div class="max-w-[760px] mx-auto">
+        <div class="flex items-center justify-between gap-4 flex-wrap">
+          <div class="flex items-baseline gap-2"><h1 class="text-[22px] font-semibold tracking-tight text-slate-900" data-pp-title>People</h1><span class="text-[12.5px] text-slate-500" data-pp-note></span></div>
+          <div class="search" style="width:280px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400 shrink-0" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input data-pp-search class="flex-1 bg-transparent outline-none placeholder:text-slate-400" placeholder="Search people…" />
+          </div>
+        </div>
+
+        <div data-ppnav class="mt-5 flex items-end border-b border-slate-200"><a class="pt on" data-v="all">All<span>214</span></a><a class="pt" data-v="former">Past employees<span>31</span></a></div>
+        <div class="mt-5 rounded-xl border border-slate-200 bg-white overflow-hidden">
+          <table class="w-full text-sm">
+            <thead class="bg-brand-50/60 text-brand-700">
+              <tr class="text-[11px] uppercase tracking-wider">
+                <th class="text-left font-medium pl-5 pr-3 py-3">Name</th>
+                <th class="font-medium pl-2 pr-5 py-3 w-[80px]"></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100" data-pp-rows></tbody>
+          </table>
+          <div class="px-5 py-3 border-t border-slate-100 text-[12.5px] text-slate-500" data-pp-foot></div>
+        </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root = document.getElementById('people'); function $(s){ return root.querySelector(s); }
+  function e(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+  var G = 'linear-gradient(45deg,#FF7A4D,#F59DA6 45%,#C5A6E8)';
+  // name, role, team, gradient, topics, shares a Context with you, on your team, AI on, kind ('' | 'ext' | 'former'), interactions in 90 days
+  var P = [
+    ['Sarah M.', 'Customer Success Manager', 'Customer Success', 'from-emerald-400 to-teal-500', ['Initech handover', 'Pendo renewal'], 1, 1, 1, '', 46],
+    ['Jason M.', 'Cofounder, Engineering', 'Engineering', 'from-sky-400 to-indigo-500', ['Extraction pipeline', 'Roadmap'], 1, 0, 1, '', 41],
+    ['Daniel K.', 'Account Executive', 'Sales', 'from-violet-400 to-fuchsia-500', ['Initech deal', 'Pipeline'], 1, 1, 1, '', 28],
+    ['Mia R.', 'VP People', 'People', 'from-rose-400 to-orange-400', ['Promotion cases', 'Hiring plan'], 1, 0, 1, '', 19],
+    ['Priya S.', 'Customer Success Manager', 'Customer Success', 'from-sky-400 to-blue-500', ['Globex', 'Onboarding'], 1, 1, 1, '', 24],
+    ['Sam K.', 'Sales Manager', 'Sales', 'from-amber-400 to-orange-500', ['Sales standup', 'Forecast'], 1, 0, 1, '', 22],
+    ['Tom H.', 'Solutions Engineer', 'Sales', 'from-lime-400 to-emerald-500', ['Integrations', 'Security reviews'], 1, 1, 1, '', 17],
+    ['Ana P.', 'Finance Lead', 'Finance', 'from-pink-400 to-rose-500', ['Q4 close', 'Renewal pricing'], 0, 0, 1, '', 9],
+    ['Lee W.', 'Product Designer', 'Product', 'from-slate-400 to-slate-500', ['Design system'], 0, 0, 0, '', 2],
+    ['Chloe T.', 'Product Manager', 'Product', 'from-indigo-400 to-violet-500', ['Onboarding revamp', 'Roadmap'], 0, 0, 1, '', 7],
+    ['Marcus D.', 'Support Lead', 'Support', 'from-teal-400 to-sky-500', ['Escalations', 'Help centre'], 0, 0, 1, '', 4],
+    ['Nina F.', 'Marketing Manager', 'Marketing', 'from-fuchsia-400 to-pink-500', ['Launch plan', 'Case studies'], 0, 0, 1, '', 3],
+    // Former: their AI stays on, built from everything up to the day they left.
+    ['Daniel R.', 'Customer Success Manager', 'Customer Success', 'from-blue-400 to-indigo-500', [], 0, 0, 1, 'former', 0],
+    ['Chloe B.', 'Account Executive', 'Sales', 'from-orange-400 to-rose-500', [], 0, 0, 1, 'former', 0],
+    ['Marcus L.', 'Solutions Engineer', 'Sales', 'from-emerald-400 to-sky-500', [], 0, 0, 1, 'former', 0]
+  ];
+  function ini(n){ var w = n.split(' '); return (w[0][0] + (w[1] ? w[1][0] : '')).toUpperCase(); }
+  // Avatar: a ring with a white gap and a green dot when the person's AI is on, as on their profile
+  var RING = 'conic-gradient(from 210deg,#FF7A4D,#F59DA6,#C5A6E8,#8e9eff,#C5A6E8,#F59DA6,#FF7A4D)';
+  function av(p){ var f = '<span class="w-[30px] h-[30px] rounded-full bg-gradient-to-br ' + p[3] + ' inline-flex items-center justify-center text-white text-[10.5px] font-semibold">' + ini(p[0]) + '</span>';
+    if (!p[7]) return '<span class="inline-flex shrink-0" style="padding:4.5px">' + f + '</span>';
+    if (p[8] === 'former') return '<span class="inline-flex shrink-0" title="' + e(p[0].split(' ')[0]) + '’s AI is still on"><span class="rounded-full inline-flex" style="padding:2.5px;background:' + RING + ';opacity:.55"><span class="block rounded-full bg-white" style="padding:2px">' + f.replace('text-white', 'text-white opacity-80') + '</span></span></span>';
+    return '<span class="relative inline-flex shrink-0" title="' + e(p[0].split(' ')[0]) + '’s AI is on"><span class="rounded-full inline-flex" style="padding:2.5px;background:' + RING + '"><span class="block rounded-full bg-white" style="padding:2px">' + f + '</span></span><span class="absolute rounded-full bg-emerald-500" style="width:9px;height:9px;right:3px;bottom:3px;box-shadow:0 0 0 2.5px #fff"></span></span>'; }
+  var VIEW = {all:['All', '214 at acmegtm.com', 'Team'], former:['Past employees', 'People who have left. Their AI stays on, built from everything up to the day they left.', 'Team']};
+  var COUNT = {all:214, team:4, former:31};
+  var st = {v:'all', q:''};
+  function inView(p){
+    if (st.q) return p[0].toLowerCase().indexOf(st.q) >= 0;
+    if (st.v === 'former') return p[8] === 'former';
+    if (p[8] === 'former') return false;
+    return !p[8];
+  }
+  function render(){
+    var V = VIEW[st.v], rows = P.filter(inView);
+    // Everyone you interact with most comes first, in every view
+    rows.sort(function(a, b){ return b[9] - a[9]; });
+    root.querySelectorAll('[data-ppnav] .pt').forEach(function(a){ a.classList.toggle('on', !st.q && a.getAttribute('data-v') === st.v); });
+    $('[data-pp-title]').textContent = 'People'; $('[data-pp-note]').textContent = st.q ? 'Everyone' : V[1]; 
+    $('[data-pp-rows]').innerHTML = rows.map(function(p){ var fmr = p[8] === 'former';
+      var tag = fmr ? '<span class="ml-2 rounded-md bg-slate-100 px-1.5 py-px text-[11px] font-normal text-slate-500">Past employee</span>' : '';
+      return '<tr class="row" data-pp-row><td class="pl-5 pr-3 py-3"><div class="flex items-center gap-3">' + av(p) + '<div class="min-w-0"><div class="font-medium ' + (fmr ? 'text-slate-500' : 'text-slate-900') + '">' + e(p[0]) + tag + '</div><div class="text-[12.5px] ' + (fmr ? 'text-slate-400' : 'text-slate-500') + '">' + e(p[1]) + '</div></div></div></td>'
+        + '<td class="pl-2 pr-5 py-3 text-right">' + (p[7] ? '<a href="profile.html" class="ask inline-flex items-center rounded-full px-2.5 py-1 text-[12px] font-medium text-white whitespace-nowrap" style="background:#4a5bff">Ask</a>' : '<span class="text-slate-300">›</span>') + '</td></tr>'; }).join('');
+    $('[data-pp-foot]').innerHTML = rows.length ? 'Showing <span class="font-medium text-slate-700">1–' + rows.length + '</span> of <span class="font-medium text-slate-700">' + (st.q ? rows.length : COUNT[st.v]) + '</span>' : 'No one matches';
+  }
+  root.addEventListener('click', function(ev){
+    var v = ev.target.closest('[data-ppnav] .pt'); if (v) { st.v = v.getAttribute('data-v'); st.q = ''; $('[data-pp-search]').value = ''; render(); return; }
+    if (ev.target.closest('[data-pp-row]')) location.href = 'profile.html';
+  });
+  $('[data-pp-search]').addEventListener('input', function(){ st.q = this.value.trim().toLowerCase(); render(); });
+  render();
+})();
+</script>
+</body>
+</html>

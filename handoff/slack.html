@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-current-state="default">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Neuma · Slack · build handoff</title>
+<!--
+  NEUMA BUILD HANDOFF · SLACK (@Neuma answers)
+  Source: neuma-v3/slack.html, Screens 6, 6.1 and 6.3. Viewport: Desktop 1440x900.
+
+  What gets built: the messages Neuma posts. Slack draws everything else.
+  Each message uses Slack's own parts only: text, links, buttons and context lines. Build them as Block Kit payloads, not HTML.
+  The tags below map each piece of a message to a payload field.
+
+  Conventions in this file
+  1. data-ignore-chrome="true"  Never ship. Here: everything the host app draws, and the state switcher.
+  2. data-dynamic="<field>"     Filled from the backend. Field names are proposals. See README.md for the field map.
+     data-static="true"         Fixed copy, labels and buttons. Ship as written.
+     A field ending in [] marks a list container. Its first child is the item template. Later children are sample rows.
+  3. data-state="<keys>"        The block shows only in those states. Blocks with no data-state show in every state.
+  4. Interaction notes sit in comments that start with "INTERACTION:".
+
+  State map
+    default                  Answer in the thread: headline, dated facts, Open in Neuma, source Contexts, feedback.
+    empty                    Nothing in the Contexts.
+    loading                  Placeholder reply, replaced in place by the answer.
+    error                    Neuma could not answer. Sent only to the asker.
+    active-interaction       The question is unclear. Neuma asks which Context, with a button per option.
+    variant-private-answer   Not everyone in the channel can see the Context. The asker gets a private note and a DM.
+    variant-dm               A direct message answer, with an open actions list.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="handoff.css">
+<link rel="stylesheet" href="prototype-chrome.css">
+<style>
+  /* Slack client frame and message parts (from slack.html) */
+  /* ── Screen 6 · Slack client frame ── */
+  .sk { font-size: 15px; color: #1d1c1d; }
+  .sk-side { background: #3f0e40; color: #cfc3cf; }
+  .sk-side .sk-row { display:flex; align-items:center; gap:8px; padding:4px 16px; font-size:14.5px; border-radius:6px; margin:0 8px; }
+  .sk-side .sk-row.on { background:#1164a3; color:#fff; }
+  .sk-side .sk-row.unread { color:#fff; font-weight:700; }
+  .sk-side .sk-h { padding:14px 16px 4px; font-size:13px; color:#cfc3cf; }
+  .sk-msg { display:flex; gap:8px; padding:8px 20px; }
+  .sk-msg:hover { background:#f8f8f8; }
+  .sk-av { width:36px; height:36px; border-radius:6px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:#fff; }
+  .sk-name { font-weight:800; font-size:15px; }
+  .sk-time { font-size:12px; color:#616061; margin-left:6px; }
+  .sk-app { font-size:10px; font-weight:700; color:#616061; background:#e8e8e8; border-radius:3px; padding:1px 4px; margin-left:4px; letter-spacing:.02em; vertical-align:2px; }
+  .sk-mention { background:#e8f5fa; color:#1264a3; border-radius:3px; padding:0 2px; font-weight:500; }
+  .sk-body { line-height:1.47; }
+  .sk-btn { display:inline-flex; align-items:center; gap:6px; border:1px solid #c9c9c9; border-radius:6px; padding:4px 12px; font-size:13.5px; font-weight:700; color:#1d1c1d; background:#fff; }
+  .sk-btn:hover { background:#f8f8f8; }
+  .sk-btn.pri { background:#007a5a; border-color:#007a5a; color:#fff; }
+  .sk-ctx { white-space:nowrap; display:inline-flex; align-items:center; gap:6px; border:1px solid #e2e8f0; background:#f8fafc; border-radius:6px; padding:2px 8px; font-size:12.5px; color:#334155; }
+  .sk-src { color:#1264a3; }
+  .sk-src:hover { text-decoration:underline; cursor:pointer; }
+  .sk-ctxline { font-size:12.5px; color:#616061; }
+  .sk-react { display:inline-flex; align-items:center; gap:4px; border:1px solid #e0e0e0; border-radius:12px; padding:0 8px; height:24px; font-size:12px; color:#1d1c1d; background:#fff; cursor:pointer; }
+  .sk-react.on { background:#e8f5fa; border-color:#1d9bd1; color:#1264a3; }
+  .sk-eph { font-size:12.5px; color:#616061; display:flex; align-items:center; gap:6px; }
+  .sk-input { border:1px solid #c9c9c9; border-radius:8px; padding:10px 12px; font-size:14.5px; color:#868686; }
+  .sk-ctxblk { font-size:12.5px; color:#616061; line-height:1.5; }
+  .sk-fb { display:inline-flex; align-items:center; justify-content:center; width:28px; height:24px; border-radius:6px; font-size:13px; color:#616061; cursor:pointer; }
+  .sk-fb:hover { background:#f0f0f0; }
+  .sk-fb.on { background:#e8f5fa; }
+  .sk-alert { display:flex; gap:10px; align-items:flex-start; border-radius:8px; background:#eaf4fb; border:1px solid #cde4f4; padding:10px 12px; font-size:14.5px; }
+  .sk-cb { display:flex; align-items:flex-start; gap:10px; padding:4px 0; cursor:pointer; }
+  .sk-cb input { margin-top:5px; width:15px; height:15px; accent-color:#1264a3; }
+  .sk-plan-row { display:flex; align-items:center; gap:8px; font-size:14px; padding:3px 0; }
+  .sk-sec { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 0; }
+</style>
+</head>
+<body class="antialiased">
+<div class="sk h-screen min-h-[640px] flex flex-col bg-white overflow-hidden">
+
+  <!-- Slack title bar. Host app chrome. -->
+  <div data-ignore-chrome="true" class="h-9 shrink-0 bg-[#350d36] flex items-center px-4 gap-2">
+    <span class="w-3 h-3 rounded-full bg-[#ff5f57]"></span><span class="w-3 h-3 rounded-full bg-[#febc2e]"></span><span class="w-3 h-3 rounded-full bg-[#28c840]"></span>
+    <div class="mx-auto w-[420px] h-6 rounded-md bg-white/15 text-[12px] text-white/70 flex items-center justify-center">Search Neuma</div>
+  </div>
+
+  <div class="flex-1 min-h-0 grid grid-cols-[210px_1fr_480px]">
+    <!-- Slack sidebar. Host app chrome. -->
+    <aside data-ignore-chrome="true" class="sk-side py-2 overflow-hidden">
+      <div class="px-4 py-2 text-white font-extrabold text-[17px]">Neuma</div>
+      <div class="sk-h">Channels</div>
+      <div class="sk-row on"><span class="opacity-80">#</span>founding-team</div>
+      <div class="sk-row"><span class="opacity-80">#</span>general</div>
+      <div class="sk-row"><span class="opacity-80">#</span>product</div>
+      <div class="sk-row"><span class="opacity-80">#</span>design-partners</div>
+      <div class="sk-h">Direct messages</div>
+      <div class="sk-row"><span class="w-5 h-5 rounded bg-[#2bac76] text-white text-[10px] font-bold flex items-center justify-center">JM</span>Jason M.</div>
+      <div class="sk-row"><span class="w-5 h-5 rounded bg-[#e01e5a] text-white text-[10px] font-bold flex items-center justify-center">JK</span>Jared K. <span class="text-[12px] opacity-70">you</span></div>
+      <div class="sk-h">Apps</div>
+      <div class="sk-row unread"><span class="w-5 h-5 rounded bg-navy flex items-center justify-center"><svg width="12" height="12" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="#F59DA6" fill-rule="evenodd"/></svg></span>Neuma</div>
+    </aside>
+
+    <!-- Channel column. Host app chrome. Shows the message that mentions @Neuma. -->
+    <div data-ignore-chrome="true" class="flex flex-col border-r border-[#e0e0e0] min-w-0 min-h-0">
+      <div class="h-[52px] shrink-0 px-5 flex items-center justify-between border-b border-[#e0e0e0]">
+        <div class="font-extrabold text-[17px]"># founding-team</div>
+        <div class="flex items-center gap-1 text-[12.5px] text-[#616061]"><span class="w-5 h-5 rounded bg-[#e01e5a] text-white text-[9px] font-bold flex items-center justify-center">JK</span><span class="w-5 h-5 rounded bg-[#2bac76] text-white text-[9px] font-bold flex items-center justify-center -ml-1.5 ring-2 ring-white">JM</span><span class="ml-1">2</span></div>
+      </div>
+      <div class="flex-1 min-h-0 overflow-hidden pt-4 flex flex-col justify-end">
+        <div class="px-5 pb-2 flex items-center gap-3 text-[12.5px] font-bold text-[#1d1c1d]"><div class="flex-1 h-px bg-[#e0e0e0]"></div><span class="rounded-full border border-[#e0e0e0] px-3 py-0.5">Monday, November 2</span><div class="flex-1 h-px bg-[#e0e0e0]"></div></div>
+        <div class="sk-msg"><div class="sk-av bg-[#e01e5a]">JK</div><div class="min-w-0"><div><span class="sk-name">Jared K.</span><span class="sk-time">4:41 PM</span></div><div class="sk-body">Writing the investor update tonight. Want the pricing section to be accurate.</div></div></div>
+        <!-- The trigger. Neuma reads only the message that mentions it. It never reads channel history or stores Slack messages. -->
+            <div data-state="default" class="sk-msg bg-[#fef9e7]"><div class="sk-av" style="background:#2bac76">JM</div><div class="min-w-0"><div><span class="sk-name">Jason M.</span><span class="sk-time">4:43 PM</span></div><div class="sk-body"><span class="sk-mention">@Neuma</span> where did we land on whether the Zoom app is free?</div>
+              <div class="mt-1.5 flex items-center gap-2 text-[13px]"><span class="w-6 h-6 rounded bg-navy flex items-center justify-center"><svg width="13" height="13" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="#F59DA6" fill-rule="evenodd"/></svg></span><span class="font-bold text-[#1264a3]">1 reply</span></div>
+            </div></div>
+            <div data-state="empty" class="sk-msg bg-[#fef9e7]"><div class="sk-av" style="background:#2bac76">JM</div><div class="min-w-0"><div><span class="sk-name">Jason M.</span><span class="sk-time">3:30 PM</span></div><div class="sk-body"><span class="sk-mention">@Neuma</span> did we agree an SLA with Acme?</div>
+              <div class="mt-1.5 flex items-center gap-2 text-[13px]"><span class="w-6 h-6 rounded bg-navy flex items-center justify-center"><svg width="13" height="13" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="#F59DA6" fill-rule="evenodd"/></svg></span><span class="font-bold text-[#1264a3]">1 reply</span></div>
+            </div></div>
+            <div data-state="loading" class="sk-msg bg-[#fef9e7]"><div class="sk-av" style="background:#2bac76">JM</div><div class="min-w-0"><div><span class="sk-name">Jason M.</span><span class="sk-time">4:43 PM</span></div><div class="sk-body"><span class="sk-mention">@Neuma</span> where did we land on whether the Zoom app is free?</div>
+              <div class="mt-1.5 flex items-center gap-2 text-[13px]"><span class="w-6 h-6 rounded bg-navy flex items-center justify-center"><svg width="13" height="13" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="#F59DA6" fill-rule="evenodd"/></svg></span><span class="font-bold text-[#1264a3]">1 reply</span></div>
+            </div></div>
+            <div data-state="error" class="sk-msg bg-[#fef9e7]"><div class="sk-av" style="background:#2bac76">JM</div><div class="min-w-0"><div><span class="sk-name">Jason M.</span><span class="sk-time">4:43 PM</span></div><div class="sk-body"><span class="sk-mention">@Neuma</span> where did we land on whether the Zoom app is free?</div>
+              <div class="mt-1.5 flex items-center gap-2 text-[13px]"><span class="w-6 h-6 rounded bg-navy flex items-center justify-center"><svg width="13" height="13" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="#F59DA6" fill-rule="evenodd"/></svg></span><span class="font-bold text-[#1264a3]">1 reply</span></div>
+            </div></div>
+            <div data-state="active-interaction" class="sk-msg bg-[#fef9e7]"><div class="sk-av" style="background:#2bac76">JM</div><div class="min-w-0"><div><span class="sk-name">Jason M.</span><span class="sk-time">11:20 AM</span></div><div class="sk-body"><span class="sk-mention">@Neuma</span> how did yesterday’s check-in go?</div>
+              <div class="mt-1.5 flex items-center gap-2 text-[13px]"><span class="w-6 h-6 rounded bg-navy flex items-center justify-center"><svg width="13" height="13" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="#F59DA6" fill-rule="evenodd"/></svg></span><span class="font-bold text-[#1264a3]">1 reply</span></div>
+            </div></div>
+            <div data-state="variant-private-answer" class="sk-msg bg-[#fef9e7]"><div class="sk-av" style="background:#e01e5a">JK</div><div class="min-w-0"><div><span class="sk-name">Jared K.</span><span class="sk-time">2:05 PM</span></div><div class="sk-body"><span class="sk-mention">@Neuma</span> did we decide how long we keep customer data?</div>
+              <div class="mt-1.5 flex items-center gap-2 text-[13px]"><span class="w-6 h-6 rounded bg-navy flex items-center justify-center"><svg width="13" height="13" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="#F59DA6" fill-rule="evenodd"/></svg></span><span class="font-bold text-[#1264a3]">1 reply</span></div>
+            </div></div>
+            <div data-state="variant-dm" class="sk-msg bg-[#fef9e7]"><div class="sk-av" style="background:#e01e5a">JK</div><div class="min-w-0"><div><span class="sk-name">Jared K.</span><span class="sk-time">8:02 AM</span></div><div class="sk-body">What’s still open on design partners?</div>
+              <div class="mt-1.5 flex items-center gap-2 text-[13px]"><span class="w-6 h-6 rounded bg-navy flex items-center justify-center"><svg width="13" height="13" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="#F59DA6" fill-rule="evenodd"/></svg></span><span class="font-bold text-[#1264a3]">1 reply</span></div>
+            </div></div>
+        <div class="px-5 pt-3 pb-5"><div class="sk-input">Message #founding-team</div></div>
+      </div>
+    </div>
+
+    <!-- Thread pane -->
+    <div class="flex flex-col min-w-0 min-h-0">
+      <div data-ignore-chrome="true" class="h-[52px] shrink-0 px-5 flex items-center justify-between border-b border-[#e0e0e0]">
+        <div><span class="font-extrabold text-[17px]">Thread</span> <span class="text-[13px] text-[#616061] ml-1"># founding-team</span></div><span class="text-[#616061] text-[18px]">×</span>
+      </div>
+      <div class="flex-1 min-h-0 overflow-y-auto py-3">
+        <!-- The question, repeated at the top of the thread. Host app chrome. -->
+        <div data-ignore-chrome="true">
+              <div data-state="default" class="sk-msg"><div class="sk-av" style="background:#2bac76">JM</div><div class="min-w-0"><div><span class="sk-name">Jason M.</span><span class="sk-time">4:43 PM</span></div><div class="sk-body"><span class="sk-mention">@Neuma</span> where did we land on whether the Zoom app is free?</div></div></div>
+              <div data-state="empty" class="sk-msg"><div class="sk-av" style="background:#2bac76">JM</div><div class="min-w-0"><div><span class="sk-name">Jason M.</span><span class="sk-time">3:30 PM</span></div><div class="sk-body"><span class="sk-mention">@Neuma</span> did we agree an SLA with Acme?</div></div></div>
+              <div data-state="loading" class="sk-msg"><div class="sk-av" style="background:#2bac76">JM</div><div class="min-w-0"><div><span class="sk-name">Jason M.</span><span class="sk-time">4:43 PM</span></div><div class="sk-body"><span class="sk-mention">@Neuma</span> where did we land on whether the Zoom app is free?</div></div></div>
+              <div data-state="error" class="sk-msg"><div class="sk-av" style="background:#2bac76">JM</div><div class="min-w-0"><div><span class="sk-name">Jason M.</span><span class="sk-time">4:43 PM</span></div><div class="sk-body"><span class="sk-mention">@Neuma</span> where did we land on whether the Zoom app is free?</div></div></div>
+              <div data-state="active-interaction" class="sk-msg"><div class="sk-av" style="background:#2bac76">JM</div><div class="min-w-0"><div><span class="sk-name">Jason M.</span><span class="sk-time">11:20 AM</span></div><div class="sk-body"><span class="sk-mention">@Neuma</span> how did yesterday’s check-in go?</div></div></div>
+              <div data-state="variant-private-answer" class="sk-msg"><div class="sk-av" style="background:#e01e5a">JK</div><div class="min-w-0"><div><span class="sk-name">Jared K.</span><span class="sk-time">2:05 PM</span></div><div class="sk-body"><span class="sk-mention">@Neuma</span> did we decide how long we keep customer data?</div></div></div>
+              <div data-state="variant-dm" class="sk-msg"><div class="sk-av" style="background:#e01e5a">JK</div><div class="min-w-0"><div><span class="sk-name">Jared K.</span><span class="sk-time">8:02 AM</span></div><div class="sk-body">What’s still open on design partners?</div></div></div>
+          <div class="px-5 py-1 flex items-center gap-3 text-[12.5px] text-[#616061]"><span>1 reply</span><div class="flex-1 h-px bg-[#e0e0e0]"></div></div>
+        </div>
+
+        <!-- ═══════════════ FEATURE CONTAINER · the message Neuma posts ═══════════════ -->
+        <div data-feature="slack-answer" data-screen="slack-thread" data-viewport="1440x900">
+            <!-- ─────────── STATE: default · answer in the thread (Screen 6) ─────────── -->
+<div data-state="default" class="sk-msg"><div class="sk-av bg-navy" data-static="true"><svg width="20" height="20" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="#F59DA6" fill-rule="evenodd"/></svg></div><div class="min-w-0 flex-1">
+              <div><span class="sk-name" data-static="true">Neuma</span><span class="sk-app" data-static="true">APP</span><span class="sk-time" data-dynamic="slack.message.ts">4:43 PM</span></div>
+              <div class="sk-body">
+                <div><b data-dynamic="slack.answer.headline">Not decided yet.</b> <span data-dynamic="slack.answer.summary">It’s open in Founder conversations and ranked first in Needs attention.</span></div>
+                <ul class="mt-1.5 space-y-1.5 list-disc pl-5" data-dynamic="slack.answer.facts[]">
+                  <!-- INTERACTION: Each date is a link. It opens the meeting, email or file that fact came from, in Neuma. No quotes are posted in chat. -->
+                  <li><a class="sk-src font-bold" data-dynamic="slack.answer.facts[].date">Sep 23.</a> <span data-dynamic="slack.answer.facts[].text">You agreed the test before spending more: a design partner who pays something.</span></li>
+                  <li><a class="sk-src font-bold" data-dynamic="slack.answer.facts[].date">Oct 28.</a> <span data-dynamic="slack.answer.facts[].text">Jared proposed a free Zoom app. Jason asked how that fits the test.</span></li>
+                </ul>
+                <!-- INTERACTION: Open in Neuma opens the Context the answer came from, in the browser. Slack is read only. Changes happen in Neuma. -->
+                <div class="mt-2.5 flex items-center gap-1.5 flex-wrap"><a class="sk-btn pri" data-dynamic="slack.answer.openUrl"><span data-static="true">Open in Neuma</span></a></div>
+                <div class="mt-2 sk-ctxblk"><span data-static="true">From </span><span data-dynamic="slack.answer.contexts[].name">🧭 Founder conversations</span></div>
+                <!-- INTERACTION: Thumbs up or down is single choice. Clicking the selected one clears it. Both train the ranking, the same as thumbs on the Context page. -->
+                <div class="mt-1 flex items-center gap-0.5"><button type="button" class="sk-fb" title="Good answer" data-static="true">👍</button><button type="button" class="sk-fb" title="Bad answer" data-static="true">👎</button></div>
+              </div>
+            </div></div>
+            <!-- ─────────── STATE: empty · nothing in the Contexts (Screen 6.3) ─────────── -->
+            <!-- Neuma says when it doesn’t know. It never answers from outside the Contexts. No feedback buttons on this message. -->
+<div data-state="empty" class="sk-msg"><div class="sk-av bg-navy" data-static="true"><svg width="20" height="20" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="#F59DA6" fill-rule="evenodd"/></svg></div><div class="min-w-0 flex-1">
+              <div><span class="sk-name" data-static="true">Neuma</span><span class="sk-app" data-static="true">APP</span><span class="sk-time" data-dynamic="slack.message.ts">3:30 PM</span></div>
+              <div class="sk-body"><span data-dynamic="slack.answer.notFound">I can’t find an SLA agreed with Acme.</span> <span data-dynamic="slack.answer.closest">The closest is a support question from the <a class="sk-src">Oct 12</a> onboarding call, with no answer recorded.</span>
+                <!-- INTERACTION: Open in Neuma opens the Context the answer came from, in the browser. Slack is read only. Changes happen in Neuma. -->
+                <div class="mt-2.5 flex items-center gap-1.5 flex-wrap"><a class="sk-btn pri" data-dynamic="slack.answer.openUrl"><span data-static="true">Open in Neuma</span></a></div>
+                <div class="mt-2 sk-ctxblk"><span data-static="true">From </span><span data-dynamic="slack.answer.contexts[].name">🏢 Acme</span></div>
+              </div>
+            </div></div>
+            <!-- ─────────── STATE: loading · placeholder reply (NEW) ─────────── -->
+            <!-- INTERACTION: Neuma posts this reply straight away, then replaces it in place with the answer. Slack has no skeleton block, so this is plain text. -->
+<div data-state="loading" class="sk-msg"><div class="sk-av bg-navy" data-static="true"><svg width="20" height="20" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="#F59DA6" fill-rule="evenodd"/></svg></div><div class="min-w-0 flex-1">
+              <div><span class="sk-name" data-static="true">Neuma</span><span class="sk-app" data-static="true">APP</span><span class="sk-time" data-dynamic="slack.message.ts">4:43 PM</span></div>
+              <div class="sk-body"><span class="text-[#616061]" data-static="true">Checking the Contexts everyone here can see…</span>
+              </div>
+            </div></div>
+            <!-- ─────────── STATE: error · Neuma could not answer (NEW) ─────────── -->
+            <!-- The error goes only to the asker. The channel sees nothing. -->
+<div data-state="error" class="sk-msg bg-[#f8f8f8]" role="alert"><div class="sk-av bg-navy" data-static="true"><svg width="20" height="20" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="#F59DA6" fill-rule="evenodd"/></svg></div><div class="min-w-0 flex-1"><div class="sk-eph mb-0.5" data-static="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Only visible to you</div>
+              <div><span class="sk-name" data-static="true">Neuma</span><span class="sk-app" data-static="true">APP</span><span class="sk-time" data-dynamic="slack.message.ts">4:43 PM</span></div>
+              <div class="sk-body"><span data-static="true">I couldn’t reach Neuma just now. Nothing was posted to the channel.</span>
+                <!-- INTERACTION: Try again reruns the same question and replaces this message with the placeholder, then the answer. -->
+                <div class="mt-2 flex items-center gap-1.5 flex-wrap"><button type="button" class="sk-btn" data-static="true">Try again</button></div>
+              </div>
+            </div></div>
+            <!-- ─────────── STATE: active-interaction · Neuma asks which one (Screen 6.3) ─────────── -->
+            <!-- Neuma asks only when the question could mean different things. When several Contexts help, it answers from all of them. -->
+<div data-state="active-interaction" class="sk-msg"><div class="sk-av bg-navy" data-static="true"><svg width="20" height="20" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="#F59DA6" fill-rule="evenodd"/></svg></div><div class="min-w-0 flex-1">
+              <div><span class="sk-name" data-static="true">Neuma</span><span class="sk-app" data-static="true">APP</span><span class="sk-time" data-dynamic="slack.message.ts">11:20 AM</span></div>
+              <div class="sk-body"><span data-dynamic="slack.clarify.prompt">There were 2 check-ins yesterday. Which one?</span>
+                <div class="mt-1" data-dynamic="slack.clarify.options[]">
+                  <!-- INTERACTION: Use this answers the question for that Context. The message is replaced in place by the answer (default state). -->
+                  <div class="sk-sec"><span><span data-dynamic="slack.clarify.options[].emoji">🎭</span> <b data-dynamic="slack.clarify.options[].name">Adelaide Festival Centre</b><span class="block text-[13px] text-[#616061]" data-dynamic="slack.clarify.options[].detail">Check-in · 10:00am · 45 min</span></span><button type="button" class="sk-btn" data-static="true">Use this</button></div>
+                  <div class="sk-sec"><span><span data-dynamic="slack.clarify.options[].emoji">🏢</span> <b data-dynamic="slack.clarify.options[].name">Acme</b><span class="block text-[13px] text-[#616061]" data-dynamic="slack.clarify.options[].detail">Check-in · 2:30pm · 30 min</span></span><button type="button" class="sk-btn" data-static="true">Use this</button></div>
+                </div>
+              </div>
+            </div></div>
+            <!-- ─────────── VARIANT: private answer · not everyone in the channel can see the Context (Screen 6.3) ─────────── -->
+            <!-- The channel sees nothing. Sharing changes happen in Neuma. -->
+<div data-state="variant-private-answer" class="sk-msg bg-[#f8f8f8]"><div class="sk-av bg-navy" data-static="true"><svg width="20" height="20" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="#F59DA6" fill-rule="evenodd"/></svg></div><div class="min-w-0 flex-1"><div class="sk-eph mb-0.5" data-static="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Only visible to you</div>
+              <div><span class="sk-name" data-static="true">Neuma</span><span class="sk-app" data-static="true">APP</span><span class="sk-time" data-dynamic="slack.message.ts">2:05 PM</span></div>
+              <div class="sk-body"><span data-static="true">This is in </span><b data-dynamic="slack.private.contextName">Founder conversations</b><span data-static="true">. </span><span data-dynamic="slack.private.hiddenFromCount">6</span><span data-static="true"> people in </span><span data-dynamic="slack.channel.name">#general</span><span data-static="true"> can’t see it, so I sent you the answer in a DM.</span>
+                <!-- INTERACTION: Open DM opens the direct message with Neuma, where the full answer is waiting. -->
+                <div class="mt-2 flex items-center gap-1.5 flex-wrap"><a class="sk-btn pri" data-dynamic="slack.private.dmUrl"><span data-static="true">Open DM</span></a></div>
+              </div>
+            </div></div>
+            <!-- ─────────── VARIANT: direct message · answers from every Context the person can see (Screen 6.1) ─────────── -->
+            <!-- In a real DM this posts in the conversation, not in a thread. Drawn in the thread pane here so the frame stays the same. -->
+<div data-state="variant-dm" class="sk-msg"><div class="sk-av bg-navy" data-static="true"><svg width="20" height="20" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="#F59DA6" fill-rule="evenodd"/></svg></div><div class="min-w-0 flex-1">
+              <div><span class="sk-name" data-static="true">Neuma</span><span class="sk-app" data-static="true">APP</span><span class="sk-time" data-dynamic="slack.message.ts">8:02 AM</span></div>
+              <div class="sk-body">
+                <div><b data-dynamic="slack.answer.headline">No design partner signed yet.</b> <span data-dynamic="slack.answer.summary">Open for 5 weeks. Paying customers came up in 4 of the last 9 meetings.</span></div>
+                <div class="mt-2"><b><span data-dynamic="slack.answer.actions.openCount">2</span><span data-static="true"> open actions</span></b></div>
+                <ul class="mt-1 space-y-1 list-disc pl-5" data-dynamic="slack.answer.actions[]">
+                  <li><span data-dynamic="slack.answer.actions[].title">Sign up design partners who have call recordings ready</span> <span class="text-[13px] text-[#616061]">· <span data-dynamic="slack.answer.actions[].owner">Jared K.</span> · <span data-dynamic="slack.answer.actions[].priority">Critical</span></span></li>
+                  <li><span data-dynamic="slack.answer.actions[].title">Agree what a design partner pays</span> <span class="text-[13px] text-[#616061]">· <span data-dynamic="slack.answer.actions[].owner">Unassigned</span> · <span data-dynamic="slack.answer.actions[].priority">High</span></span></li>
+                </ul>
+                <div class="mt-2 text-[14px]" data-dynamic="slack.answer.facts[]"><span data-dynamic="slack.answer.facts[].text"><b>Shortlist from <a class="sk-src">Oct 24</a>:</b> 3 companies named, none contacted since.</span></div>
+                <!-- INTERACTION: Open in Neuma opens the Context the answer came from, in the browser. Slack is read only. Changes happen in Neuma. -->
+                <div class="mt-2.5 flex items-center gap-1.5 flex-wrap"><a class="sk-btn pri" data-dynamic="slack.answer.openUrl"><span data-static="true">Open in Neuma</span></a></div>
+                <div class="mt-2 sk-ctxblk"><span data-static="true">From </span><span data-dynamic="slack.answer.contexts[].name">🧭 Founder conversations</span><span data-static="true"> and </span><span data-dynamic="slack.answer.contexts[].name">🤝 Design partners</span></div>
+                <!-- INTERACTION: Thumbs up or down is single choice. Clicking the selected one clears it. Both train the ranking, the same as thumbs on the Context page. -->
+                <div class="mt-1 flex items-center gap-0.5"><button type="button" class="sk-fb" title="Good answer" data-static="true">👍</button><button type="button" class="sk-fb" title="Bad answer" data-static="true">👎</button></div>
+              </div>
+            </div></div>
+        </div>
+        <!-- ═══════════════ END FEATURE CONTAINER ═══════════════ -->
+      </div>
+      <div data-ignore-chrome="true" class="px-5 pb-5 shrink-0"><div class="sk-input">Reply…</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Prototype state switcher. Outside the feature container. Never ship. -->
+<div data-ignore-chrome="true" class="hf-switch">
+  <span>State</span>
+  <button type="button" data-set-state="default">default</button>
+  <button type="button" data-set-state="empty">empty</button>
+  <button type="button" data-set-state="loading">loading</button>
+  <button type="button" data-set-state="error">error</button>
+  <button type="button" data-set-state="active-interaction">active-interaction</button>
+  <i></i>
+  <button type="button" data-set-state="variant-private-answer">variant-private-answer</button>
+  <button type="button" data-set-state="variant-dm">variant-dm</button>
+</div>
+<script data-ignore-chrome="true" src="prototype-chrome.js"></script>
+</body>
+</html>
