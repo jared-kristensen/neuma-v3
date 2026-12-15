@@ -61,6 +61,7 @@
     #segment .sg-op { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:#4f46e5; background:#eef2ff; border-radius:6px; padding:2px 8px; }
     #segment .sg-op:hover { background:#e0e7ff; }
     #segment .sg-gop { color:#9a3412; background:#fff1ec; } #segment .sg-gop:hover { background:#ffe4d6; }
+    #segment .sg-af-t { background:#f1f5f9; border-color:#e2e8f0; } #segment .sg-af-t .v { font-weight:600; }
     #segment .sg-type { display:flex; align-items:center; gap:9px; width:100%; padding:6px 9px; border-radius:8px; font-size:13px; color:#334155; text-align:left; }
     #segment .sg-type:hover { background:#f8fafc; }
     #segment .sg-type.on { background:#0f172a; color:#fff; font-weight:500; }
@@ -69,7 +70,7 @@
   </style>
   <div class="flex items-end justify-between mb-4 gap-8">
     <div class="shrink-0"><div class="eyebrow">Screen 4.4</div><h2 class="text-[22px] font-semibold tracking-tight mt-1">Segment · Analyze any set of Contexts</h2></div>
-    <div class="text-sm text-slate-500 max-w-[860px] text-right">Built in the Contexts directory. Filters open in a drawer on the right: describe the segment, or add filters and group them with And or Or. Start with what you are looking at: prospects, clients, recurring meetings, teams or projects. The filters change to fit. Neuma finds the issues, patterns and the one list that matters for that type: objections, requests, follow-through, blockers or risks. Compare splits the segment to show where patterns differ. Save as Roll up keeps it live.</div>
+    <div class="text-sm text-slate-500 max-w-[860px] text-right">Built in the Contexts directory. Filters open in a drawer on the right: describe the segment, or add filters and group them with And or Or. Every group starts with a Type: prospects, clients, recurring meetings, teams or projects. Its other filters come from that type, so one segment can mix types. Neuma finds the issues, patterns and the one list that matters for that type: objections, requests, follow-through, blockers or risks. Compare splits the segment to show where patterns differ. Save as Roll up keeps it live.</div>
   </div>
 
   <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-card relative" data-sg-frame>
@@ -90,6 +91,7 @@
           <span class="font-semibold text-slate-900" data-sg-count></span><span class="text-slate-300">·</span><span data-sg-filters></span>
           <button type="button" class="ml-1 btn-out inline-flex items-center gap-1.5" style="padding:3px 10px;font-size:12.5px" data-sg-open><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span class="text-slate-400" data-sg-n></span></button>
         </div>
+        <div class="mt-1 text-[12px] text-indigo-600" data-sg-mix></div>
 
         <div class="mt-6 flex items-end justify-between border-b border-slate-200">
           <div class="flex"><span class="sg-tab on" data-sg-tab="analyze">Analyze</span><span class="sg-tab" data-sg-tab="list" data-sg-tablist></span><span class="sg-tab" data-sg-tab="src" data-sg-tabsrc></span></div>
@@ -189,43 +191,39 @@
     var type = 'prospects', by = null, cmp = false, lay = 'rail', tab = 'analyze';
     var open = null, nlDone = false, nlText = '';
     function vals(f, v){ return v.length ? v.map(function(i){ return f[2][i][0]; }).join(', ') : 'Any'; }
-    function field(d, key){ var p = key.split('-').map(Number); return d.facets[p[0]][1][p[1]]; }
-    function init(d){
-      if (d.groups) return;
-      d.gop = 'and';
-      d.groups = d.facets.map(function(sec, si){
-        var rows = [];
-        sec[1].forEach(function(f, fi){ var v = []; f[2].forEach(function(o, oi){ if (o[2]) v.push(oi); }); if (v.length) rows.push({ f: si + '-' + fi, v: v }); });
-        return { op: 'and', rows: rows };
-      }).filter(function(g){ return g.rows.length; });
-    }
-    function nrows(d){ return d.groups.reduce(function(n, g){ return n + g.rows.length; }, 0); }
-    function addMenu(d, target){
-      return d.facets.map(function(sec){ return '<div class="sg-mh">' + sec[0] + '</div>' + sec[1].map(function(f){ var fi = sec[1].indexOf(f), si = d.facets.indexOf(sec); return '<button type="button" class="sg-mi" data-sg-addf="' + si + '-' + fi + '" data-sg-to="' + target + '">' + f[0] + '</button>'; }).join(''); }).join('')
+    function field(t, key){ var p = key.split('-').map(Number); return T[t].facets[p[0]][1][p[1]]; }
+    function defRows(t){ var rows = []; T[t].facets.forEach(function(sec, si){ sec[1].forEach(function(f, fi){ var v = []; f[2].forEach(function(o, oi){ if (o[2]) v.push(oi); }); if (v.length) rows.push({ f: si + '-' + fi, v: v }); }); }); return rows; }
+    var G = { gop: 'or', groups: [ { op: 'and', t: 'prospects', rows: defRows('prospects') }, { op: 'and', t: 'clients', rows: [{ f: '0-0', v: [0] }, { f: '0-1', v: [1] }] } ] };
+    function nrows(){ return G.groups.reduce(function(n, g){ return n + g.rows.length + 1; }, 0); }
+    function addMenu(t, target){
+      return T[t].facets.map(function(sec, si){ return '<div class="sg-mh">' + sec[0] + '</div>' + sec[1].map(function(f, fi){ return '<button type="button" class="sg-mi" data-sg-addf="' + si + '-' + fi + '" data-sg-to="' + target + '">' + f[0] + '</button>'; }).join(''); }).join('')
         + '<div class="sg-mh">More</div><div class="sg-mi text-slate-500">Owner, stage, any CRM field…</div>';
     }
     function facets(){
-      var d = T[type]; init(d);
-      var h = '<div class="sg-nl"><textarea rows="2" data-sg-nl placeholder="Describe a segment. US fintech prospects over $50K, demos and proposals">' + e(nlText) + '</textarea><div class="sg-nlh"><span class="w-3 h-3 rounded-[3px]" style="background:linear-gradient(135deg,#FF7A4D,#C5A6E8)"></span>Neuma sets the filters. Press Enter.</div></div>'
+      var h = '<div class="sg-nl"><textarea rows="2" data-sg-nl placeholder="Describe a segment. Fintech prospects in the US, or enterprise clients renewing soon">' + e(nlText) + '</textarea><div class="sg-nlh"><span class="w-3 h-3 rounded-[3px]" style="background:linear-gradient(135deg,#FF7A4D,#C5A6E8)"></span>Neuma sets the filters. Press Enter.</div></div>'
         + (nlDone ? '<div class="sg-nlok">Set from your description. Edit any filter below.</div>' : '');
-      h += '<div class="sg-fh">Looking at</div><div class="relative"><button type="button" class="sg-dd" data-sg-open-menu="type">' + d.label + '<i>' + d.n + ' ▾</i></button>'
-        + '<div class="sg-menu' + (open === 'type' ? '' : ' hidden') + '">' + Object.keys(T).map(function(k){ return '<button type="button" class="sg-mi' + (k === type ? ' on' : '') + '" data-sg-type="' + k + '">' + T[k].label + '<i>' + T[k].n + '</i></button>'; }).join('') + '</div></div>';
-      h += '<div class="sg-fh flex items-center">Filters<span class="ml-1.5 normal-case tracking-normal font-medium text-slate-400">' + nrows(d) + '</span></div>'
-        + '<div class="flex items-center gap-2"><div class="relative"><button type="button" class="sg-btn sg-btn-p" data-sg-open-menu="addtop">+ Add filter</button><div class="sg-menu' + (open === 'addtop' ? '' : ' hidden') + '" style="width:240px;right:auto">' + addMenu(d, 'last') + '</div></div>'
+      var last = G.groups.length ? G.groups[G.groups.length - 1].t : type;
+      h += '<div class="sg-fh flex items-center">Filters<span class="ml-1.5 normal-case tracking-normal font-medium text-slate-400">' + nrows() + '</span></div>'
+        + '<div class="flex items-center gap-2"><div class="relative"><button type="button" class="sg-btn sg-btn-p" data-sg-open-menu="addtop">+ Add filter</button><div class="sg-menu' + (open === 'addtop' ? '' : ' hidden') + '" style="width:240px;right:auto">' + addMenu(last, 'last') + '</div></div>'
         + '<button type="button" class="sg-btn" data-sg-addgroup>+ Add group</button></div>';
-      h += '<div class="mt-3">' + d.groups.map(function(g, gi){
-        var rows = g.rows.map(function(r, ri){ var f = field(d, r.f), key = gi + '.' + ri;
-          return (ri ? '<div class="sg-conj"><button type="button" class="sg-op" data-sg-op="' + gi + '">' + g.op + '</button></div>' : '')
+      h += '<div class="mt-3">' + G.groups.map(function(g, gi){
+        var tk = 't' + gi;
+        var typeRow = '<div class="relative"><button type="button" class="sg-af sg-af-t" data-sg-open-menu="' + tk + '"><span class="k">Type</span><span class="v">' + T[g.t].label + '</span><span class="text-slate-400 text-[11px]">▾</span></button>'
+          + '<div class="sg-menu' + (open === tk ? '' : ' hidden') + '">' + Object.keys(T).map(function(k){ return '<button type="button" class="sg-mi' + (k === g.t ? ' on' : '') + '" data-sg-gt="' + gi + '" data-sg-type="' + k + '">' + T[k].label + '<i>' + T[k].n + '</i></button>'; }).join('') + '</div></div>';
+        var rows = g.rows.map(function(r, ri){ var f = field(g.t, r.f), key = gi + '.' + ri;
+          return '<div class="sg-conj"><button type="button" class="sg-op" data-sg-op="' + gi + '">' + g.op + '</button></div>'
             + '<div class="relative"><button type="button" class="sg-af" data-sg-open-menu="' + key + '"><span class="k">' + f[0] + '</span><span class="v">' + e(vals(f, r.v)) + '</span><span class="x" data-sg-rm="' + key + '">×</span></button>'
-            + '<div class="sg-menu' + (open === key ? '' : ' hidden') + '">' + f[2].map(function(o, oi){ return '<label class="sg-opt"><input type="' + (f[1] === 'r' ? 'radio' : 'checkbox') + '" class="accent-brand-600" name="sg-' + type + '-' + key + '-NAME" data-sg-val="' + key + '-' + oi + '"' + (r.v.indexOf(oi) > -1 ? ' checked' : '') + '><span>' + e(o[0]) + '</span>' + (o[1] ? '<i>' + o[1] + '</i>' : '') + '</label>'; }).join('') + '</div></div>';
+            + '<div class="sg-menu' + (open === key ? '' : ' hidden') + '">' + f[2].map(function(o, oi){ return '<label class="sg-opt"><input type="' + (f[1] === 'r' ? 'radio' : 'checkbox') + '" class="accent-brand-600" name="sg-' + key + '-NAME" data-sg-val="' + key + '-' + oi + '"' + (r.v.indexOf(oi) > -1 ? ' checked' : '') + '><span>' + e(o[0]) + '</span>' + (o[1] ? '<i>' + o[1] + '</i>' : '') + '</label>'; }).join('') + '</div></div>';
         }).join('');
-        return (gi ? '<div class="sg-gconj"><button type="button" class="sg-op sg-gop" data-sg-gop>' + d.gop + '</button></div>' : '')
-          + '<div class="sg-group"><div class="flex items-center mb-2"><span class="text-[11.5px] font-semibold text-slate-500">Group ' + (gi + 1) + '</span><span class="text-[11.5px] text-slate-400 ml-1.5">· match ' + (g.op === 'and' ? 'all' : 'any') + '</span><button type="button" class="ml-auto text-[11.5px] text-slate-400 hover:text-slate-700" data-sg-rmg="' + gi + '">Remove</button></div>'
-          + (rows || '<div class="text-[12px] text-slate-400 py-1">No filters yet</div>')
-          + '<div class="relative mt-1.5"><button type="button" class="sg-addf" data-sg-open-menu="addg' + gi + '">+ Filter</button><div class="sg-menu' + (open === 'addg' + gi ? '' : ' hidden') + '">' + addMenu(d, gi) + '</div></div></div>';
+        return (gi ? '<div class="sg-gconj"><button type="button" class="sg-op sg-gop" data-sg-gop>' + G.gop + '</button></div>' : '')
+          + '<div class="sg-group"><div class="flex items-center mb-2"><span class="text-[11.5px] font-semibold text-slate-500">Group ' + (gi + 1) + '</span><span class="text-[11.5px] text-slate-400 ml-1.5">· match ' + (g.op === 'and' ? 'all' : 'any') + '</span>' + (G.groups.length > 1 ? '<button type="button" class="ml-auto text-[11.5px] text-slate-400 hover:text-slate-700" data-sg-rmg="' + gi + '">Remove</button>' : '') + '</div>'
+          + typeRow + rows
+          + '<div class="relative mt-1.5"><button type="button" class="sg-addf" data-sg-open-menu="addg' + gi + '">+ Filter</button><div class="sg-menu' + (open === 'addg' + gi ? '' : ' hidden') + '">' + addMenu(g.t, gi) + '</div></div></div>';
       }).join('') + '</div>';
       $$('[data-sg-facets]').forEach(function(box, k){ box.innerHTML = h.replace(/NAME/g, k); });
-      var b = $('[data-sg-open] [data-sg-n]'); if (b) b.textContent = nrows(d);
+      var b = $('[data-sg-open] [data-sg-n]'); if (b) b.textContent = nrows();
+      var types = G.groups.map(function(g){ return T[g.t].label.toLowerCase(); }).filter(function(x, i, a){ return a.indexOf(x) === i; });
+      var m = $('[data-sg-mix]'); if (m) m.textContent = types.length > 1 ? 'Mixes ' + types.join(' and ') + '. The analysis below follows Group 1 in this mockup.' : '';
     }
     function render(){
       var d = T[type];
@@ -258,25 +256,29 @@
     function drawer(on){ $('[data-sg-drawer]').style.display = on ? 'flex' : 'none'; $('[data-sg-ov]').classList.toggle('hidden', !on); }
     root.addEventListener('click', function(ev){
       var t;
-      var d = T[type];
-      if ((t = ev.target.closest('[data-sg-rm]'))) { var q = t.getAttribute('data-sg-rm').split('.').map(Number); d.groups[q[0]].rows.splice(q[1], 1); open = null; facets(); return; }
-      if ((t = ev.target.closest('[data-sg-rmg]'))) { d.groups.splice(+t.getAttribute('data-sg-rmg'), 1); open = null; facets(); return; }
-      if ((t = ev.target.closest('[data-sg-addf]'))) { var to = t.getAttribute('data-sg-to'); if (!d.groups.length) d.groups.push({ op:'and', rows:[] }); var gi = to === 'last' ? d.groups.length - 1 : +to; d.groups[gi].rows.push({ f: t.getAttribute('data-sg-addf'), v: [] }); open = gi + '.' + (d.groups[gi].rows.length - 1); facets(); return; }
-      if (ev.target.closest('[data-sg-addgroup]')) { d.groups.push({ op:'or', rows:[] }); open = 'addg' + (d.groups.length - 1); facets(); return; }
-      if ((t = ev.target.closest('[data-sg-op]'))) { var g = d.groups[+t.getAttribute('data-sg-op')]; g.op = g.op === 'and' ? 'or' : 'and'; facets(); return; }
-      if (ev.target.closest('[data-sg-gop]')) { d.gop = d.gop === 'and' ? 'or' : 'and'; facets(); return; }
-      if ((t = ev.target.closest('[data-sg-type]'))) { type = t.getAttribute('data-sg-type'); by = null; open = null; facets(); render(); return; }
-      if ((t = ev.target.closest('[data-sg-open-menu]'))) { var k = t.getAttribute('data-sg-open-menu'); open = open === k ? null : k; facets(); return; }
-      if (open && !ev.target.closest('.sg-menu')) { open = null; facets(); }
       if ((t = ev.target.closest('[data-sg-tab]'))) { tab = t.getAttribute('data-sg-tab'); render(); return; }
       if (ev.target.closest('[data-sg-cmp]')) { cmp = !cmp; tab = 'analyze'; render(); return; }
       if ((t = ev.target.closest('[data-sg-by]'))) { by = t.getAttribute('data-sg-by'); render(); return; }
       if (ev.target.closest('[data-sg-open]')) { drawer(true); return; }
       if (ev.target.closest('[data-sg-close]') || ev.target.closest('[data-sg-ov]')) { drawer(false); return; }
+      if ((t = ev.target.closest('[data-sg-rm]'))) { var q = t.getAttribute('data-sg-rm').split('.').map(Number); G.groups[q[0]].rows.splice(q[1], 1); open = null; facets(); return; }
+      if ((t = ev.target.closest('[data-sg-rmg]'))) { G.groups.splice(+t.getAttribute('data-sg-rmg'), 1); open = null; type = G.groups[0].t; by = null; facets(); render(); return; }
+      if ((t = ev.target.closest('[data-sg-gt]'))) { var gi = +t.getAttribute('data-sg-gt'), k = t.getAttribute('data-sg-type'), g = G.groups[gi]; if (g.t !== k) { g.t = k; g.rows = gi === 0 ? defRows(k) : []; } open = null; if (gi === 0) { type = k; by = null; render(); } facets(); return; }
+      if ((t = ev.target.closest('[data-sg-addf]'))) { var to = t.getAttribute('data-sg-to'), gj = to === 'last' ? G.groups.length - 1 : +to; G.groups[gj].rows.push({ f: t.getAttribute('data-sg-addf'), v: [] }); open = gj + '.' + (G.groups[gj].rows.length - 1); facets(); return; }
+      if (ev.target.closest('[data-sg-addgroup]')) { G.groups.push({ op: 'and', t: G.groups.length ? G.groups[G.groups.length - 1].t : 'prospects', rows: [] }); open = 't' + (G.groups.length - 1); facets(); return; }
+      if ((t = ev.target.closest('[data-sg-op]'))) { var gg = G.groups[+t.getAttribute('data-sg-op')]; gg.op = gg.op === 'and' ? 'or' : 'and'; facets(); return; }
+      if (ev.target.closest('[data-sg-gop]')) { G.gop = G.gop === 'and' ? 'or' : 'and'; facets(); return; }
+      if ((t = ev.target.closest('[data-sg-open-menu]'))) { var mk = t.getAttribute('data-sg-open-menu'); open = open === mk ? null : mk; facets(); return; }
+      if (open && !ev.target.closest('.sg-menu')) { open = null; facets(); }
     });
-    root.addEventListener('change', function(ev){ var t = ev.target.closest('[data-sg-val]'); if (!t) return; var m = t.getAttribute('data-sg-val').split('-'), q = m[0].split('.').map(Number), oi = +m[1], d = T[type], r = d.groups[q[0]].rows[q[1]], f = field(d, r.f);
+    root.addEventListener('change', function(ev){ var t = ev.target.closest('[data-sg-val]'); if (!t) return; var m = t.getAttribute('data-sg-val').split('-'), q = m[0].split('.').map(Number), oi = +m[1], g = G.groups[q[0]], r = g.rows[q[1]], f = field(g.t, r.f);
       if (f[1] === 'r') r.v = [oi]; else { var k = r.v.indexOf(oi); if (t.checked && k < 0) r.v.push(oi); if (!t.checked && k > -1) r.v.splice(k, 1); r.v.sort(); } facets(); });
-    root.addEventListener('keydown', function(ev){ var t = ev.target.closest('[data-sg-nl]'); if (!t || ev.key !== 'Enter') return; ev.preventDefault(); if (!t.value.trim()) return; type = /client|renew/i.test(t.value) ? 'clients' : /meeting|standup|sync|huddle/i.test(t.value) ? 'meetings' : /team/i.test(t.value) ? 'teams' : /project/i.test(t.value) ? 'projects' : 'prospects'; by = null; nlDone = true; nlText = t.value; open = null; facets(); render(); });
+    root.addEventListener('keydown', function(ev){ var t = ev.target.closest('[data-sg-nl]'); if (!t || ev.key !== 'Enter') return; ev.preventDefault(); if (!t.value.trim()) return;
+      var v = t.value, has = function(re){ return re.test(v); }, ks = [];
+      if (has(/prospect|deal|demo|discover|proposal/i)) ks.push('prospects'); if (has(/client|customer|renew/i)) ks.push('clients'); if (has(/meeting|standup|sync|huddle/i)) ks.push('meetings'); if (has(/team/i)) ks.push('teams'); if (has(/project/i)) ks.push('projects');
+      if (!ks.length) ks = ['prospects'];
+      G = { gop: has(/\bor\b/i) ? 'or' : 'and', groups: ks.map(function(k){ return { op: 'and', t: k, rows: defRows(k) }; }) };
+      type = ks[0]; by = null; nlDone = true; nlText = v; open = null; facets(); render(); });
     facets(); render(); drawer(true);
   })();
   </script>
