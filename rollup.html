@@ -211,18 +211,33 @@
     #segment .sg-grid tr + tr td { border-top:1px solid #f1f5f9; }
     #segment .sg-cell { display:inline-block; min-width:64px; padding:3px 8px; border-radius:6px; }
     #segment .sg-cell small { color:#94a3b8; font-size:11px; margin-left:3px; }
+    #segment .ru-sw-chip { font-size:12.5px; padding:4px 11px; border-radius:99px; border:1px solid #e2e8f0; background:#fff; color:#334155; }
+    #segment .ru-sw-chip.on { background:#0f172a; border-color:#0f172a; color:#fff; }
+    #segment .sg-fg { padding:12px 0; border-top:1px solid #f1f5f9; }
+    #segment .sg-fg:first-child { border-top:0; padding-top:0; }
+    #segment .sg-fh { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#94a3b8; font-weight:600; margin:14px 0 6px; }
+    #segment .sg-fh:first-child { margin-top:0; }
+    #segment .sg-fl { font-size:12.5px; font-weight:600; color:#0f172a; margin-bottom:4px; }
+    #segment .sg-opt { display:flex; align-items:center; gap:8px; padding:3px 0; font-size:13px; color:#334155; cursor:pointer; }
+    #segment .sg-opt span { flex:1; } #segment .sg-opt i { font-style:normal; font-size:11.5px; color:#94a3b8; }
+    #segment .sg-more { font-size:12px; color:#64748b; padding:3px 0; }
     #segment .sg-hi { outline:1.5px solid #fb923c; outline-offset:-1px; font-weight:600; }
   </style>
   <div class="flex items-end justify-between mb-4 gap-8">
     <div class="shrink-0"><div class="eyebrow">Screen 4.4</div><h2 class="text-[22px] font-semibold tracking-tight mt-1">Segment · Analyze any set of clients and calls</h2></div>
-    <div class="text-sm text-slate-500 max-w-[860px] text-right">Built in the Contexts directory. Pick which clients (rep, region, vertical, ACV) and which conversations (Discovery, Demo, Sales meeting, Proposal call). Neuma finds the issues, objections and patterns across just those. Compare splits the segment to show where patterns differ. Save as Roll up keeps it as a live page that updates as new clients and calls match.</div>
+    <div class="text-sm text-slate-500 max-w-[860px] text-right">Built in the Contexts directory. Filters sit in a second left column or a drawer from the right (switch above). Pick which clients (rep, region, vertical, ACV) and which conversations (Discovery, Demo, Sales meeting, Proposal call). Neuma finds the issues, objections and patterns across just those. Compare splits the segment to show where patterns differ. Save as Roll up keeps it as a live page that updates as new clients and calls match.</div>
   </div>
 
-  <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-card">
+  <div class="flex items-center gap-1.5 mb-3"><span class="text-[11.5px] text-slate-400 mr-1">Filters in</span><button type="button" class="ru-sw-chip on" data-sg-lay="rail">Left column</button><button type="button" class="ru-sw-chip" data-sg-lay="drawer">Right drawer</button></div>
+  <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-card relative" data-sg-frame>
     <div class="flex min-h-[980px]">
       <aside class="w-[240px] border-r border-slate-200 bg-slate-50/50 px-4 pt-8 pb-6 flex flex-col shrink-0">
         <div class="flex items-center gap-2 mb-8 px-2"><svg width="28" height="28" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#ru-g)" fill-rule="evenodd"/></svg><div class="nm-wordmark text-[18px]">neuma</div></div>
         <nav class="flex flex-col gap-0.5"><a class="nav-link active">Contexts</a><a class="nav-link" href="people.html">People</a><a class="nav-link" href="agents.html">Jobs</a><a class="nav-link">Settings</a></nav>
+      </aside>
+      <aside class="w-[264px] border-r border-slate-200 bg-white px-5 pt-8 pb-6 shrink-0" data-sg-rail>
+        <div class="flex items-center justify-between"><div class="text-[13px] font-semibold text-slate-900">Segment</div><button type="button" class="text-[12px] text-slate-400 hover:text-slate-700">Clear</button></div>
+        <div class="mt-4" data-sg-facets></div>
       </aside>
 
       <main class="flex-1 min-w-0 px-12 pt-8 pb-14" data-sg>
@@ -233,25 +248,11 @@
           <button type="button" class="btn-out inline-flex items-center gap-1.5" style="background:#0f172a;color:#fff;border-color:#0f172a">Save as Roll up</button>
         </div>
 
-        <!-- Builder -->
-        <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3.5 space-y-2.5">
-          <div class="flex gap-2"><div class="sg-lab">Which clients</div>
-            <div class="flex flex-wrap gap-2" data-sg-row>
-              <span class="sg-chip"><b>Region</b>US<span class="x" data-sg-x>×</span></span>
-              <span class="sg-chip"><b>Vertical</b>Fintech<span class="x" data-sg-x>×</span></span>
-              <span class="sg-chip"><b>ACV</b>Over $50K<span class="x" data-sg-x>×</span></span>
-              <span class="sg-chip"><b>Rep</b>Any<span class="x" data-sg-x>×</span></span>
-              <button type="button" class="sg-add">+ Stage, owner, segment…</button>
-            </div></div>
-          <div class="flex gap-2"><div class="sg-lab">Which calls</div>
-            <div class="flex flex-wrap gap-2" data-sg-row>
-              <span class="sg-chip"><b>Meeting type</b>Demo, Proposal call<span class="x" data-sg-x>×</span></span>
-              <span class="sg-chip"><b>When</b>Last 90 days<span class="x" data-sg-x>×</span></span>
-              <button type="button" class="sg-add">+ Attendee, topic…</button>
-            </div></div>
-          <div class="flex items-center gap-2 pt-1"><div class="sg-lab"></div><div class="text-[12.5px] text-slate-600"><span class="font-semibold text-slate-900">17 clients</span> · <span class="font-semibold text-slate-900">42 calls</span> · read by Neuma 12 minutes ago</div></div>
+        <div class="mt-2 flex items-center gap-2 text-[13px] text-slate-500 flex-wrap">
+          <span><span class="font-semibold text-slate-900">17 clients</span> · <span class="font-semibold text-slate-900">42 calls</span></span><span class="text-slate-300">·</span>
+          <span>US · Fintech · Over $50K · Demo and Proposal call · Last 90 days</span>
+          <button type="button" class="hidden ml-1 btn-out items-center gap-1.5" style="padding:3px 10px;font-size:12.5px" data-sg-open><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span class="text-slate-400">6</span></button>
         </div>
-
         <div class="mt-6 flex items-end justify-between border-b border-slate-200">
           <div class="flex"><span class="sg-tab on" data-sg-tab="analyze">Analyze</span><span class="sg-tab" data-sg-tab="clients">Clients <span class="text-slate-400 font-normal">17</span></span><span class="sg-tab" data-sg-tab="calls">Calls <span class="text-slate-400 font-normal">42</span></span></div>
           <div class="hidden items-center gap-2 pb-2" data-sg-split><span class="text-[12px] text-slate-400">Split by</span><div class="sg-seg"><button type="button" class="on" data-sg-by="outcome">Outcome</button><button type="button" data-sg-by="rep">Rep</button><button type="button" data-sg-by="type">Meeting type</button></div></div>
@@ -302,6 +303,12 @@
         </div>
       </main>
     </div>
+    <div class="hidden absolute inset-0 bg-slate-900/10 z-20" data-sg-ov></div>
+    <aside class="hidden absolute top-0 right-0 bottom-0 w-[380px] bg-white border-l border-slate-200 z-30 flex-col" style="box-shadow:-16px 0 40px -12px rgba(15,23,42,.18)" data-sg-drawer>
+      <div class="px-6 pt-6 pb-4 border-b border-slate-100 flex items-center gap-3"><div class="flex-1"><div class="text-[15px] font-semibold text-slate-900">Filters</div><div class="text-[12px] text-slate-500 mt-0.5">17 clients · 42 calls match</div></div><button type="button" class="text-[12px] text-slate-400 hover:text-slate-700 mr-2">Clear</button><button type="button" aria-label="Close" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 text-[18px] leading-none" data-sg-close>×</button></div>
+      <div class="flex-1 overflow-y-auto px-6 py-5" data-sg-facets></div>
+      <div class="px-6 py-4 border-t border-slate-100 flex gap-2"><button type="button" class="btn-out flex-1" style="background:#0f172a;color:#fff;border-color:#0f172a" data-sg-close>Show 17 clients</button></div>
+    </aside>
   </div>
   <div class="mt-4 grid grid-cols-3 gap-6 text-[12px] text-slate-600 max-w-[1100px]">
     <div><div class="font-semibold text-slate-900 mb-0.5">Two kinds of filter</div>Which clients comes from the Context and the CRM: rep, region, vertical, ACV, stage. Which calls comes from each meeting: Neuma tags the meeting type.</div>
@@ -341,15 +348,31 @@
     $('[data-sg-clients]').innerHTML = CL.map(function(c){ return '<tr class="border-t border-slate-100"><td class="px-4 py-2.5 font-medium text-slate-900">' + c[0] + '</td><td class="text-slate-600">' + c[1] + '</td><td class="text-slate-600">' + c[2] + '</td><td class="text-slate-600">' + c[3] + '</td><td class="text-slate-600">' + c[4] + '</td><td class="' + (c[5] === 'Won' ? 'text-emerald-600' : c[5] === 'Lost' ? 'text-rose-600' : 'text-slate-500') + '">' + c[5] + '</td></tr>'; }).join('') + '<tr class="border-t border-slate-100"><td colspan="6" class="px-4 py-2.5 text-[12.5px] text-slate-400">8 more</td></tr>';
     var CA = [['Nov 12','Northwind · Demo 2','Daniel K.','Security doc promised again'],['Nov 11','Fabrikam · Proposal call','Sarah M.','Waiting on the price sheet'],['Nov 10','Trey Research · Proposal call','Daniel K.','Signed, monthly for 6 months'],['Nov 6','Contoso · Demo','Daniel K.','Sandbox asked for a second time'],['Nov 5','Litware · Proposal call','Sarah M.','Lost on annual-only terms']];
     $('[data-sg-calls]').innerHTML = CA.map(function(c, i){ return '<div class="flex items-center gap-4 px-4 py-3' + (i ? ' border-t border-slate-100' : '') + '"><span class="w-14 text-[12px] text-slate-400">' + c[0] + '</span><span class="flex-1 text-[13.5px] font-medium text-slate-900">' + c[1] + '</span><span class="text-[12.5px] text-slate-500 w-[260px]">' + c[3] + '</span><span class="text-[12px] text-slate-400 w-20 text-right">' + c[2] + '</span></div>'; }).join('') + '<div class="px-4 py-2.5 border-t border-slate-100 text-[12.5px] text-slate-400">37 more</div>';
+    var FAC = [['Which clients',[
+        ['Region','check',[['US',17,1],['UK',9],['ANZ',12]]],
+        ['Vertical','check',[['Fintech',17,1],['SaaS',21],['Retail',8],['Education',5]]],
+        ['ACV','radio',[['Any',0],['Under $25K',0],['$25K to $50K',0],['Over $50K',17,1]]],
+        ['Rep','check',[['Daniel K.',8],['Sarah M.',5],['Priya S.',4]]],
+        ['Stage','check',[['Open',6],['Won',6],['Lost',5]]]]],
+      ['Which calls',[
+        ['Meeting type','check',[['Discovery',31],['Demo',24,1],['Sales meeting',15],['Proposal call',18,1]]],
+        ['When','radio',[['Last 30 days',0],['Last 90 days',0,1],['This year',0]]]]]];
+    var fh = FAC.map(function(sec, si){ return '<div class="sg-fh">' + sec[0] + '</div>' + sec[1].map(function(f, fi){ return '<div class="sg-fg"><div class="sg-fl">' + f[0] + '</div>' + f[2].map(function(o){ return '<label class="sg-opt"><input type="' + (f[1] === 'radio' ? 'radio' : 'checkbox') + '" class="accent-brand-600" name="sg-' + si + '-' + fi + '-NAME"' + (o[2] ? ' checked' : '') + '><span>' + o[0] + '</span>' + (o[1] ? '<i>' + o[1] + '</i>' : '') + '</label>'; }).join('') + '</div>'; }).join('') + (si === 0 ? '<div class="sg-more">+ Owner, segment, CRM field…</div>' : '<div class="sg-more">+ Attendee, topic…</div>'); }).join('');
+    $$('[data-sg-facets]').forEach(function(box, k){ box.innerHTML = fh.replace(/NAME/g, k); });
+    var lay = 'rail';
+    function setLay(l){ lay = l; $$('[data-sg-lay]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-sg-lay') === l); }); $('[data-sg-rail]').classList.toggle('hidden', l !== 'rail'); $('[data-sg-open]').style.display = l === 'rail' ? 'none' : 'inline-flex'; drawer(l === 'drawer'); }
+    function drawer(on){ $('[data-sg-drawer]').classList.toggle('hidden', !on); $('[data-sg-drawer]').classList.toggle('flex', on); $('[data-sg-ov]').classList.toggle('hidden', !on); }
     var cmp = false;
     root.addEventListener('click', function(ev){
       var t;
       if ((t = ev.target.closest('[data-sg-tab]'))) { var k = t.getAttribute('data-sg-tab'); $$('[data-sg-tab]').forEach(function(x){ x.classList.toggle('on', x === t); }); $$('[data-sg-pane]').forEach(function(p){ p.classList.toggle('hidden', p.getAttribute('data-sg-pane') !== k); }); $('[data-sg-split]').classList.toggle('hidden', !(cmp && k === 'analyze')); $('[data-sg-split]').classList.toggle('flex', cmp && k === 'analyze'); return; }
       if (ev.target.closest('[data-sg-cmp]')) { cmp = !cmp; var b = $('[data-sg-cmp]'); b.querySelector('span').textContent = cmp ? 'Done comparing' : 'Compare'; $('[data-sg-plain]').classList.toggle('hidden', cmp); $('[data-sg-compare]').classList.toggle('hidden', !cmp); $('[data-sg-split]').classList.toggle('hidden', !cmp); $('[data-sg-split]').classList.toggle('flex', cmp); $$('[data-sg-tab]').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-sg-tab') === 'analyze'); }); $$('[data-sg-pane]').forEach(function(p){ p.classList.toggle('hidden', p.getAttribute('data-sg-pane') !== 'analyze'); }); render(); return; }
+      if ((t = ev.target.closest('[data-sg-lay]'))) { setLay(t.getAttribute('data-sg-lay')); return; }
+      if (ev.target.closest('[data-sg-open]')) { drawer(true); return; }
+      if (ev.target.closest('[data-sg-close]') || ev.target.closest('[data-sg-ov]')) { drawer(false); return; }
       if ((t = ev.target.closest('[data-sg-by]'))) { by = t.getAttribute('data-sg-by'); render(); return; }
-      if ((t = ev.target.closest('[data-sg-x]'))) { t.closest('.sg-chip').remove(); return; }
     });
-    render();
+    render(); setLay('rail');
   })();
   </script>
 </section>
