@@ -1,0 +1,258 @@
+
+<!-- ═════════════════════  SCREEN 4.4 · SEGMENT · A DYNAMIC SET OF SOURCES  ═════════════════════ -->
+<section id="segment" class="mb max-w-[1440px] mx-auto px-8 pt-12 pb-16" style="scroll-margin-top:96px">
+  <style>
+    #segment .sg-tab { font-size:14px; color:#64748b; padding:9px 2px; margin-right:24px; border-bottom:2px solid transparent; cursor:pointer; }
+    #segment .sg-tab.on { color:#0f172a; font-weight:600; border-color:#0f172a; }
+    #segment .sg-seg { display:inline-flex; border:1px solid #e2e8f0; border-radius:9px; padding:2px; background:#f8fafc; }
+    #segment .sg-seg button { font-size:12.5px; padding:4px 11px; border-radius:7px; color:#475569; }
+    #segment .sg-seg button.on { background:#fff; color:#0f172a; font-weight:600; box-shadow:0 1px 2px rgba(15,23,42,.08); }
+    #segment .sg-card { border:1px solid #e2e8f0; border-radius:12px; background:#fff; overflow:hidden; position:relative; }
+    #segment .sg-card::before { content:''; position:absolute; left:0; right:0; top:0; height:2px; background:linear-gradient(90deg,#FF7A4D,#F59DA6 50%,#C5A6E8); }
+    #segment .sg-h { padding:10px 16px; display:flex; align-items:center; gap:8px; border-bottom:1px solid #f1f5f9; background:linear-gradient(90deg,#fff6f1 0%,#fdf4f7 50%,#f8f4ff 100%); }
+    #segment .sg-t { font-size:13px; font-weight:600; color:#0f172a; }
+    #segment .sg-r { padding:11px 16px; border-top:1px solid #f1f5f9; display:flex; gap:12px; }
+    #segment .sg-r:first-child { border-top:0; }
+    #segment .sg-r:hover { background:#fafbfc; }
+    #segment .sg-rk { width:14px; flex-shrink:0; font-weight:600; font-size:13px; line-height:1.4; }
+    #segment .sg-rt { font-size:13.5px; font-weight:500; color:#0f172a; line-height:1.4; }
+    #segment .sg-rm { font-size:12px; color:#64748b; line-height:1.45; margin-top:2px; }
+    #segment .sg-src { font-size:11.5px; color:#94a3b8; margin-top:4px; }
+    #segment .sg-grid td, #segment .sg-grid th { padding:9px 12px; font-size:12.5px; text-align:center; }
+    #segment .sg-grid th { font-weight:500; color:#64748b; font-size:12px; }
+    #segment .sg-grid td:first-child, #segment .sg-grid th:first-child { text-align:left; }
+    #segment .sg-grid tr + tr td { border-top:1px solid #f1f5f9; }
+    #segment .sg-cell { display:inline-block; min-width:64px; padding:3px 8px; border-radius:6px; }
+    #segment .sg-cell small { color:#94a3b8; font-size:11px; margin-left:3px; }
+    #segment .sg-hi { outline:1.5px solid #fb923c; outline-offset:-1px; font-weight:600; }
+    #segment .sg-fh { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#94a3b8; font-weight:600; margin:18px 0 8px; display:flex; align-items:center; }
+    #segment .sg-nl { border:1px solid #e2e8f0; border-radius:10px; padding:8px 10px; background:#fff; }
+    #segment .sg-nl:focus-within { border-color:#a5b4fc; box-shadow:0 0 0 3px #eef2ff; }
+    #segment .sg-nl textarea { width:100%; resize:none; outline:none; font-size:13px; line-height:1.45; color:#0f172a; background:transparent; }
+    #segment .sg-nl textarea::placeholder { color:#94a3b8; }
+    #segment .sg-nlh { font-size:11.5px; color:#94a3b8; margin-top:4px; display:flex; align-items:center; gap:5px; }
+    #segment .sg-nlok { font-size:12px; color:#4f46e5; margin-top:6px; }
+    #segment .sg-af { display:flex; align-items:center; gap:8px; width:100%; padding:6px 10px; border:1px solid #e2e8f0; border-radius:8px; background:#fff; font-size:13px; color:#0f172a; text-align:left; }
+    #segment .sg-af:hover { border-color:#cbd5e1; }
+    #segment .sg-af .k { color:#64748b; flex-shrink:0; } #segment .sg-af .v { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:500; }
+    #segment .sg-af .x { color:#cbd5e1; padding:0 2px; } #segment .sg-af .x:hover { color:#475569; }
+    #segment .sg-fam { font-size:9.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; border-radius:4px; padding:1px 5px; flex-shrink:0; }
+    #segment .fam-n { color:#7c3aed; background:#f5f3ff; } #segment .fam-c { color:#0369a1; background:#f0f9ff; } #segment .fam-s { color:#475569; background:#f1f5f9; }
+    #segment .sg-addf { font-size:12.5px; color:#64748b; padding:5px 2px; } #segment .sg-addf:hover { color:#0f172a; }
+    #segment .sg-btn { font-size:12.5px; padding:5px 11px; border:1px solid #e2e8f0; border-radius:8px; background:#fff; color:#334155; white-space:nowrap; }
+    #segment .sg-btn:hover { border-color:#cbd5e1; color:#0f172a; }
+    #segment .sg-btn-p { background:#0f172a; border-color:#0f172a; color:#fff; } #segment .sg-btn-p:hover { color:#fff; background:#1e293b; }
+    #segment .sg-menu { position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:40; background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:4px; box-shadow:0 16px 40px -8px rgba(15,23,42,.2),0 2px 8px -2px rgba(15,23,42,.08); max-height:320px; overflow-y:auto; }
+    #segment .sg-opt { display:flex; align-items:center; gap:8px; padding:5px 8px; border-radius:6px; font-size:13px; color:#334155; cursor:pointer; }
+    #segment .sg-opt:hover { background:#f8fafc; } #segment .sg-opt span { flex:1; } #segment .sg-opt i { font-style:normal; font-size:11.5px; color:#94a3b8; }
+    #segment .sg-mi { display:flex; width:100%; align-items:center; gap:8px; padding:6px 8px; border-radius:6px; font-size:13px; color:#334155; text-align:left; }
+    #segment .sg-mi:hover { background:#f8fafc; } #segment .sg-mi i { font-style:normal; margin-left:auto; font-size:11.5px; color:#94a3b8; }
+    #segment .sg-mh { font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:#94a3b8; font-weight:600; padding:6px 8px 3px; }
+    #segment .sg-group { border:1px solid #e2e8f0; border-radius:10px; padding:10px; background:#fafbfc; }
+    #segment .sg-conj { display:flex; padding:3px 0 3px 12px; }
+    #segment .sg-gconj { display:flex; justify-content:center; padding:6px 0; }
+    #segment .sg-op { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:#4f46e5; background:#eef2ff; border-radius:6px; padding:2px 8px; }
+    #segment .sg-op:hover { background:#e0e7ff; }
+    #segment .sg-gop { color:#9a3412; background:#fff1ec; } #segment .sg-gop:hover { background:#ffe4d6; }
+    #segment .sg-ctx { font-size:10px; font-weight:600; color:#475569; background:#eef2f7; border-radius:4px; padding:1px 5px; margin-left:2px; vertical-align:1px; }
+    #segment .sg-hand { display:flex; align-items:center; gap:8px; padding:6px 2px; font-size:12.5px; color:#334155; }
+    #segment .sg-hand .x { margin-left:auto; color:#cbd5e1; cursor:pointer; } #segment .sg-hand .x:hover { color:#475569; }
+    #segment .sg-kind { width:22px; height:22px; border-radius:6px; background:#f1f5f9; color:#475569; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    #segment .sg-tag { font-size:10.5px; color:#475569; background:#f1f5f9; border-radius:4px; padding:1px 6px; }
+    #segment .sg-srow:hover .sg-ex { opacity:1; } #segment .sg-ex { opacity:0; transition:opacity .12s; }
+  </style>
+  <div class="flex items-end justify-between mb-4 gap-8">
+    <div class="shrink-0"><div class="eyebrow">Screen 4.4</div><h2 class="text-[22px] font-semibold tracking-tight mt-1">Segment · A dynamic set of sources</h2></div>
+    <div class="text-sm text-slate-500 max-w-[860px] text-right">A segment is a set of sources: meetings, emails, Slack threads and docs. Filters decide which are in: Neuma (In Context, Tag), CRM fields from the linked account or deal, and source fields. Add or exclude sources by hand. Group filters with And or Or. Neuma then finds the patterns, issues, actions and decisions across them. Compare splits the result by any field. Save as Roll up keeps it live.</div>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-card relative" data-sg-frame>
+    <div class="flex min-h-[1000px]">
+      <aside class="w-[240px] border-r border-slate-200 bg-slate-50/50 px-4 pt-8 pb-6 flex flex-col shrink-0">
+        <div class="flex items-center gap-2 mb-8 px-2"><svg width="28" height="28" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#ru-g)" fill-rule="evenodd"/></svg><div class="nm-wordmark text-[18px]">neuma</div></div>
+        <nav class="flex flex-col gap-0.5"><a class="nav-link active">Contexts</a><a class="nav-link" href="people.html">People</a><a class="nav-link" href="agents.html">Jobs</a><a class="nav-link">Settings</a></nav>
+      </aside>
+      <main class="flex-1 min-w-0 px-12 pt-8 pb-14">
+        <a href="contexts.html#contexts" class="inline-flex items-center gap-1 text-[13px] text-slate-500 hover:text-slate-900"><svg style="margin-left:-3px" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Contexts</a>
+        <div class="mt-3 flex items-center gap-3">
+          <input class="flex-1 min-w-0 text-[24px] font-semibold tracking-tight text-slate-900 bg-transparent outline-none" value="Fintech deals and client onboardings">
+          <button type="button" class="btn-out inline-flex items-center gap-1.5" data-sg-cmp><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 8l-3 4 3 4M19 8l3 4-3 4"/></svg><span>Compare</span></button>
+          <button type="button" class="btn-out inline-flex items-center gap-1.5" style="background:#0f172a;color:#fff;border-color:#0f172a">Save as Roll up</button>
+        </div>
+        <div class="mt-2 flex items-center gap-2 text-[13px] text-slate-500 flex-wrap">
+          <span><span class="font-semibold text-slate-900">58 sources</span> from <span class="font-semibold text-slate-900">23 accounts</span></span><span class="text-slate-300">·</span>
+          <span>46 meetings, 10 emails, 2 Slack threads</span><span class="text-slate-300">·</span><span data-sg-handsum></span>
+          <button type="button" class="ml-1 btn-out inline-flex items-center gap-1.5" style="padding:3px 10px;font-size:12.5px" data-sg-open><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span class="text-slate-400" data-sg-n></span></button>
+        </div>
+
+        <div class="mt-6 flex items-end justify-between border-b border-slate-200">
+          <div class="flex"><span class="sg-tab on" data-sg-tab="analyze">Analyze</span><span class="sg-tab" data-sg-tab="src">Sources <span class="text-slate-400 font-normal">58</span></span></div>
+          <div class="items-center gap-2 pb-2" style="display:none" data-sg-split><span class="text-[12px] text-slate-400">Split by</span><div class="sg-seg" data-sg-splits></div></div>
+        </div>
+
+        <div data-sg-pane="analyze" class="mt-6">
+          <div data-sg-plain class="grid grid-cols-[1fr_360px] gap-6 items-start">
+            <div class="space-y-5 min-w-0">
+              <div class="sg-card"><div class="sg-h"><span class="sg-t">Top issues</span><span class="text-[11px] font-semibold nm-rank-text">ranked by Neuma</span><a class="ml-auto text-[12px] text-brand-600 font-medium cursor-pointer">All 16 →</a></div>
+                <div class="sg-r"><span class="sg-rk nm-rank-text">1</span><div><div class="sg-rt">Northwind’s security doc is 6 days late</div><div class="sg-rm">Promised Oct 28. Their CISO won’t book the proposal call without it.</div><div class="sg-src">Northwind · Demo · Daniel K.</div></div></div>
+                <div class="sg-r"><span class="sg-rk nm-rank-text">2</span><div><div class="sg-rt">Acme Corp’s onboarding is blocked on SSO</div><div class="sg-rm">Their IT team won’t roll out to 40 users without it. Go-live was Nov 15.</div><div class="sg-src">Acme Corp · Onboarding · in Client onboarding · Tom H.</div></div></div>
+                <div class="sg-r"><span class="sg-rk nm-rank-text">3</span><div><div class="sg-rt">Three proposals wait on one price sheet</div><div class="sg-rm">Fabrikam, Tailspin and Litware were told it would follow the demo.</div><div class="sg-src">3 accounts · Proposal call · Sarah M.</div></div></div>
+              </div>
+              <div class="sg-card"><div class="sg-h"><span class="sg-t">Objections</span><span class="text-[11px] font-semibold nm-rank-text">from 42 sales calls</span><span class="ml-auto text-[11.5px] text-slate-400">Shown because sources are tagged Demo or Proposal call</span></div>
+                <div class="sg-r"><span class="sg-rk nm-rank-text">1</span><div><div class="sg-rt">“Where is our data stored, and for how long?”</div><div class="sg-rm">11 of 17 deals. Won deals had the security doc ready before the call.</div></div></div>
+                <div class="sg-r"><span class="sg-rk nm-rank-text">2</span><div><div class="sg-rt">“We already pay for Gong.”</div><div class="sg-rm">9 of 17. Won deals positioned Neuma beside Gong, not instead of it.</div></div></div>
+                <div class="sg-r"><span class="sg-rk nm-rank-text">3</span><div><div class="sg-rt">“Can we pay monthly?”</div><div class="sg-rm">6 of 17. Answered three different ways by three reps.</div></div></div>
+              </div>
+            </div>
+            <div class="space-y-5">
+              <div class="sg-card"><div class="sg-h"><span class="sg-t">Patterns</span><span class="text-[11px] font-semibold nm-rank-text">across 58 sources</span></div>
+                <div class="sg-r"><div><div class="sg-rt">Promises made in demos come back in onboarding</div><div class="sg-rm">Custom reporting was promised in 5 demos. 6 of 9 onboarding calls now ask for it.</div></div></div>
+                <div class="sg-r"><div><div class="sg-rt">Data retention is the first security question</div><div class="sg-rm">14 of 23 accounts. It comes up in demos and again in onboarding.</div></div></div>
+                <div class="sg-r"><div><div class="sg-rt">Onboarding stalls waiting on SSO</div><div class="sg-rm">5 of 6 onboarding clients. 3 of them were told SSO was ready.</div></div></div>
+                <div class="sg-r"><div><div class="sg-rt">Gong comes up right after pricing</div><div class="sg-rm">9 of 17 deals. In 7 within 2 minutes of the price slide.</div></div></div>
+              </div>
+              <div class="sg-card"><div class="sg-h"><span class="sg-t">Latest decisions</span></div>
+                <div class="sg-r"><div><div class="sg-rt">Acme onboarding starts without SSO</div><div class="sg-rm">Nov 10 · Onboarding · Tom H.</div></div></div>
+                <div class="sg-r"><div><div class="sg-rt">Tailspin can pay monthly for 6 months</div><div class="sg-rm">Oct 24 · Proposal call · Sarah M.</div></div></div>
+                <div class="sg-r"><div><div class="sg-rt">Fabrikam is quoted annual only</div><div class="sg-rm">Oct 30 · Proposal call · Sarah M.</div></div></div>
+              </div>
+            </div>
+          </div>
+          <div data-sg-compare class="hidden">
+            <div class="rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3 text-[13px] text-slate-800 flex gap-2.5"><span class="w-4 h-4 mt-0.5 rounded shrink-0" style="background:linear-gradient(135deg,#FF7A4D,#C5A6E8)"></span><span data-sg-insight></span></div>
+            <div class="sg-card mt-4"><div class="sg-h"><span class="sg-t" data-sg-ctitle></span><span class="text-[11px] font-semibold nm-rank-text">share of accounts where it came up</span><span class="ml-auto text-[11.5px] text-slate-500">Biggest gap is outlined</span></div>
+              <table class="w-full sg-grid"><thead data-sg-head></thead><tbody data-sg-body></tbody></table></div>
+          </div>
+        </div>
+        <div data-sg-pane="src" class="hidden mt-6"><div class="rounded-xl border border-slate-200 overflow-hidden" data-sg-srcs></div></div>
+      </main>
+    </div>
+    <div class="hidden absolute inset-0 bg-slate-900/10 z-20" data-sg-ov></div>
+    <aside class="absolute top-0 right-0 bottom-0 w-[400px] bg-white border-l border-slate-200 z-30 flex-col" style="display:none;box-shadow:-16px 0 40px -12px rgba(15,23,42,.18)" data-sg-drawer>
+      <div class="px-6 pt-6 pb-4 border-b border-slate-100 flex items-center gap-3"><div class="flex-1"><div class="text-[15px] font-semibold text-slate-900">Segment</div><div class="text-[12px] text-slate-500 mt-0.5">58 sources from 23 accounts</div></div><button type="button" class="text-[12px] text-slate-400 hover:text-slate-700 mr-2">Clear</button><button type="button" aria-label="Close" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 text-[18px] leading-none" data-sg-close>×</button></div>
+      <div class="flex-1 overflow-y-auto px-6 py-5" data-sg-facets></div>
+      <div class="px-6 py-4 border-t border-slate-100"><button type="button" class="btn-out w-full" style="background:#0f172a;color:#fff;border-color:#0f172a" data-sg-close>Show 58 sources</button></div>
+    </aside>
+  </div>
+  <div class="mt-4 grid grid-cols-3 gap-6 text-[12px] text-slate-600 max-w-[1100px]">
+    <div><div class="font-semibold text-slate-900 mb-0.5">Sources are the unit</div>Every filter answers one question: is this meeting, email, Slack thread or doc in? Prospect or client is a CRM field, not a separate type.</div>
+    <div><div class="font-semibold text-slate-900 mb-0.5">Three kinds of filter, plus by hand</div><span class="sg-fam fam-n">Neuma</span> In Context, Tag. <span class="sg-fam fam-c">CRM</span> fields of the linked account or deal. <span class="sg-fam fam-s">Source</span> kind, date, who was there. Sources added or excluded by hand stay that way.</div>
+    <div><div class="font-semibold text-slate-900 mb-0.5">Save as Roll up</div>Keeps the filters and the hand picks. New sources that match join on their own.</div>
+  </div>
+
+  <script>
+  (function(){
+    var root = document.getElementById('segment'); if (!root) return;
+    function $(q){ return root.querySelector(q); } function $$(q){ return [].slice.call(root.querySelectorAll(q)); }
+    function e(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+    // Filter fields. fam: n = Neuma, c = CRM, s = Source. Options: [label, count, isContext]
+    var F = [
+      ['n','In Context','c',[['Client onboarding',9,1],['Sales demos',23,1],['Sales discoveries',31,1],['Top 10 accounts',10,1],['CS huddle',11,1]]],
+      ['n','Tag','c',[['Discovery',31],['Demo',24],['Sales meeting',15],['Proposal call',18],['QBR',18],['Check-in',52],['Escalation',26],['Onboarding',9]]],
+      ['c','Account type','c',[['Prospect',81],['Client',64]]],
+      ['c','Region','c',[['US',61],['UK',38],['ANZ',46]]],
+      ['c','Vertical','c',[['Fintech',29],['SaaS',52],['Retail',21],['Education',11]]],
+      ['c','ACV','r',[['Any'],['Under $25K'],['$25K to $50K'],['Over $50K',34]]],
+      ['c','Owner','c',[['Daniel K.',22],['Sarah M.',31],['Priya S.',14],['Tom H.',18]]],
+      ['c','Deal outcome','c',[['Open',40],['Won',21],['Lost',20]]],
+      ['c','Renews','r',[['Any time'],['Jan to Mar',14],['Apr to Jun',11]]],
+      ['s','Kind','c',[['Meeting',412],['Email',96],['Slack thread',88],['Doc',31]]],
+      ['s','When','r',[['Last 30 days'],['Last 90 days'],['This year']]]
+    ];
+    var FAM = { n:['Neuma','fam-n'], c:['CRM','fam-c'], s:['Source','fam-s'] };
+    var G = { gop:'or', groups:[
+      { op:'and', rows:[{f:2,v:[0]},{f:3,v:[0]},{f:4,v:[0]},{f:5,v:[3]},{f:1,v:[1,3]}] },
+      { op:'and', rows:[{f:0,v:[0]},{f:2,v:[1]}] } ] };
+    var ALL = [{f:10,v:[1]}];
+    var HAND = { add:[['Globex · QBR','Nov 12'],['Acme Corp · email: custom reports date','Nov 6'],['#cs-escalations · SSO thread','Nov 9']], ex:[['Litware · internal prep call','Nov 4']] };
+    var open = null, nlDone = false, nlText = '', cmp = false, tab = 'analyze', by = 'Tag';
+    function valsH(f, v){ return v.length ? v.map(function(i){ var o = f[3][i]; return e(o[0]) + (o[2] ? ' <b class="sg-ctx">Context</b>' : ''); }).join(', ') : 'Any'; }
+    function nrows(){ return G.groups.reduce(function(n, g){ return n + g.rows.length; }, 0) + ALL.length; }
+    function addMenu(target){
+      return ['n','c','s'].map(function(fm){ return '<div class="sg-mh">' + FAM[fm][0] + '</div>' + F.map(function(f, fi){ return f[0] !== fm ? '' : '<button type="button" class="sg-mi" data-sg-addf="' + fi + '" data-sg-to="' + target + '">' + f[1] + '</button>'; }).join(''); }).join('')
+        + '<div class="sg-mh">More</div><div class="sg-mi text-slate-500">Any CRM field, attendee, channel…</div>';
+    }
+    function row(r, key, conj){
+      var f = F[r.f];
+      return (conj ? '<div class="sg-conj"><button type="button" class="sg-op" data-sg-op="' + conj + '">' + (conj === 'all' ? 'and' : G.groups[+conj].op) + '</button></div>' : '')
+        + '<div class="relative"><button type="button" class="sg-af" data-sg-open-menu="' + key + '"><span class="sg-fam ' + FAM[f[0]][1] + '">' + FAM[f[0]][0] + '</span><span class="k">' + f[1] + '</span><span class="v">' + valsH(f, r.v) + '</span><span class="x" data-sg-rm="' + key + '">×</span></button>'
+        + '<div class="sg-menu' + (open === key ? '' : ' hidden') + '">' + f[3].map(function(o, oi){ return '<label class="sg-opt"><input type="' + (f[2] === 'r' ? 'radio' : 'checkbox') + '" class="accent-brand-600" name="sg-' + key + '-NAME" data-sg-val="' + key + '|' + oi + '"' + (r.v.indexOf(oi) > -1 ? ' checked' : '') + '><span>' + e(o[0]) + (o[2] ? ' <b class="sg-ctx">Context</b>' : '') + '</span>' + (o[1] ? '<i>' + o[1] + '</i>' : '') + '</label>'; }).join('') + '</div></div>';
+    }
+    function facets(){
+      var h = '<div class="sg-nl"><textarea rows="2" data-sg-nl placeholder="Describe the sources. US fintech demos and proposals over $50K, plus onboarding calls">' + e(nlText) + '</textarea><div class="sg-nlh"><span class="w-3 h-3 rounded-[3px]" style="background:linear-gradient(135deg,#FF7A4D,#C5A6E8)"></span>Neuma sets the filters. Press Enter.</div></div>'
+        + (nlDone ? '<div class="sg-nlok">Set from your description. Edit any filter below.</div>' : '');
+      h += '<div class="sg-fh">Filters<span class="ml-1.5 normal-case tracking-normal font-medium text-slate-400">' + nrows() + '</span></div>'
+        + '<div class="flex items-center gap-2"><div class="relative"><button type="button" class="sg-btn sg-btn-p" data-sg-open-menu="addtop">+ Add filter</button><div class="sg-menu' + (open === 'addtop' ? '' : ' hidden') + '" style="width:240px;right:auto">' + addMenu('last') + '</div></div><button type="button" class="sg-btn" data-sg-addgroup>+ Add group</button></div>';
+      h += '<div class="mt-3">' + G.groups.map(function(g, gi){
+        return (gi ? '<div class="sg-gconj"><button type="button" class="sg-op sg-gop" data-sg-gop>' + G.gop + '</button></div>' : '')
+          + '<div class="sg-group"><div class="flex items-center mb-2"><span class="text-[11.5px] font-semibold text-slate-500">Group ' + (gi + 1) + '</span><span class="text-[11.5px] text-slate-400 ml-1.5">· match ' + (g.op === 'and' ? 'all' : 'any') + '</span>' + (G.groups.length > 1 ? '<button type="button" class="ml-auto text-[11.5px] text-slate-400 hover:text-slate-700" data-sg-rmg="' + gi + '">Remove</button>' : '') + '</div>'
+          + (g.rows.map(function(r, ri){ return row(r, gi + '.' + ri, ri ? String(gi) : null); }).join('') || '<div class="text-[12px] text-slate-400 py-1">No filters yet</div>')
+          + '<div class="relative mt-1.5"><button type="button" class="sg-addf" data-sg-open-menu="addg' + gi + '">+ Filter</button><div class="sg-menu' + (open === 'addg' + gi ? '' : ' hidden') + '">' + addMenu(gi) + '</div></div></div>';
+      }).join('') + '</div>';
+      h += '<div class="sg-gconj"><span class="sg-op">and</span></div><div class="sg-group"><div class="text-[11.5px] font-semibold text-slate-500 mb-2">Applies to every group</div>' + ALL.map(function(r, ri){ return row(r, 'a.' + ri, ri ? 'all' : null); }).join('') + '</div>';
+      h += '<div class="sg-fh">By hand<span class="ml-1.5 normal-case tracking-normal font-medium text-slate-400">stays when filters change</span></div>'
+        + '<div class="text-[12px] text-slate-500 mb-1">Added · ' + HAND.add.length + '</div>' + HAND.add.map(function(s, i){ return '<div class="sg-hand"><span class="text-emerald-600">+</span><span class="flex-1">' + e(s[0]) + '</span><span class="text-[11.5px] text-slate-400">' + s[1] + '</span><span class="x" data-sg-hx="add-' + i + '">×</span></div>'; }).join('')
+        + '<div class="text-[12px] text-slate-500 mt-2 mb-1">Excluded · ' + HAND.ex.length + '</div>' + HAND.ex.map(function(s, i){ return '<div class="sg-hand"><span class="text-rose-500">−</span><span class="flex-1 line-through text-slate-400">' + e(s[0]) + '</span><span class="text-[11.5px] text-slate-400">' + s[1] + '</span><span class="x" data-sg-hx="ex-' + i + '">×</span></div>'; }).join('')
+        + '<button type="button" class="sg-btn mt-2">+ Add sources</button>';
+      $$('[data-sg-facets]').forEach(function(box, k){ box.innerHTML = h.replace(/NAME/g, k); });
+      $('[data-sg-n]').textContent = nrows();
+      $('[data-sg-handsum]').textContent = HAND.add.length + ' added by hand, ' + HAND.ex.length + ' excluded';
+    }
+    function getRow(key){ var p = key.split('.'); return p[0] === 'a' ? [ALL, +p[1]] : [G.groups[+p[0]].rows, +p[1]]; }
+    var SPLIT = {
+      'Tag': { cols:[['Demo',24],['Proposal call',18],['Onboarding',9]], insight:'<b>Custom reporting comes back in onboarding.</b> 6 of 9 onboarding calls ask for it, after 5 demos promised it. Stop promising it in demos until it has a date.',
+        rows:[['Data retention is the first security question',[11,3,4]],['Gong comes up right after pricing',[4,9,0]],['Asked for custom reporting',[5,2,6]],['SSO blocks progress',[2,3,5]]] },
+      'Deal outcome': { cols:[['Won',6],['Lost',5],['Open',6]], insight:'<b>Lost deals all hit data retention first.</b> Won deals had the security doc ready before the demo.',
+        rows:[['Data retention is the first security question',[3,5,3]],['Gong comes up right after pricing',[2,4,3]],['Saw their own data in the first 15 minutes',[5,1,2]],['Asked for custom reporting',[2,2,1]]] },
+      'Owner': { cols:[['Daniel K.',8],['Sarah M.',9],['Tom H.',6]], insight:'<b>Tom’s onboardings hit SSO most.</b> 5 of 6 of his clients raised it. 3 were told it was ready in the sales process.',
+        rows:[['Data retention is the first security question',[5,6,3]],['Asked for custom reporting',[2,4,4]],['SSO blocks progress',[1,2,5]],['Gong comes up right after pricing',[3,6,0]]] },
+      'Account type': { cols:[['Prospect',17],['Client',6]], insight:'<b>What prospects ask, clients ask again.</b> Data retention and custom reporting top both lists.',
+        rows:[['Data retention is the first security question',[11,3]],['Asked for custom reporting',[5,6]],['SSO blocks progress',[3,5]],['Gong comes up right after pricing',[9,0]]] }
+    };
+    function render(){
+      $('[data-sg-plain]').classList.toggle('hidden', cmp); $('[data-sg-compare]').classList.toggle('hidden', !cmp);
+      $('[data-sg-cmp] span').textContent = cmp ? 'Done comparing' : 'Compare';
+      $('[data-sg-split]').style.display = cmp && tab === 'analyze' ? 'flex' : 'none';
+      $$('[data-sg-tab]').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-sg-tab') === tab); });
+      $$('[data-sg-pane]').forEach(function(p){ p.classList.toggle('hidden', p.getAttribute('data-sg-pane') !== tab); });
+      $('[data-sg-splits]').innerHTML = Object.keys(SPLIT).map(function(k){ return '<button type="button" class="' + (k === by ? 'on' : '') + '" data-sg-by="' + k + '">' + k + '</button>'; }).join('');
+      var s = SPLIT[by];
+      $('[data-sg-ctitle]').textContent = 'Patterns by ' + by.toLowerCase(); $('[data-sg-insight]').innerHTML = s.insight;
+      $('[data-sg-head]').innerHTML = '<tr><th>Pattern</th>' + s.cols.map(function(c){ return '<th>' + c[0] + ' <span class="text-slate-400">' + c[1] + '</span></th>'; }).join('') + '</tr>';
+      $('[data-sg-body]').innerHTML = s.rows.map(function(r){ var ps = r[1].map(function(v, i){ return v / s.cols[i][1]; }), mx = Math.max.apply(null, ps), gap = mx - Math.min.apply(null, ps);
+        return '<tr><td class="text-slate-900">' + e(r[0]) + '</td>' + r[1].map(function(v, i){ var p = ps[i]; return '<td><span class="sg-cell' + (gap >= .5 && p === mx ? ' sg-hi' : '') + '" style="background:' + (p >= .75 ? '#ffb59c' : p >= .5 ? '#ffd2c2' : p >= .25 ? '#ffe9e1' : '#fafafa') + '">' + Math.round(p * 100) + '%<small>' + v + ' of ' + s.cols[i][1] + '</small></span></td>'; }).join('') + '</tr>'; }).join('');
+    }
+    var KIND = { m:'<path d="M15 10l5-3v10l-5-3z"/><rect x="3" y="6" width="12" height="12" rx="2"/>', e:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>', s:'<path d="M14 3v6M10 15v6M3 10h6M15 14h6"/><rect x="9" y="9" width="6" height="6" rx="1"/>' };
+    var SRC = [['m','Nov 12','Northwind · Demo 2','Northwind','Demo','Daniel K.',''],['m','Nov 12','Globex · QBR','Globex','QBR','Tom H.','add'],['m','Nov 11','Fabrikam · Proposal call','Fabrikam','Proposal call','Sarah M.',''],['m','Nov 10','Acme Corp · Onboarding week 2','Acme Corp','Onboarding','Tom H.',''],['s','Nov 9','#cs-escalations · SSO thread','Acme Corp','Escalation','Tom H.','add'],['e','Nov 6','Acme Corp · Custom reports date','Acme Corp','Check-in','Sarah M.','add'],['m','Nov 4','Litware · internal prep call','Litware','Proposal call','Sarah M.','ex']];
+    function sources(){
+      $('[data-sg-srcs]').innerHTML = '<div class="flex items-center gap-3 px-4 py-2.5 bg-slate-50 text-[12px] text-slate-500"><span class="flex-1">58 sources · newest first</span><button type="button" class="sg-btn" style="padding:3px 10px">+ Add sources</button></div>'
+        + SRC.map(function(s){ var ex = s[6] === 'ex'; return '<div class="sg-srow flex items-center gap-3 px-4 py-3 border-t border-slate-100' + (ex ? ' bg-slate-50/60' : '') + '"><span class="sg-kind"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + KIND[s[0]] + '</svg></span><span class="w-12 text-[12px] text-slate-400">' + s[1] + '</span>'
+          + '<span class="flex-1 min-w-0 text-[13.5px] font-medium ' + (ex ? 'text-slate-400 line-through' : 'text-slate-900') + '">' + e(s[2]) + '</span><span class="sg-tag">' + s[4] + '</span><span class="text-[12px] text-slate-400 w-20">' + s[5] + '</span>'
+          + (s[6] === 'add' ? '<span class="text-[11.5px] text-emerald-600 w-24 text-right">Added by hand</span>' : ex ? '<span class="text-[11.5px] text-rose-500 w-24 text-right">Excluded · <a class="underline cursor-pointer">Undo</a></span>' : '<button type="button" class="sg-ex text-[11.5px] text-slate-400 hover:text-slate-700 w-24 text-right">Exclude</button>') + '</div>'; }).join('')
+        + '<div class="px-4 py-2.5 border-t border-slate-100 text-[12.5px] text-slate-400">51 more</div>';
+    }
+    function drawer(on){ $('[data-sg-drawer]').style.display = on ? 'flex' : 'none'; $('[data-sg-ov]').classList.toggle('hidden', !on); }
+    root.addEventListener('click', function(ev){
+      var t;
+      if ((t = ev.target.closest('[data-sg-tab]'))) { tab = t.getAttribute('data-sg-tab'); render(); return; }
+      if (ev.target.closest('[data-sg-cmp]')) { cmp = !cmp; tab = 'analyze'; render(); return; }
+      if ((t = ev.target.closest('[data-sg-by]'))) { by = t.getAttribute('data-sg-by'); render(); return; }
+      if (ev.target.closest('[data-sg-open]')) { drawer(true); return; }
+      if (ev.target.closest('[data-sg-close]') || ev.target.closest('[data-sg-ov]')) { drawer(false); return; }
+      if ((t = ev.target.closest('[data-sg-rm]'))) { var a = getRow(t.getAttribute('data-sg-rm')); a[0].splice(a[1], 1); open = null; facets(); return; }
+      if ((t = ev.target.closest('[data-sg-rmg]'))) { G.groups.splice(+t.getAttribute('data-sg-rmg'), 1); open = null; facets(); return; }
+      if ((t = ev.target.closest('[data-sg-hx]'))) { var h = t.getAttribute('data-sg-hx').split('-'); HAND[h[0]].splice(+h[1], 1); facets(); return; }
+      if ((t = ev.target.closest('[data-sg-addf]'))) { var to = t.getAttribute('data-sg-to'); if (!G.groups.length) G.groups.push({ op:'and', rows:[] }); var gi = to === 'last' ? G.groups.length - 1 : +to; G.groups[gi].rows.push({ f: +t.getAttribute('data-sg-addf'), v: [] }); open = gi + '.' + (G.groups[gi].rows.length - 1); facets(); return; }
+      if (ev.target.closest('[data-sg-addgroup]')) { G.groups.push({ op:'and', rows:[] }); open = 'addg' + (G.groups.length - 1); facets(); return; }
+      if ((t = ev.target.closest('[data-sg-op]'))) { var k = t.getAttribute('data-sg-op'); if (k !== 'all') { var g = G.groups[+k]; g.op = g.op === 'and' ? 'or' : 'and'; facets(); } return; }
+      if (ev.target.closest('[data-sg-gop]')) { G.gop = G.gop === 'and' ? 'or' : 'and'; facets(); return; }
+      if ((t = ev.target.closest('[data-sg-open-menu]'))) { var mk = t.getAttribute('data-sg-open-menu'); open = open === mk ? null : mk; facets(); return; }
+      if (open && !ev.target.closest('.sg-menu')) { open = null; facets(); }
+    });
+    root.addEventListener('change', function(ev){ var t = ev.target.closest('[data-sg-val]'); if (!t) return; var m = t.getAttribute('data-sg-val').split('|'), a = getRow(m[0]), r = a[0][a[1]], oi = +m[1], f = F[r.f];
+      if (f[2] === 'r') r.v = [oi]; else { var k = r.v.indexOf(oi); if (t.checked && k < 0) r.v.push(oi); if (!t.checked && k > -1) r.v.splice(k, 1); r.v.sort(); } facets(); });
+    root.addEventListener('keydown', function(ev){ var t = ev.target.closest('[data-sg-nl]'); if (!t || ev.key !== 'Enter') return; ev.preventDefault(); if (!t.value.trim()) return; nlDone = true; nlText = t.value; open = null; facets(); });
+    facets(); render(); sources(); drawer(true);
+  })();
+  </script>
+</section>

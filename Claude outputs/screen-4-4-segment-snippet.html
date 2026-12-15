@@ -1,9 +1,7 @@
 
-<!-- ═════════════════════  SCREEN 4.4 · SEGMENT · ANALYZE ANY SET OF CONTEXTS  ═════════════════════ -->
+<!-- ═════════════════════  SCREEN 4.4 · SEGMENT · A DYNAMIC SET OF SOURCES  ═════════════════════ -->
 <section id="segment" class="mb max-w-[1440px] mx-auto px-8 pt-12 pb-16" style="scroll-margin-top:96px">
   <style>
-    #segment .ru-sw-chip { font-size:12.5px; padding:4px 11px; border-radius:99px; border:1px solid #e2e8f0; background:#fff; color:#334155; }
-    #segment .ru-sw-chip.on { background:#0f172a; border-color:#0f172a; color:#fff; }
     #segment .sg-tab { font-size:14px; color:#64748b; padding:9px 2px; margin-right:24px; border-bottom:2px solid transparent; cursor:pointer; }
     #segment .sg-tab.on { color:#0f172a; font-weight:600; border-color:#0f172a; }
     #segment .sg-seg { display:inline-flex; border:1px solid #e2e8f0; border-radius:9px; padding:2px; background:#f8fafc; }
@@ -27,107 +25,119 @@
     #segment .sg-cell { display:inline-block; min-width:64px; padding:3px 8px; border-radius:6px; }
     #segment .sg-cell small { color:#94a3b8; font-size:11px; margin-left:3px; }
     #segment .sg-hi { outline:1.5px solid #fb923c; outline-offset:-1px; font-weight:600; }
-    #segment .sg-fh { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#94a3b8; font-weight:600; margin:18px 0 8px; }
-    #segment .sg-fh:first-child { margin-top:0; }
-    #segment .sg-fg { padding:10px 0; border-top:1px solid #f1f5f9; }
-    #segment .sg-fl { font-size:12.5px; font-weight:600; color:#0f172a; margin-bottom:4px; }
-    #segment .sg-opt { display:flex; align-items:center; gap:8px; padding:3px 0; font-size:13px; color:#334155; cursor:pointer; }
-    #segment .sg-opt span { flex:1; } #segment .sg-opt i { font-style:normal; font-size:11.5px; color:#94a3b8; }
-    #segment .sg-more { font-size:12px; color:#64748b; padding:6px 0 2px; }
+    #segment .sg-fh { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#94a3b8; font-weight:600; margin:18px 0 8px; display:flex; align-items:center; }
     #segment .sg-nl { border:1px solid #e2e8f0; border-radius:10px; padding:8px 10px; background:#fff; }
     #segment .sg-nl:focus-within { border-color:#a5b4fc; box-shadow:0 0 0 3px #eef2ff; }
     #segment .sg-nl textarea { width:100%; resize:none; outline:none; font-size:13px; line-height:1.45; color:#0f172a; background:transparent; }
     #segment .sg-nl textarea::placeholder { color:#94a3b8; }
     #segment .sg-nlh { font-size:11.5px; color:#94a3b8; margin-top:4px; display:flex; align-items:center; gap:5px; }
     #segment .sg-nlok { font-size:12px; color:#4f46e5; margin-top:6px; }
-    #segment .sg-dd, #segment .sg-af { display:flex; align-items:center; gap:8px; width:100%; padding:6px 10px; border:1px solid #e2e8f0; border-radius:8px; background:#fff; font-size:13px; color:#0f172a; text-align:left; }
-    #segment .sg-dd:hover, #segment .sg-af:hover { border-color:#cbd5e1; }
-    #segment .sg-dd i { font-style:normal; font-size:11.5px; color:#94a3b8; margin-left:auto; }
+    #segment .sg-af { display:flex; align-items:center; gap:8px; width:100%; padding:6px 10px; border:1px solid #e2e8f0; border-radius:8px; background:#fff; font-size:13px; color:#0f172a; text-align:left; }
+    #segment .sg-af:hover { border-color:#cbd5e1; }
     #segment .sg-af .k { color:#64748b; flex-shrink:0; } #segment .sg-af .v { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:500; }
     #segment .sg-af .x { color:#cbd5e1; padding:0 2px; } #segment .sg-af .x:hover { color:#475569; }
-    #segment .sg-addf { font-size:12.5px; color:#64748b; padding:5px 2px; }
-    #segment .sg-addf:hover { color:#0f172a; }
-    #segment .sg-menu { position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:40; background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:4px; box-shadow:0 16px 40px -8px rgba(15,23,42,.2),0 2px 8px -2px rgba(15,23,42,.08); max-height:300px; overflow-y:auto; }
-    #segment .sg-menu .sg-opt { padding:5px 8px; border-radius:6px; } #segment .sg-menu .sg-opt:hover { background:#f8fafc; }
-    #segment .sg-mi { display:flex; width:100%; align-items:center; gap:8px; padding:6px 8px; border-radius:6px; font-size:13px; color:#334155; text-align:left; }
-    #segment .sg-mi:hover { background:#f8fafc; } #segment .sg-mi.on { font-weight:600; color:#0f172a; } #segment .sg-mi i { font-style:normal; margin-left:auto; font-size:11.5px; color:#94a3b8; }
-    #segment .sg-mh { font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:#94a3b8; font-weight:600; padding:6px 8px 3px; }
+    #segment .sg-fam { font-size:9.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; border-radius:4px; padding:1px 5px; flex-shrink:0; }
+    #segment .fam-n { color:#7c3aed; background:#f5f3ff; } #segment .fam-c { color:#0369a1; background:#f0f9ff; } #segment .fam-s { color:#475569; background:#f1f5f9; }
+    #segment .sg-addf { font-size:12.5px; color:#64748b; padding:5px 2px; } #segment .sg-addf:hover { color:#0f172a; }
     #segment .sg-btn { font-size:12.5px; padding:5px 11px; border:1px solid #e2e8f0; border-radius:8px; background:#fff; color:#334155; white-space:nowrap; }
     #segment .sg-btn:hover { border-color:#cbd5e1; color:#0f172a; }
     #segment .sg-btn-p { background:#0f172a; border-color:#0f172a; color:#fff; } #segment .sg-btn-p:hover { color:#fff; background:#1e293b; }
+    #segment .sg-menu { position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:40; background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:4px; box-shadow:0 16px 40px -8px rgba(15,23,42,.2),0 2px 8px -2px rgba(15,23,42,.08); max-height:320px; overflow-y:auto; }
+    #segment .sg-opt { display:flex; align-items:center; gap:8px; padding:5px 8px; border-radius:6px; font-size:13px; color:#334155; cursor:pointer; }
+    #segment .sg-opt:hover { background:#f8fafc; } #segment .sg-opt span { flex:1; } #segment .sg-opt i { font-style:normal; font-size:11.5px; color:#94a3b8; }
+    #segment .sg-mi { display:flex; width:100%; align-items:center; gap:8px; padding:6px 8px; border-radius:6px; font-size:13px; color:#334155; text-align:left; }
+    #segment .sg-mi:hover { background:#f8fafc; } #segment .sg-mi i { font-style:normal; margin-left:auto; font-size:11.5px; color:#94a3b8; }
+    #segment .sg-mh { font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:#94a3b8; font-weight:600; padding:6px 8px 3px; }
     #segment .sg-group { border:1px solid #e2e8f0; border-radius:10px; padding:10px; background:#fafbfc; }
     #segment .sg-conj { display:flex; padding:3px 0 3px 12px; }
     #segment .sg-gconj { display:flex; justify-content:center; padding:6px 0; }
     #segment .sg-op { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:#4f46e5; background:#eef2ff; border-radius:6px; padding:2px 8px; }
     #segment .sg-op:hover { background:#e0e7ff; }
     #segment .sg-gop { color:#9a3412; background:#fff1ec; } #segment .sg-gop:hover { background:#ffe4d6; }
-    #segment .sg-af-t { background:#f1f5f9; border-color:#e2e8f0; } #segment .sg-af-t .v { font-weight:600; }
     #segment .sg-ctx { font-size:10px; font-weight:600; color:#475569; background:#eef2f7; border-radius:4px; padding:1px 5px; margin-left:2px; vertical-align:1px; }
-    #segment .sg-type { display:flex; align-items:center; gap:9px; width:100%; padding:6px 9px; border-radius:8px; font-size:13px; color:#334155; text-align:left; }
-    #segment .sg-type:hover { background:#f8fafc; }
-    #segment .sg-type.on { background:#0f172a; color:#fff; font-weight:500; }
-    #segment .sg-type i { font-style:normal; margin-left:auto; font-size:11.5px; color:#94a3b8; }
-    #segment .sg-type.on i { color:#cbd5e1; }
+    #segment .sg-hand { display:flex; align-items:center; gap:8px; padding:6px 2px; font-size:12.5px; color:#334155; }
+    #segment .sg-hand .x { margin-left:auto; color:#cbd5e1; cursor:pointer; } #segment .sg-hand .x:hover { color:#475569; }
+    #segment .sg-kind { width:22px; height:22px; border-radius:6px; background:#f1f5f9; color:#475569; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    #segment .sg-tag { font-size:10.5px; color:#475569; background:#f1f5f9; border-radius:4px; padding:1px 6px; }
+    #segment .sg-srow:hover .sg-ex { opacity:1; } #segment .sg-ex { opacity:0; transition:opacity .12s; }
   </style>
   <div class="flex items-end justify-between mb-4 gap-8">
-    <div class="shrink-0"><div class="eyebrow">Screen 4.4</div><h2 class="text-[22px] font-semibold tracking-tight mt-1">Segment · Analyze any set of Contexts</h2></div>
-    <div class="text-sm text-slate-500 max-w-[860px] text-right">Built in the Contexts directory. Filters open in a drawer on the right: describe the segment, or add filters and group them with And or Or. Every group starts with a Type: prospects, clients, recurring meetings, teams or projects. Its other filters come from that type, so one segment can mix types. Neuma finds the issues, patterns and the one list that matters for that type: objections, requests, follow-through, blockers or risks. Compare splits the segment to show where patterns differ. Save as Roll up keeps it live.</div>
+    <div class="shrink-0"><div class="eyebrow">Screen 4.4</div><h2 class="text-[22px] font-semibold tracking-tight mt-1">Segment · A dynamic set of sources</h2></div>
+    <div class="text-sm text-slate-500 max-w-[860px] text-right">A segment is a set of sources: meetings, emails, Slack threads and docs. Filters decide which are in: Neuma (In Context, Tag), CRM fields from the linked account or deal, and source fields. Add or exclude sources by hand. Group filters with And or Or. Neuma then finds the patterns, issues, actions and decisions across them. Compare splits the result by any field. Save as Roll up keeps it live.</div>
   </div>
 
   <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-card relative" data-sg-frame>
-    <div class="flex min-h-[980px]">
+    <div class="flex min-h-[1000px]">
       <aside class="w-[240px] border-r border-slate-200 bg-slate-50/50 px-4 pt-8 pb-6 flex flex-col shrink-0">
         <div class="flex items-center gap-2 mb-8 px-2"><svg width="28" height="28" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#ru-g)" fill-rule="evenodd"/></svg><div class="nm-wordmark text-[18px]">neuma</div></div>
         <nav class="flex flex-col gap-0.5"><a class="nav-link active">Contexts</a><a class="nav-link" href="people.html">People</a><a class="nav-link" href="agents.html">Jobs</a><a class="nav-link">Settings</a></nav>
       </aside>
-
-      <main class="flex-1 min-w-0 px-12 pt-8 pb-14" data-sg>
+      <main class="flex-1 min-w-0 px-12 pt-8 pb-14">
         <a href="contexts.html#contexts" class="inline-flex items-center gap-1 text-[13px] text-slate-500 hover:text-slate-900"><svg style="margin-left:-3px" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Contexts</a>
         <div class="mt-3 flex items-center gap-3">
-          <input class="flex-1 min-w-0 text-[24px] font-semibold tracking-tight text-slate-900 bg-transparent outline-none" data-sg-name>
+          <input class="flex-1 min-w-0 text-[24px] font-semibold tracking-tight text-slate-900 bg-transparent outline-none" value="Fintech deals and client onboardings">
           <button type="button" class="btn-out inline-flex items-center gap-1.5" data-sg-cmp><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 8l-3 4 3 4M19 8l3 4-3 4"/></svg><span>Compare</span></button>
           <button type="button" class="btn-out inline-flex items-center gap-1.5" style="background:#0f172a;color:#fff;border-color:#0f172a">Save as Roll up</button>
         </div>
         <div class="mt-2 flex items-center gap-2 text-[13px] text-slate-500 flex-wrap">
-          <span class="font-semibold text-slate-900" data-sg-count></span><span class="text-slate-300">·</span><span data-sg-filters></span>
+          <span><span class="font-semibold text-slate-900">58 sources</span> from <span class="font-semibold text-slate-900">23 accounts</span></span><span class="text-slate-300">·</span>
+          <span>46 meetings, 10 emails, 2 Slack threads</span><span class="text-slate-300">·</span><span data-sg-handsum></span>
           <button type="button" class="ml-1 btn-out inline-flex items-center gap-1.5" style="padding:3px 10px;font-size:12.5px" data-sg-open><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span class="text-slate-400" data-sg-n></span></button>
         </div>
-        <div class="mt-1 text-[12px] text-indigo-600" data-sg-mix></div>
 
         <div class="mt-6 flex items-end justify-between border-b border-slate-200">
-          <div class="flex"><span class="sg-tab on" data-sg-tab="analyze">Analyze</span><span class="sg-tab" data-sg-tab="list" data-sg-tablist></span><span class="sg-tab" data-sg-tab="src" data-sg-tabsrc></span></div>
+          <div class="flex"><span class="sg-tab on" data-sg-tab="analyze">Analyze</span><span class="sg-tab" data-sg-tab="src">Sources <span class="text-slate-400 font-normal">58</span></span></div>
           <div class="items-center gap-2 pb-2" style="display:none" data-sg-split><span class="text-[12px] text-slate-400">Split by</span><div class="sg-seg" data-sg-splits></div></div>
         </div>
 
         <div data-sg-pane="analyze" class="mt-6">
           <div data-sg-plain class="grid grid-cols-[1fr_360px] gap-6 items-start">
             <div class="space-y-5 min-w-0">
-              <div class="sg-card"><div class="sg-h"><span class="sg-t">Top issues</span><span class="text-[11px] font-semibold nm-rank-text">ranked by Neuma</span><a class="ml-auto text-[12px] text-brand-600 font-medium cursor-pointer" data-sg-iall></a></div><div data-sg-issues></div></div>
-              <div class="sg-card"><div class="sg-h"><span class="sg-t" data-sg-c2t></span><span class="text-[11px] font-semibold nm-rank-text" data-sg-c2s></span></div><div data-sg-c2></div></div>
+              <div class="sg-card"><div class="sg-h"><span class="sg-t">Top issues</span><span class="text-[11px] font-semibold nm-rank-text">ranked by Neuma</span><a class="ml-auto text-[12px] text-brand-600 font-medium cursor-pointer">All 16 →</a></div>
+                <div class="sg-r"><span class="sg-rk nm-rank-text">1</span><div><div class="sg-rt">Northwind’s security doc is 6 days late</div><div class="sg-rm">Promised Oct 28. Their CISO won’t book the proposal call without it.</div><div class="sg-src">Northwind · Demo · Daniel K.</div></div></div>
+                <div class="sg-r"><span class="sg-rk nm-rank-text">2</span><div><div class="sg-rt">Acme Corp’s onboarding is blocked on SSO</div><div class="sg-rm">Their IT team won’t roll out to 40 users without it. Go-live was Nov 15.</div><div class="sg-src">Acme Corp · Onboarding · in Client onboarding · Tom H.</div></div></div>
+                <div class="sg-r"><span class="sg-rk nm-rank-text">3</span><div><div class="sg-rt">Three proposals wait on one price sheet</div><div class="sg-rm">Fabrikam, Tailspin and Litware were told it would follow the demo.</div><div class="sg-src">3 accounts · Proposal call · Sarah M.</div></div></div>
+              </div>
+              <div class="sg-card"><div class="sg-h"><span class="sg-t">Objections</span><span class="text-[11px] font-semibold nm-rank-text">from 42 sales calls</span><span class="ml-auto text-[11.5px] text-slate-400">Shown because sources are tagged Demo or Proposal call</span></div>
+                <div class="sg-r"><span class="sg-rk nm-rank-text">1</span><div><div class="sg-rt">“Where is our data stored, and for how long?”</div><div class="sg-rm">11 of 17 deals. Won deals had the security doc ready before the call.</div></div></div>
+                <div class="sg-r"><span class="sg-rk nm-rank-text">2</span><div><div class="sg-rt">“We already pay for Gong.”</div><div class="sg-rm">9 of 17. Won deals positioned Neuma beside Gong, not instead of it.</div></div></div>
+                <div class="sg-r"><span class="sg-rk nm-rank-text">3</span><div><div class="sg-rt">“Can we pay monthly?”</div><div class="sg-rm">6 of 17. Answered three different ways by three reps.</div></div></div>
+              </div>
             </div>
-            <div class="sg-card"><div class="sg-h"><span class="sg-t">Patterns</span><span class="text-[11px] font-semibold nm-rank-text" data-sg-pats-s></span></div><div data-sg-pats></div></div>
+            <div class="space-y-5">
+              <div class="sg-card"><div class="sg-h"><span class="sg-t">Patterns</span><span class="text-[11px] font-semibold nm-rank-text">across 58 sources</span></div>
+                <div class="sg-r"><div><div class="sg-rt">Promises made in demos come back in onboarding</div><div class="sg-rm">Custom reporting was promised in 5 demos. 6 of 9 onboarding calls now ask for it.</div></div></div>
+                <div class="sg-r"><div><div class="sg-rt">Data retention is the first security question</div><div class="sg-rm">14 of 23 accounts. It comes up in demos and again in onboarding.</div></div></div>
+                <div class="sg-r"><div><div class="sg-rt">Onboarding stalls waiting on SSO</div><div class="sg-rm">5 of 6 onboarding clients. 3 of them were told SSO was ready.</div></div></div>
+                <div class="sg-r"><div><div class="sg-rt">Gong comes up right after pricing</div><div class="sg-rm">9 of 17 deals. In 7 within 2 minutes of the price slide.</div></div></div>
+              </div>
+              <div class="sg-card"><div class="sg-h"><span class="sg-t">Latest decisions</span></div>
+                <div class="sg-r"><div><div class="sg-rt">Acme onboarding starts without SSO</div><div class="sg-rm">Nov 10 · Onboarding · Tom H.</div></div></div>
+                <div class="sg-r"><div><div class="sg-rt">Tailspin can pay monthly for 6 months</div><div class="sg-rm">Oct 24 · Proposal call · Sarah M.</div></div></div>
+                <div class="sg-r"><div><div class="sg-rt">Fabrikam is quoted annual only</div><div class="sg-rm">Oct 30 · Proposal call · Sarah M.</div></div></div>
+              </div>
+            </div>
           </div>
           <div data-sg-compare class="hidden">
             <div class="rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3 text-[13px] text-slate-800 flex gap-2.5"><span class="w-4 h-4 mt-0.5 rounded shrink-0" style="background:linear-gradient(135deg,#FF7A4D,#C5A6E8)"></span><span data-sg-insight></span></div>
-            <div class="sg-card mt-4"><div class="sg-h"><span class="sg-t" data-sg-ctitle></span><span class="text-[11px] font-semibold nm-rank-text">share where it came up</span><span class="ml-auto text-[11.5px] text-slate-500">Biggest gap is outlined</span></div>
+            <div class="sg-card mt-4"><div class="sg-h"><span class="sg-t" data-sg-ctitle></span><span class="text-[11px] font-semibold nm-rank-text">share of accounts where it came up</span><span class="ml-auto text-[11.5px] text-slate-500">Biggest gap is outlined</span></div>
               <table class="w-full sg-grid"><thead data-sg-head></thead><tbody data-sg-body></tbody></table></div>
           </div>
         </div>
-        <div data-sg-pane="list" class="hidden mt-6"><div class="rounded-xl border border-slate-200 overflow-hidden"><table class="w-full text-[13px]"><thead class="bg-slate-50 text-[12px] text-slate-500" data-sg-lh></thead><tbody data-sg-lb></tbody></table></div></div>
         <div data-sg-pane="src" class="hidden mt-6"><div class="rounded-xl border border-slate-200 overflow-hidden" data-sg-srcs></div></div>
       </main>
     </div>
     <div class="hidden absolute inset-0 bg-slate-900/10 z-20" data-sg-ov></div>
     <aside class="absolute top-0 right-0 bottom-0 w-[400px] bg-white border-l border-slate-200 z-30 flex-col" style="display:none;box-shadow:-16px 0 40px -12px rgba(15,23,42,.18)" data-sg-drawer>
-      <div class="px-6 pt-6 pb-4 border-b border-slate-100 flex items-center gap-3"><div class="flex-1"><div class="text-[15px] font-semibold text-slate-900">Segment</div><div class="text-[12px] text-slate-500 mt-0.5" data-sg-dcount></div></div><button type="button" class="text-[12px] text-slate-400 hover:text-slate-700 mr-2">Clear</button><button type="button" aria-label="Close" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 text-[18px] leading-none" data-sg-close>×</button></div>
+      <div class="px-6 pt-6 pb-4 border-b border-slate-100 flex items-center gap-3"><div class="flex-1"><div class="text-[15px] font-semibold text-slate-900">Segment</div><div class="text-[12px] text-slate-500 mt-0.5">58 sources from 23 accounts</div></div><button type="button" class="text-[12px] text-slate-400 hover:text-slate-700 mr-2">Clear</button><button type="button" aria-label="Close" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 text-[18px] leading-none" data-sg-close>×</button></div>
       <div class="flex-1 overflow-y-auto px-6 py-5" data-sg-facets></div>
-      <div class="px-6 py-4 border-t border-slate-100"><button type="button" class="btn-out w-full" style="background:#0f172a;color:#fff;border-color:#0f172a" data-sg-close data-sg-show></button></div>
+      <div class="px-6 py-4 border-t border-slate-100"><button type="button" class="btn-out w-full" style="background:#0f172a;color:#fff;border-color:#0f172a" data-sg-close>Show 58 sources</button></div>
     </aside>
   </div>
   <div class="mt-4 grid grid-cols-3 gap-6 text-[12px] text-slate-600 max-w-[1100px]">
-    <div><div class="font-semibold text-slate-900 mb-0.5">Start with the type</div>Prospects, clients, recurring meetings, teams or projects. Each brings its own filters from the Context and the CRM, and Neuma tags the conversations underneath.</div>
-    <div><div class="font-semibold text-slate-900 mb-0.5">One list per type</div>Prospects get objections. Clients get requests. Meetings get follow-through. Teams get blockers. Projects get risks.</div>
-    <div><div class="font-semibold text-slate-900 mb-0.5">Contexts as filters</div>Meeting type lists Neuma’s tags and your Contexts, such as Client onboarding. In Context scopes any group to a Context or Roll up. If someone adds a meeting to that Context by hand, the segment follows. A saved segment is a Roll up, so other segments can use it.</div>
+    <div><div class="font-semibold text-slate-900 mb-0.5">Sources are the unit</div>Every filter answers one question: is this meeting, email, Slack thread or doc in? Prospect or client is a CRM field, not a separate type.</div>
+    <div><div class="font-semibold text-slate-900 mb-0.5">Three kinds of filter, plus by hand</div><span class="sg-fam fam-n">Neuma</span> In Context, Tag. <span class="sg-fam fam-c">CRM</span> fields of the linked account or deal. <span class="sg-fam fam-s">Source</span> kind, date, who was there. Sources added or excluded by hand stay that way.</div>
+    <div><div class="font-semibold text-slate-900 mb-0.5">Save as Roll up</div>Keeps the filters and the hand picks. New sources that match join on their own.</div>
   </div>
 
   <script>
@@ -135,125 +145,91 @@
     var root = document.getElementById('segment'); if (!root) return;
     function $(q){ return root.querySelector(q); } function $$(q){ return [].slice.call(root.querySelectorAll(q)); }
     function e(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
-    var T = {
-      prospects: { label:'Prospects', n:81, name:'US fintech demos and proposals over $50K', count:'17 prospects · 42 calls', filters:'US · Fintech · Over $50K · Demo and Proposal call · Last 90 days', list:['Prospects',17], src:['Calls',42],
-        facets:[['Which prospects',[['Region','c',[['US',17,1],['UK',9],['ANZ',12]]],['Vertical','c',[['Fintech',17,1],['SaaS',21],['Retail',8],['Education',5]]],['ACV','r',[['Any'],['Under $25K'],['$25K to $50K'],['Over $50K',17,1]]],['Rep','c',[['Daniel K.',8],['Sarah M.',5],['Priya S.',4]]],['Outcome','c',[['Open',6],['Won',6],['Lost',5]]],['In Context','c',[['Top 10 prospects',10,0,'ctx'],['AE Named Account List · Daniel',12,0,'ctx'],['Sales demos',23,0,'ctx']]]],'+ Stage, owner, CRM field…'],
-                ['Which calls',[['Meeting type','c',[['§Tagged by Neuma'],['Discovery',31],['Demo',24,1],['Sales meeting',15],['Proposal call',18,1],['§From your Contexts'],['Sales demos',23,0,'ctx'],['Sales discoveries',31,0,'ctx'],['Proposal reviews',9,0,'ctx']]],['When','r',[['Last 30 days'],['Last 90 days',0,1],['This year']]]],'+ Attendee, topic…']],
-        iall:'All 14 →', issues:[['Northwind’s security doc is 6 days late','Promised Oct 28. Their CISO won’t book the proposal call without it.','Northwind · Demo · Daniel K.'],['Three proposals wait on one price sheet','Fabrikam, Tailspin and Litware were told it would follow the demo.','3 prospects · Proposal call · Sarah M.'],['Contoso’s sandbox request is unanswered','Asked twice. Their evaluation ends Nov 20.','Contoso · Demo · Daniel K.']],
-        c2:['Objections','most asked',[['“Where is our data stored, and for how long?”','11 of 17. Won deals had the security doc ready before the call.'],['“We already pay for Gong.”','9 of 17. Won deals positioned Neuma beside Gong, not instead of it.'],['“Can we pay monthly?”','6 of 17. Answered three different ways by three reps.']]],
-        patsS:'across these 42 calls', pats:[['Data retention is the first security question','11 of 17. Every lost deal asked it first.'],['Gong comes up right after pricing','9 of 17. In 7 it came within 2 minutes of the price slide.'],['Won deals saw their own data in the first 15 minutes','5 of 6 won deals did. 1 of 5 lost deals did.'],['Annual-only quotes stall at procurement','5 of 6 waited 3 weeks or more. Monthly closed in 9 days.']],
-        splits:{ 'Outcome':{cols:[['Won',6],['Lost',5],['Open',6]], insight:'<b>Lost deals all hit data retention first.</b> Won deals had the security doc ready before the demo. Send it before every fintech demo.', rows:[['Data retention is the first security question',[3,5,3]],['Gong comes up right after pricing',[2,4,3]],['Saw their own data in the first 15 minutes',[5,1,2]],['Annual-only quote',[1,3,2]]]},
-                 'Rep':{cols:[['Daniel K.',8],['Sarah M.',5],['Priya S.',4]], insight:'<b>Daniel’s prospects see their own data early.</b> 7 of 8, against 1 of 5 for Sarah. His win rate is twice hers here.', rows:[['Data retention is the first security question',[5,4,2]],['Gong comes up right after pricing',[3,4,2]],['Saw their own data in the first 15 minutes',[7,1,1]],['Annual-only quote',[1,4,1]]]},
-                 'Meeting type':{cols:[['Demo',17],['Proposal call',11]], insight:'<b>Gong moves from Demo to Proposal.</b> 4 of 17 demos, 9 of 11 proposal calls. Raise it in the demo, before price.', rows:[['Data retention is the first security question',[11,3]],['Gong comes up right after pricing',[4,9]],['Saw their own data in the first 15 minutes',[6,0]],['Annual-only quote',[0,6]]]} },
-        lh:['Prospect','Rep','ACV','Stage','Outcome'], lb:[['Northwind','Daniel K.','$120K','Demo','Open'],['Contoso','Daniel K.','$95K','Demo','Open'],['Fabrikam','Sarah M.','$80K','Proposal','Open'],['Tailspin','Sarah M.','$62K','Proposal','Won'],['Litware','Sarah M.','$55K','Proposal','Lost'],['Trey Research','Daniel K.','$140K','Proposal','Won']],
-        srcs:[['Nov 12','Northwind · Demo 2','Security doc promised again'],['Nov 11','Fabrikam · Proposal call','Waiting on the price sheet'],['Nov 10','Trey Research · Proposal call','Signed, monthly for 6 months'],['Nov 5','Litware · Proposal call','Lost on annual-only terms']] },
-
-      clients: { label:'Clients', n:64, name:'Enterprise clients renewing Jan to Mar', count:'14 clients · 96 calls and emails', filters:'Enterprise · Renews Jan to Mar · Any CSM · QBRs, check-ins and escalations · Last 90 days', list:['Clients',14], src:['Conversations',96],
-        facets:[['Which clients',[['Segment','c',[['Enterprise',14,1],['Mid-market',31],['SMB',19]]],['Renews','r',[['Any time'],['Jan to Mar',14,1],['Apr to Jun',11]]],['CSM','c',[['Sarah M.',6],['Tom H.',5],['Mia R.',3]]],['Health','c',[['Healthy',8],['At risk',6]]],['ARR','r',[['Any',0,1],['Over $100K',9]]],['In Context','c',[['Top 10 accounts',10,0,'ctx'],['CSM Book of Business · Sarah',14,0,'ctx'],['Client onboarding',9,0,'ctx']]]],'+ Product, region, CRM field…'],
-                ['Which conversations',[['Conversation type','c',[['§Tagged by Neuma'],['QBR',18,1],['Check-in',52,1],['Support escalation',26,1],['Onboarding',9],['§From your Contexts'],['Client onboarding',9,0,'ctx'],['Weekly CS huddle',11,0,'ctx']]],['When','r',[['Last 30 days'],['Last 90 days',0,1],['This year']]]],'+ Attendee, topic…']],
-        iall:'All 11 →', issues:[['Globex’s security review is blocking the renewal','Renewal is due Nov 30. Their security team has not started.','Globex · Escalation · Tom H.'],['Hooli has no main user since Priya left','Logins are down 48% since Oct 12. No new owner is named.','Hooli · Check-in · Sarah M.'],['Wayne Enterprises asked for SSO again','Third time since September. Their IT team wants a date.','Wayne Enterprises · QBR · Mia R.']],
-        c2:['Requests','most asked',[['Custom reporting','7 of 14 clients. Each was told it is on the roadmap. None has a date.'],['SSO with their identity provider','5 of 14. Two say it blocks the renewal.'],['Export to their data warehouse','4 of 14. All four are over $100K ARR.']]],
-        patsS:'across these 96 conversations', pats:[['Renewals stall at procurement, not with the champion','6 of 14. The champion agreed, then procurement took 3 weeks.'],['Usage drops when the champion changes role','4 this quarter. Logins fell about 40% within 30 days.'],['Clients with a QBR in the last 90 days renew faster','18 days on average, against 41 without one.'],['Security reviews start too late','4 of 6 started less than 30 days before renewal.']],
-        splits:{ 'Health':{cols:[['Healthy',8],['At risk',6]], insight:'<b>Every at-risk client lost its champion or never had a QBR.</b> 5 of 6 had no QBR in 90 days. Book them before January.', rows:[['Had a QBR in the last 90 days',[7,1]],['Champion changed role',[1,4]],['Asked for custom reporting',[3,4]],['Security review not started',[1,3]]]},
-                 'CSM':{cols:[['Sarah M.',6],['Tom H.',5],['Mia R.',3]], insight:'<b>Tom’s clients skip QBRs.</b> 1 of 5 had one in 90 days. 3 of his 5 are at risk.', rows:[['Had a QBR in the last 90 days',[5,1,2]],['Champion changed role',[2,2,1]],['Asked for custom reporting',[3,2,2]],['Security review not started',[1,2,1]]]} },
-        lh:['Client','CSM','ARR','Renews','Health'], lb:[['Globex','Tom H.','$210K','Nov 30','At risk'],['Hooli','Sarah M.','$140K','Feb 14','At risk'],['Wayne Enterprises','Mia R.','$180K','Mar 1','Healthy'],['Acme Corp','Sarah M.','$95K','Jan 20','Healthy'],['Initech','Tom H.','$90K','Mar 22','At risk']],
-        srcs:[['Nov 13','Globex · Support escalation','Security questionnaire asked for again'],['Nov 12','Hooli · Check-in','No one owns the account since Priya left'],['Nov 10','Wayne Enterprises · QBR','SSO asked for a third time'],['Nov 6','Acme Corp · Check-in','Custom reports date still missing']] },
-
-      meetings: { label:'Recurring meetings', n:22, name:'Leadership and department meetings', count:'6 meeting series · 38 meetings', filters:'Leadership sync, Sales standup, CS huddle and 3 more · Last 60 days', list:['Series',6], src:['Meetings',38],
-        facets:[['Which meetings',[['Series','c',[['Leadership sync',9,1],['Sales standup',18,1],['CS huddle',11,1],['Product review',8],['Marketing weekly',8],['Finance sync',4]]],['Owner','c',[['Jared K.',2],['Daniel K.',1],['Sarah M.',1],['Priya S.',2]]],['In Context','c',[['All department meetings',6,0,'ctx'],['Client onboarding',9,0,'ctx']]]],'+ Team, attendee…'],
-                ['Which instances',[['When','r',[['Last 30 days'],['Last 60 days',0,1],['This quarter']]],['Has','c',[['Decisions',21],['Late actions',14]]]],'+ Topic…']],
-        iall:'All 9 →', issues:[['4 of 9 leadership sync actions are late','From the last 3 syncs. Two have no owner.','Leadership sync · Jared K.'],['Integrations are marking contacts as globally opted out','Raised in 3 CS huddles. No engineering owner yet.','CS huddle · Sarah M.'],['Spam reports hit 3% and Jack’s Gmail is blocked','Outbound is paused for one rep.','Sales standup · Daniel K.']],
-        c2:['Follow-through','decided, not done',[['Existing customers keep their price','Decided Nov 6. Finance’s Q4 target still assumes an 8% uplift.'],['Hand Kenny’s open deals to Jack','Decided Feb 13. 6 deals still show Kenny as owner.'],['Weekly at-risk review in the CS huddle','Agreed Nov 27. Held once since.']]],
-        patsS:'across these 38 meetings', pats:[['The same topic comes up in 3 series with no owner','Security reviews: Leadership, CS and Sales, 7 times since Oct.'],['Actions without a date slip 3 times as often','61% late, against 20% with a date.'],['Decisions in the Sales standup rarely reach Finance','2 of 9 reached the Finance sync.'],['Meetings over 45 minutes decide less','0.6 decisions per meeting, against 1.4.']],
-        splits:{ 'Series':{cols:[['Leadership sync',9],['Sales standup',18],['CS huddle',11]], insight:'<b>The Sales standup talks but rarely decides.</b> 4 of 18 ended with a decision, against 7 of 9 leadership syncs.', rows:[['Ended with a decision',[7,4,6]],['Actions had an owner and date',[5,7,3]],['Revisited last week’s topic',[3,12,7]],['Ran over time',[4,3,6]]]} },
-        lh:['Series','Owner','Cadence','Meetings','Late actions'], lb:[['Leadership sync','Jared K.','Weekly','9','4'],['Sales standup','Daniel K.','Twice a week','18','5'],['CS huddle','Sarah M.','Weekly','11','3'],['Product review','Priya S.','Weekly','8','1']],
-        srcs:[['Nov 13','Leadership sync','Pricing vs the Q4 target, no decision'],['Nov 12','CS huddle','Opt-out bug raised a third time'],['Nov 12','Sales standup','Jack’s Gmail blocked'],['Nov 10','Product review','Starter plan moves to usage pricing']] },
-
-      teams: { label:'Teams', n:9, name:'Go-to-market teams', count:'4 teams · 212 sources', filters:'Sales, Customer Success, Marketing, RevOps · Meetings, Slack and email · Last 30 days', list:['Teams',4], src:['Sources',212],
-        facets:[['Which teams',[['Team','c',[['Sales',9,1],['Customer Success',7,1],['Marketing',5,1],['RevOps',3,1],['Engineering',14],['Finance',4]]],['Lead','c',[['Daniel K.',1],['Sarah M.',1],['Ben T.',1],['Priya S.',1]]],['In Context','c',[['Go-to-market leadership',4,0,'ctx']]]],'+ Location, size…'],
-                ['Which sources',[['Source','c',[['Meetings',96,1],['Slack',88,1],['Email',28,1]]],['When','r',[['Last 30 days',0,1],['Last 90 days'],['This year']]]],'+ Channel, topic…']],
-        iall:'All 12 →', issues:[['Three people leave go-to-market at once','Ben, Kenny and one AE all finish in the next 3 weeks.','Marketing and Sales · Daniel K.'],['HubSpot automations depend on Ben’s personal accounts','They stop when his account is closed on Friday.','Marketing · Ben T.'],['Kenny’s pipeline has no handover yet','6 open deals, $310K.','Sales · Daniel K.']],
-        c2:['Blockers','most raised',[['Waiting on Engineering for integration fixes','Customer Success, 9 times this month.'],['Waiting on Legal for contract edits','Sales, 6 times. Average wait 8 days.'],['Waiting on RevOps for dashboard filters','Sales and Marketing, 4 times.']]],
-        patsS:'across these 212 sources', pats:[['CS and Sales describe the same bug in different words','“Opt-outs” in CS, “unsubscribe glitch” in Sales. Same 3 clients.'],['Handover work lands on one person','Jack picks up 4 of 6 handovers this quarter.'],['Teams wait on Engineering more than each other','22 of 31 waits name Engineering.'],['Slack raises issues a week before meetings do','On average 6 days earlier.']],
-        splits:{ 'Team':{cols:[['Sales',9],['CS',7],['Marketing',5],['RevOps',3]], insight:'<b>Customer Success is blocked the most.</b> 6 of 7 people raised a wait on Engineering this month.', rows:[['Blocked on another team',[4,6,2,1]],['Raised a resourcing issue',[3,2,4,1]],['Missed a committed date',[2,3,2,0]],['Raised an issue in Slack first',[5,5,3,2]]]} },
-        lh:['Team','Lead','People','Open issues','Waits'], lb:[['Sales','Daniel K.','9','5','8'],['Customer Success','Sarah M.','7','4','11'],['Marketing','Ben T.','5','3','4'],['RevOps','Priya S.','3','1','2']],
-        srcs:[['Nov 13','#cs-escalations · Slack','Opt-out bug, third client'],['Nov 12','Sales standup','Kenny’s handover not started'],['Nov 12','Email · Ben T.','HubSpot account closes Friday'],['Nov 11','Marketing weekly','Two roles to backfill']] },
-
-      projects: { label:'Projects', n:12, name:'Projects due this quarter', count:'5 projects · 74 sources', filters:'In progress · Due by Mar 31 · Any owner · Last 30 days', list:['Projects',5], src:['Sources',74],
-        facets:[['Which projects',[['Status','c',[['In progress',5,1],['Not started',3],['Done',4]]],['Due','r',[['Any time'],['By Mar 31',5,1],['Later',4]]],['Owner','c',[['Jason M.',3],['Priya S.',1],['Sarah M.',1]]],['Team','c',[['Engineering',3],['Product',1],['Customer Success',1]]],['In Context','c',[['Q1 launches',3,0,'ctx'],['Security and compliance',2,0,'ctx']]]],'+ Priority, CRM field…'],
-                ['Which sources',[['Source','c',[['Meetings',41,1],['Slack',27,1],['Docs',6,1]]],['When','r',[['Last 30 days',0,1],['Last 90 days']]]],'+ Topic…']],
-        iall:'All 8 →', issues:[['SOC 2 Type II slips if evidence isn’t in by Jan 15','11 of 38 controls have no evidence yet.','SOC 2 Type II · Jason M.'],['Q4 pricing change: Sales and Finance disagree','$310K of Q4 depends on it. On Thursday’s leadership sync.','Q4 pricing change · Priya S.'],['Contexts launch has no QA owner','Launch is set for Jan 20.','Contexts launch · Jason M.']],
-        c2:['Risks','by impact',[['3 of 5 projects depend on Jason','He owns SOC 2, Contexts launch and the Zoom app.'],['Scope grew after week 2 on 4 projects','On average 30% more work than planned.'],['Two projects wait on the same Legal review','SOC 2 and the new DPA. One reviewer.']]],
-        patsS:'across these 74 sources', pats:[['Projects slip at handoffs between teams','4 of 5 slips came at a handoff.'],['Scope grows after week 2','4 of 5 projects. None reset the date.'],['Status meetings repeat what is in Slack','Neuma found the same update in both 70% of the time.'],['Projects with a weekly owner check-in hit dates','2 of 2 did. 0 of 3 without one.']],
-        splits:{ 'Owner':{cols:[['Jason M.',3],['Priya S.',1],['Sarah M.',1]], insight:'<b>Jason’s projects carry most of the risk.</b> All 3 have slipped once. One owner for 3 launches is the pattern.', rows:[['Slipped a date',[3,0,1]],['Scope grew after week 2',[3,1,0]],['Weekly owner check-in',[0,1,1]],['Blocked on another team',[2,1,0]]]} },
-        lh:['Project','Owner','Due','Status','Slips'], lb:[['SOC 2 Type II','Jason M.','Jan 15','At risk','1'],['Contexts launch','Jason M.','Jan 20','At risk','1'],['Zoom app','Jason M.','Feb 28','On track','1'],['Q4 pricing change','Priya S.','Dec 15','Slipping','0'],['At-risk review process','Sarah M.','Jan 10','On track','1']],
-        srcs:[['Nov 13','SOC 2 Type II · Slack','11 controls still missing evidence'],['Nov 12','Contexts launch · Standup','QA owner not named'],['Nov 10','Q4 pricing · Leadership sync','Moved to Thursday'],['Nov 6','Zoom app · Doc','Scope added: live transcript']] }
-    };
-    var type = 'prospects', by = null, cmp = false, lay = 'rail', tab = 'analyze';
-    var open = null, nlDone = false, nlText = '';
-    function vals(f, v){ return v.length ? v.map(function(i){ return f[2][i][0]; }).join(', ') : 'Any'; }
-    function valsH(f, v){ return v.length ? v.map(function(i){ var o = f[2][i]; return e(o[0]) + (o[3] ? ' <b class="sg-ctx">Context</b>' : ''); }).join(', ') : 'Any'; }
-    function field(t, key){ var p = key.split('-').map(Number); return T[t].facets[p[0]][1][p[1]]; }
-    function defRows(t){ var rows = []; T[t].facets.forEach(function(sec, si){ sec[1].forEach(function(f, fi){ var v = []; f[2].forEach(function(o, oi){ if (o[2]) v.push(oi); }); if (v.length) rows.push({ f: si + '-' + fi, v: v }); }); }); return rows; }
-    var G = { gop: 'or', groups: [ { op: 'and', t: 'prospects', rows: defRows('prospects') }, { op: 'and', t: 'clients', rows: [{ f: '0-0', v: [0] }, { f: '0-1', v: [1] }, { f: '1-0', v: [6] }] } ] };
-    function nrows(){ return G.groups.reduce(function(n, g){ return n + g.rows.length + 1; }, 0); }
-    function addMenu(t, target){
-      return T[t].facets.map(function(sec, si){ return '<div class="sg-mh">' + sec[0] + '</div>' + sec[1].map(function(f, fi){ return '<button type="button" class="sg-mi" data-sg-addf="' + si + '-' + fi + '" data-sg-to="' + target + '">' + f[0] + '</button>'; }).join(''); }).join('')
-        + '<div class="sg-mh">More</div><div class="sg-mi text-slate-500">Owner, stage, any CRM field…</div>';
+    // Filter fields. fam: n = Neuma, c = CRM, s = Source. Options: [label, count, isContext]
+    var F = [
+      ['n','In Context','c',[['Client onboarding',9,1],['Sales demos',23,1],['Sales discoveries',31,1],['Top 10 accounts',10,1],['CS huddle',11,1]]],
+      ['n','Tag','c',[['Discovery',31],['Demo',24],['Sales meeting',15],['Proposal call',18],['QBR',18],['Check-in',52],['Escalation',26],['Onboarding',9]]],
+      ['c','Account type','c',[['Prospect',81],['Client',64]]],
+      ['c','Region','c',[['US',61],['UK',38],['ANZ',46]]],
+      ['c','Vertical','c',[['Fintech',29],['SaaS',52],['Retail',21],['Education',11]]],
+      ['c','ACV','r',[['Any'],['Under $25K'],['$25K to $50K'],['Over $50K',34]]],
+      ['c','Owner','c',[['Daniel K.',22],['Sarah M.',31],['Priya S.',14],['Tom H.',18]]],
+      ['c','Deal outcome','c',[['Open',40],['Won',21],['Lost',20]]],
+      ['c','Renews','r',[['Any time'],['Jan to Mar',14],['Apr to Jun',11]]],
+      ['s','Kind','c',[['Meeting',412],['Email',96],['Slack thread',88],['Doc',31]]],
+      ['s','When','r',[['Last 30 days'],['Last 90 days'],['This year']]]
+    ];
+    var FAM = { n:['Neuma','fam-n'], c:['CRM','fam-c'], s:['Source','fam-s'] };
+    var G = { gop:'or', groups:[
+      { op:'and', rows:[{f:2,v:[0]},{f:3,v:[0]},{f:4,v:[0]},{f:5,v:[3]},{f:1,v:[1,3]}] },
+      { op:'and', rows:[{f:0,v:[0]},{f:2,v:[1]}] } ] };
+    var ALL = [{f:10,v:[1]}];
+    var HAND = { add:[['Globex · QBR','Nov 12'],['Acme Corp · email: custom reports date','Nov 6'],['#cs-escalations · SSO thread','Nov 9']], ex:[['Litware · internal prep call','Nov 4']] };
+    var open = null, nlDone = false, nlText = '', cmp = false, tab = 'analyze', by = 'Tag';
+    function valsH(f, v){ return v.length ? v.map(function(i){ var o = f[3][i]; return e(o[0]) + (o[2] ? ' <b class="sg-ctx">Context</b>' : ''); }).join(', ') : 'Any'; }
+    function nrows(){ return G.groups.reduce(function(n, g){ return n + g.rows.length; }, 0) + ALL.length; }
+    function addMenu(target){
+      return ['n','c','s'].map(function(fm){ return '<div class="sg-mh">' + FAM[fm][0] + '</div>' + F.map(function(f, fi){ return f[0] !== fm ? '' : '<button type="button" class="sg-mi" data-sg-addf="' + fi + '" data-sg-to="' + target + '">' + f[1] + '</button>'; }).join(''); }).join('')
+        + '<div class="sg-mh">More</div><div class="sg-mi text-slate-500">Any CRM field, attendee, channel…</div>';
+    }
+    function row(r, key, conj){
+      var f = F[r.f];
+      return (conj ? '<div class="sg-conj"><button type="button" class="sg-op" data-sg-op="' + conj + '">' + (conj === 'all' ? 'and' : G.groups[+conj].op) + '</button></div>' : '')
+        + '<div class="relative"><button type="button" class="sg-af" data-sg-open-menu="' + key + '"><span class="sg-fam ' + FAM[f[0]][1] + '">' + FAM[f[0]][0] + '</span><span class="k">' + f[1] + '</span><span class="v">' + valsH(f, r.v) + '</span><span class="x" data-sg-rm="' + key + '">×</span></button>'
+        + '<div class="sg-menu' + (open === key ? '' : ' hidden') + '">' + f[3].map(function(o, oi){ return '<label class="sg-opt"><input type="' + (f[2] === 'r' ? 'radio' : 'checkbox') + '" class="accent-brand-600" name="sg-' + key + '-NAME" data-sg-val="' + key + '|' + oi + '"' + (r.v.indexOf(oi) > -1 ? ' checked' : '') + '><span>' + e(o[0]) + (o[2] ? ' <b class="sg-ctx">Context</b>' : '') + '</span>' + (o[1] ? '<i>' + o[1] + '</i>' : '') + '</label>'; }).join('') + '</div></div>';
     }
     function facets(){
-      var h = '<div class="sg-nl"><textarea rows="2" data-sg-nl placeholder="Describe a segment. Fintech prospects in the US, or enterprise clients renewing soon">' + e(nlText) + '</textarea><div class="sg-nlh"><span class="w-3 h-3 rounded-[3px]" style="background:linear-gradient(135deg,#FF7A4D,#C5A6E8)"></span>Neuma sets the filters. Press Enter.</div></div>'
+      var h = '<div class="sg-nl"><textarea rows="2" data-sg-nl placeholder="Describe the sources. US fintech demos and proposals over $50K, plus onboarding calls">' + e(nlText) + '</textarea><div class="sg-nlh"><span class="w-3 h-3 rounded-[3px]" style="background:linear-gradient(135deg,#FF7A4D,#C5A6E8)"></span>Neuma sets the filters. Press Enter.</div></div>'
         + (nlDone ? '<div class="sg-nlok">Set from your description. Edit any filter below.</div>' : '');
-      var last = G.groups.length ? G.groups[G.groups.length - 1].t : type;
-      h += '<div class="sg-fh flex items-center">Filters<span class="ml-1.5 normal-case tracking-normal font-medium text-slate-400">' + nrows() + '</span></div>'
-        + '<div class="flex items-center gap-2"><div class="relative"><button type="button" class="sg-btn sg-btn-p" data-sg-open-menu="addtop">+ Add filter</button><div class="sg-menu' + (open === 'addtop' ? '' : ' hidden') + '" style="width:240px;right:auto">' + addMenu(last, 'last') + '</div></div>'
-        + '<button type="button" class="sg-btn" data-sg-addgroup>+ Add group</button></div>';
+      h += '<div class="sg-fh">Filters<span class="ml-1.5 normal-case tracking-normal font-medium text-slate-400">' + nrows() + '</span></div>'
+        + '<div class="flex items-center gap-2"><div class="relative"><button type="button" class="sg-btn sg-btn-p" data-sg-open-menu="addtop">+ Add filter</button><div class="sg-menu' + (open === 'addtop' ? '' : ' hidden') + '" style="width:240px;right:auto">' + addMenu('last') + '</div></div><button type="button" class="sg-btn" data-sg-addgroup>+ Add group</button></div>';
       h += '<div class="mt-3">' + G.groups.map(function(g, gi){
-        var tk = 't' + gi;
-        var typeRow = '<div class="relative"><button type="button" class="sg-af sg-af-t" data-sg-open-menu="' + tk + '"><span class="k">Type</span><span class="v">' + T[g.t].label + '</span><span class="text-slate-400 text-[11px]">▾</span></button>'
-          + '<div class="sg-menu' + (open === tk ? '' : ' hidden') + '">' + Object.keys(T).map(function(k){ return '<button type="button" class="sg-mi' + (k === g.t ? ' on' : '') + '" data-sg-gt="' + gi + '" data-sg-type="' + k + '">' + T[k].label + '<i>' + T[k].n + '</i></button>'; }).join('') + '</div></div>';
-        var rows = g.rows.map(function(r, ri){ var f = field(g.t, r.f), key = gi + '.' + ri;
-          return '<div class="sg-conj"><button type="button" class="sg-op" data-sg-op="' + gi + '">' + g.op + '</button></div>'
-            + '<div class="relative"><button type="button" class="sg-af" data-sg-open-menu="' + key + '"><span class="k">' + f[0] + '</span><span class="v">' + valsH(f, r.v) + '</span><span class="x" data-sg-rm="' + key + '">×</span></button>'
-            + '<div class="sg-menu' + (open === key ? '' : ' hidden') + '">' + f[2].map(function(o, oi){ return o[0].charAt(0) === '§' ? '<div class="sg-mh">' + o[0].slice(1) + '</div>' : '<label class="sg-opt"><input type="' + (f[1] === 'r' ? 'radio' : 'checkbox') + '" class="accent-brand-600" name="sg-' + key + '-NAME" data-sg-val="' + key + '-' + oi + '"' + (r.v.indexOf(oi) > -1 ? ' checked' : '') + '><span>' + e(o[0]) + (o[3] ? ' <b class="sg-ctx">Context</b>' : '') + '</span>' + (o[1] ? '<i>' + o[1] + '</i>' : '') + '</label>'; }).join('') + '</div></div>';
-        }).join('');
         return (gi ? '<div class="sg-gconj"><button type="button" class="sg-op sg-gop" data-sg-gop>' + G.gop + '</button></div>' : '')
           + '<div class="sg-group"><div class="flex items-center mb-2"><span class="text-[11.5px] font-semibold text-slate-500">Group ' + (gi + 1) + '</span><span class="text-[11.5px] text-slate-400 ml-1.5">· match ' + (g.op === 'and' ? 'all' : 'any') + '</span>' + (G.groups.length > 1 ? '<button type="button" class="ml-auto text-[11.5px] text-slate-400 hover:text-slate-700" data-sg-rmg="' + gi + '">Remove</button>' : '') + '</div>'
-          + typeRow + rows
-          + '<div class="relative mt-1.5"><button type="button" class="sg-addf" data-sg-open-menu="addg' + gi + '">+ Filter</button><div class="sg-menu' + (open === 'addg' + gi ? '' : ' hidden') + '">' + addMenu(g.t, gi) + '</div></div></div>';
+          + (g.rows.map(function(r, ri){ return row(r, gi + '.' + ri, ri ? String(gi) : null); }).join('') || '<div class="text-[12px] text-slate-400 py-1">No filters yet</div>')
+          + '<div class="relative mt-1.5"><button type="button" class="sg-addf" data-sg-open-menu="addg' + gi + '">+ Filter</button><div class="sg-menu' + (open === 'addg' + gi ? '' : ' hidden') + '">' + addMenu(gi) + '</div></div></div>';
       }).join('') + '</div>';
+      h += '<div class="sg-gconj"><span class="sg-op">and</span></div><div class="sg-group"><div class="text-[11.5px] font-semibold text-slate-500 mb-2">Applies to every group</div>' + ALL.map(function(r, ri){ return row(r, 'a.' + ri, ri ? 'all' : null); }).join('') + '</div>';
+      h += '<div class="sg-fh">By hand<span class="ml-1.5 normal-case tracking-normal font-medium text-slate-400">stays when filters change</span></div>'
+        + '<div class="text-[12px] text-slate-500 mb-1">Added · ' + HAND.add.length + '</div>' + HAND.add.map(function(s, i){ return '<div class="sg-hand"><span class="text-emerald-600">+</span><span class="flex-1">' + e(s[0]) + '</span><span class="text-[11.5px] text-slate-400">' + s[1] + '</span><span class="x" data-sg-hx="add-' + i + '">×</span></div>'; }).join('')
+        + '<div class="text-[12px] text-slate-500 mt-2 mb-1">Excluded · ' + HAND.ex.length + '</div>' + HAND.ex.map(function(s, i){ return '<div class="sg-hand"><span class="text-rose-500">−</span><span class="flex-1 line-through text-slate-400">' + e(s[0]) + '</span><span class="text-[11.5px] text-slate-400">' + s[1] + '</span><span class="x" data-sg-hx="ex-' + i + '">×</span></div>'; }).join('')
+        + '<button type="button" class="sg-btn mt-2">+ Add sources</button>';
       $$('[data-sg-facets]').forEach(function(box, k){ box.innerHTML = h.replace(/NAME/g, k); });
-      var b = $('[data-sg-open] [data-sg-n]'); if (b) b.textContent = nrows();
-      var types = G.groups.map(function(g){ return T[g.t].label.toLowerCase(); }).filter(function(x, i, a){ return a.indexOf(x) === i; });
-      var m = $('[data-sg-mix]'); if (m) m.textContent = types.length > 1 ? 'Mixes ' + types.join(' and ') + '. The analysis below follows Group 1 in this mockup.' : '';
+      $('[data-sg-n]').textContent = nrows();
+      $('[data-sg-handsum]').textContent = HAND.add.length + ' added by hand, ' + HAND.ex.length + ' excluded';
     }
+    function getRow(key){ var p = key.split('.'); return p[0] === 'a' ? [ALL, +p[1]] : [G.groups[+p[0]].rows, +p[1]]; }
+    var SPLIT = {
+      'Tag': { cols:[['Demo',24],['Proposal call',18],['Onboarding',9]], insight:'<b>Custom reporting comes back in onboarding.</b> 6 of 9 onboarding calls ask for it, after 5 demos promised it. Stop promising it in demos until it has a date.',
+        rows:[['Data retention is the first security question',[11,3,4]],['Gong comes up right after pricing',[4,9,0]],['Asked for custom reporting',[5,2,6]],['SSO blocks progress',[2,3,5]]] },
+      'Deal outcome': { cols:[['Won',6],['Lost',5],['Open',6]], insight:'<b>Lost deals all hit data retention first.</b> Won deals had the security doc ready before the demo.',
+        rows:[['Data retention is the first security question',[3,5,3]],['Gong comes up right after pricing',[2,4,3]],['Saw their own data in the first 15 minutes',[5,1,2]],['Asked for custom reporting',[2,2,1]]] },
+      'Owner': { cols:[['Daniel K.',8],['Sarah M.',9],['Tom H.',6]], insight:'<b>Tom’s onboardings hit SSO most.</b> 5 of 6 of his clients raised it. 3 were told it was ready in the sales process.',
+        rows:[['Data retention is the first security question',[5,6,3]],['Asked for custom reporting',[2,4,4]],['SSO blocks progress',[1,2,5]],['Gong comes up right after pricing',[3,6,0]]] },
+      'Account type': { cols:[['Prospect',17],['Client',6]], insight:'<b>What prospects ask, clients ask again.</b> Data retention and custom reporting top both lists.',
+        rows:[['Data retention is the first security question',[11,3]],['Asked for custom reporting',[5,6]],['SSO blocks progress',[3,5]],['Gong comes up right after pricing',[9,0]]] }
+    };
     function render(){
-      var d = T[type];
-      $('[data-sg-name]').value = d.name; $('[data-sg-count]').textContent = d.count; $('[data-sg-filters]').textContent = d.filters;
-      $('[data-sg-dcount]').textContent = d.count + ' match'; $('[data-sg-show]').textContent = 'Show ' + d.list[1] + ' ' + d.list[0].toLowerCase();
-      $('[data-sg-tablist]').innerHTML = d.list[0] + ' <span class="text-slate-400 font-normal">' + d.list[1] + '</span>';
-      $('[data-sg-tabsrc]').innerHTML = d.src[0] + ' <span class="text-slate-400 font-normal">' + d.src[1] + '</span>';
-      $('[data-sg-iall]').textContent = d.iall;
-      $('[data-sg-issues]').innerHTML = d.issues.map(function(x, i){ return '<div class="sg-r"><span class="sg-rk nm-rank-text">' + (i + 1) + '</span><div><div class="sg-rt">' + e(x[0]) + '</div><div class="sg-rm">' + e(x[1]) + '</div><div class="sg-src">' + e(x[2]) + '</div></div></div>'; }).join('');
-      $('[data-sg-c2t]').textContent = d.c2[0]; $('[data-sg-c2s]').textContent = d.c2[1];
-      $('[data-sg-c2]').innerHTML = d.c2[2].map(function(x, i){ return '<div class="sg-r"><span class="sg-rk nm-rank-text">' + (i + 1) + '</span><div class="flex-1"><div class="sg-rt">' + e(x[0]) + '</div><div class="sg-rm">' + e(x[1]) + '</div></div></div>'; }).join('');
-      $('[data-sg-pats-s]').textContent = d.patsS;
-      $('[data-sg-pats]').innerHTML = d.pats.map(function(x){ return '<div class="sg-r"><div><div class="sg-rt">' + e(x[0]) + '</div><div class="sg-rm">' + e(x[1]) + '</div></div></div>'; }).join('');
-      $('[data-sg-lh]').innerHTML = '<tr>' + d.lh.map(function(h, i){ return '<th class="text-left font-medium ' + (i ? '' : 'px-4 ') + 'py-2.5">' + h + '</th>'; }).join('') + '</tr>';
-      $('[data-sg-lb]').innerHTML = d.lb.map(function(r){ return '<tr class="border-t border-slate-100">' + r.map(function(c, i){ var col = /^(Won|Healthy|On track)$/.test(c) ? 'text-emerald-600' : /^(Lost|At risk|Slipping)$/.test(c) ? 'text-rose-600' : (i ? 'text-slate-600' : 'font-medium text-slate-900'); return '<td class="' + (i ? '' : 'px-4 ') + 'py-2.5 ' + col + '">' + e(c) + '</td>'; }).join('') + '</tr>'; }).join('');
-      $('[data-sg-srcs]').innerHTML = d.srcs.map(function(c, i){ return '<div class="flex items-center gap-4 px-4 py-3' + (i ? ' border-t border-slate-100' : '') + '"><span class="w-14 text-[12px] text-slate-400">' + c[0] + '</span><span class="flex-1 text-[13.5px] font-medium text-slate-900">' + e(c[1]) + '</span><span class="text-[12.5px] text-slate-500 w-[300px]">' + e(c[2]) + '</span></div>'; }).join('') + '<div class="px-4 py-2.5 border-t border-slate-100 text-[12.5px] text-slate-400">' + (d.src[1] - d.srcs.length) + ' more</div>';
-      var ks = Object.keys(d.splits); if (!by || ks.indexOf(by) < 0) by = ks[0];
-      $('[data-sg-splits]').innerHTML = ks.map(function(k){ return '<button type="button" class="' + (k === by ? 'on' : '') + '" data-sg-by="' + k + '">' + k + '</button>'; }).join('');
-      var s = d.splits[by];
-      $('[data-sg-ctitle]').textContent = 'Patterns by ' + by.toLowerCase(); $('[data-sg-insight]').innerHTML = s.insight;
-      $('[data-sg-head]').innerHTML = '<tr><th>Pattern</th>' + s.cols.map(function(c){ return '<th>' + c[0] + ' <span class="text-slate-400">' + c[1] + '</span></th>'; }).join('') + '</tr>';
-      $('[data-sg-body]').innerHTML = s.rows.map(function(r){ var ps = r[1].map(function(v, i){ return v / s.cols[i][1]; }), mx = Math.max.apply(null, ps), gap = mx - Math.min.apply(null, ps);
-        return '<tr><td class="text-slate-900">' + e(r[0]) + '</td>' + r[1].map(function(v, i){ var p = ps[i]; return '<td><span class="sg-cell' + (gap >= .5 && p === mx ? ' sg-hi' : '') + '" style="background:' + (p >= .75 ? '#ffb59c' : p >= .5 ? '#ffd2c2' : p >= .25 ? '#ffe9e1' : '#fafafa') + '">' + Math.round(p * 100) + '%<small>' + v + ' of ' + s.cols[i][1] + '</small></span></td>'; }).join('') + '</tr>'; }).join('');
       $('[data-sg-plain]').classList.toggle('hidden', cmp); $('[data-sg-compare]').classList.toggle('hidden', !cmp);
       $('[data-sg-cmp] span').textContent = cmp ? 'Done comparing' : 'Compare';
       $('[data-sg-split]').style.display = cmp && tab === 'analyze' ? 'flex' : 'none';
       $$('[data-sg-tab]').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-sg-tab') === tab); });
       $$('[data-sg-pane]').forEach(function(p){ p.classList.toggle('hidden', p.getAttribute('data-sg-pane') !== tab); });
+      $('[data-sg-splits]').innerHTML = Object.keys(SPLIT).map(function(k){ return '<button type="button" class="' + (k === by ? 'on' : '') + '" data-sg-by="' + k + '">' + k + '</button>'; }).join('');
+      var s = SPLIT[by];
+      $('[data-sg-ctitle]').textContent = 'Patterns by ' + by.toLowerCase(); $('[data-sg-insight]').innerHTML = s.insight;
+      $('[data-sg-head]').innerHTML = '<tr><th>Pattern</th>' + s.cols.map(function(c){ return '<th>' + c[0] + ' <span class="text-slate-400">' + c[1] + '</span></th>'; }).join('') + '</tr>';
+      $('[data-sg-body]').innerHTML = s.rows.map(function(r){ var ps = r[1].map(function(v, i){ return v / s.cols[i][1]; }), mx = Math.max.apply(null, ps), gap = mx - Math.min.apply(null, ps);
+        return '<tr><td class="text-slate-900">' + e(r[0]) + '</td>' + r[1].map(function(v, i){ var p = ps[i]; return '<td><span class="sg-cell' + (gap >= .5 && p === mx ? ' sg-hi' : '') + '" style="background:' + (p >= .75 ? '#ffb59c' : p >= .5 ? '#ffd2c2' : p >= .25 ? '#ffe9e1' : '#fafafa') + '">' + Math.round(p * 100) + '%<small>' + v + ' of ' + s.cols[i][1] + '</small></span></td>'; }).join('') + '</tr>'; }).join('');
+    }
+    var KIND = { m:'<path d="M15 10l5-3v10l-5-3z"/><rect x="3" y="6" width="12" height="12" rx="2"/>', e:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>', s:'<path d="M14 3v6M10 15v6M3 10h6M15 14h6"/><rect x="9" y="9" width="6" height="6" rx="1"/>' };
+    var SRC = [['m','Nov 12','Northwind · Demo 2','Northwind','Demo','Daniel K.',''],['m','Nov 12','Globex · QBR','Globex','QBR','Tom H.','add'],['m','Nov 11','Fabrikam · Proposal call','Fabrikam','Proposal call','Sarah M.',''],['m','Nov 10','Acme Corp · Onboarding week 2','Acme Corp','Onboarding','Tom H.',''],['s','Nov 9','#cs-escalations · SSO thread','Acme Corp','Escalation','Tom H.','add'],['e','Nov 6','Acme Corp · Custom reports date','Acme Corp','Check-in','Sarah M.','add'],['m','Nov 4','Litware · internal prep call','Litware','Proposal call','Sarah M.','ex']];
+    function sources(){
+      $('[data-sg-srcs]').innerHTML = '<div class="flex items-center gap-3 px-4 py-2.5 bg-slate-50 text-[12px] text-slate-500"><span class="flex-1">58 sources · newest first</span><button type="button" class="sg-btn" style="padding:3px 10px">+ Add sources</button></div>'
+        + SRC.map(function(s){ var ex = s[6] === 'ex'; return '<div class="sg-srow flex items-center gap-3 px-4 py-3 border-t border-slate-100' + (ex ? ' bg-slate-50/60' : '') + '"><span class="sg-kind"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + KIND[s[0]] + '</svg></span><span class="w-12 text-[12px] text-slate-400">' + s[1] + '</span>'
+          + '<span class="flex-1 min-w-0 text-[13.5px] font-medium ' + (ex ? 'text-slate-400 line-through' : 'text-slate-900') + '">' + e(s[2]) + '</span><span class="sg-tag">' + s[4] + '</span><span class="text-[12px] text-slate-400 w-20">' + s[5] + '</span>'
+          + (s[6] === 'add' ? '<span class="text-[11.5px] text-emerald-600 w-24 text-right">Added by hand</span>' : ex ? '<span class="text-[11.5px] text-rose-500 w-24 text-right">Excluded · <a class="underline cursor-pointer">Undo</a></span>' : '<button type="button" class="sg-ex text-[11.5px] text-slate-400 hover:text-slate-700 w-24 text-right">Exclude</button>') + '</div>'; }).join('')
+        + '<div class="px-4 py-2.5 border-t border-slate-100 text-[12.5px] text-slate-400">51 more</div>';
     }
     function drawer(on){ $('[data-sg-drawer]').style.display = on ? 'flex' : 'none'; $('[data-sg-ov]').classList.toggle('hidden', !on); }
     root.addEventListener('click', function(ev){
@@ -263,25 +239,20 @@
       if ((t = ev.target.closest('[data-sg-by]'))) { by = t.getAttribute('data-sg-by'); render(); return; }
       if (ev.target.closest('[data-sg-open]')) { drawer(true); return; }
       if (ev.target.closest('[data-sg-close]') || ev.target.closest('[data-sg-ov]')) { drawer(false); return; }
-      if ((t = ev.target.closest('[data-sg-rm]'))) { var q = t.getAttribute('data-sg-rm').split('.').map(Number); G.groups[q[0]].rows.splice(q[1], 1); open = null; facets(); return; }
-      if ((t = ev.target.closest('[data-sg-rmg]'))) { G.groups.splice(+t.getAttribute('data-sg-rmg'), 1); open = null; type = G.groups[0].t; by = null; facets(); render(); return; }
-      if ((t = ev.target.closest('[data-sg-gt]'))) { var gi = +t.getAttribute('data-sg-gt'), k = t.getAttribute('data-sg-type'), g = G.groups[gi]; if (g.t !== k) { g.t = k; g.rows = gi === 0 ? defRows(k) : []; } open = null; if (gi === 0) { type = k; by = null; render(); } facets(); return; }
-      if ((t = ev.target.closest('[data-sg-addf]'))) { var to = t.getAttribute('data-sg-to'), gj = to === 'last' ? G.groups.length - 1 : +to; G.groups[gj].rows.push({ f: t.getAttribute('data-sg-addf'), v: [] }); open = gj + '.' + (G.groups[gj].rows.length - 1); facets(); return; }
-      if (ev.target.closest('[data-sg-addgroup]')) { G.groups.push({ op: 'and', t: G.groups.length ? G.groups[G.groups.length - 1].t : 'prospects', rows: [] }); open = 't' + (G.groups.length - 1); facets(); return; }
-      if ((t = ev.target.closest('[data-sg-op]'))) { var gg = G.groups[+t.getAttribute('data-sg-op')]; gg.op = gg.op === 'and' ? 'or' : 'and'; facets(); return; }
+      if ((t = ev.target.closest('[data-sg-rm]'))) { var a = getRow(t.getAttribute('data-sg-rm')); a[0].splice(a[1], 1); open = null; facets(); return; }
+      if ((t = ev.target.closest('[data-sg-rmg]'))) { G.groups.splice(+t.getAttribute('data-sg-rmg'), 1); open = null; facets(); return; }
+      if ((t = ev.target.closest('[data-sg-hx]'))) { var h = t.getAttribute('data-sg-hx').split('-'); HAND[h[0]].splice(+h[1], 1); facets(); return; }
+      if ((t = ev.target.closest('[data-sg-addf]'))) { var to = t.getAttribute('data-sg-to'); if (!G.groups.length) G.groups.push({ op:'and', rows:[] }); var gi = to === 'last' ? G.groups.length - 1 : +to; G.groups[gi].rows.push({ f: +t.getAttribute('data-sg-addf'), v: [] }); open = gi + '.' + (G.groups[gi].rows.length - 1); facets(); return; }
+      if (ev.target.closest('[data-sg-addgroup]')) { G.groups.push({ op:'and', rows:[] }); open = 'addg' + (G.groups.length - 1); facets(); return; }
+      if ((t = ev.target.closest('[data-sg-op]'))) { var k = t.getAttribute('data-sg-op'); if (k !== 'all') { var g = G.groups[+k]; g.op = g.op === 'and' ? 'or' : 'and'; facets(); } return; }
       if (ev.target.closest('[data-sg-gop]')) { G.gop = G.gop === 'and' ? 'or' : 'and'; facets(); return; }
       if ((t = ev.target.closest('[data-sg-open-menu]'))) { var mk = t.getAttribute('data-sg-open-menu'); open = open === mk ? null : mk; facets(); return; }
       if (open && !ev.target.closest('.sg-menu')) { open = null; facets(); }
     });
-    root.addEventListener('change', function(ev){ var t = ev.target.closest('[data-sg-val]'); if (!t) return; var m = t.getAttribute('data-sg-val').split('-'), q = m[0].split('.').map(Number), oi = +m[1], g = G.groups[q[0]], r = g.rows[q[1]], f = field(g.t, r.f);
-      if (f[1] === 'r') r.v = [oi]; else { var k = r.v.indexOf(oi); if (t.checked && k < 0) r.v.push(oi); if (!t.checked && k > -1) r.v.splice(k, 1); r.v.sort(); } facets(); });
-    root.addEventListener('keydown', function(ev){ var t = ev.target.closest('[data-sg-nl]'); if (!t || ev.key !== 'Enter') return; ev.preventDefault(); if (!t.value.trim()) return;
-      var v = t.value, has = function(re){ return re.test(v); }, ks = [];
-      if (has(/prospect|deal|demo|discover|proposal/i)) ks.push('prospects'); if (has(/client|customer|renew/i)) ks.push('clients'); if (has(/meeting|standup|sync|huddle/i)) ks.push('meetings'); if (has(/team/i)) ks.push('teams'); if (has(/project/i)) ks.push('projects');
-      if (!ks.length) ks = ['prospects'];
-      G = { gop: has(/\bor\b/i) ? 'or' : 'and', groups: ks.map(function(k){ return { op: 'and', t: k, rows: defRows(k) }; }) };
-      type = ks[0]; by = null; nlDone = true; nlText = v; open = null; facets(); render(); });
-    facets(); render(); drawer(true);
+    root.addEventListener('change', function(ev){ var t = ev.target.closest('[data-sg-val]'); if (!t) return; var m = t.getAttribute('data-sg-val').split('|'), a = getRow(m[0]), r = a[0][a[1]], oi = +m[1], f = F[r.f];
+      if (f[2] === 'r') r.v = [oi]; else { var k = r.v.indexOf(oi); if (t.checked && k < 0) r.v.push(oi); if (!t.checked && k > -1) r.v.splice(k, 1); r.v.sort(); } facets(); });
+    root.addEventListener('keydown', function(ev){ var t = ev.target.closest('[data-sg-nl]'); if (!t || ev.key !== 'Enter') return; ev.preventDefault(); if (!t.value.trim()) return; nlDone = true; nlText = t.value; open = null; facets(); });
+    facets(); render(); sources(); drawer(true);
   })();
   </script>
 </section>
