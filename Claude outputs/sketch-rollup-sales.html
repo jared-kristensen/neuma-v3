@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roll up · Sales · slicing sketches</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: Inter, system-ui, sans-serif; background:#f8fafc; color:#0f172a; }
+  .frame { background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden; max-width:1240px; }
+  .lab { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#94a3b8; font-family:ui-monospace,monospace; }
+  .tab { font-size:13.5px; color:#64748b; padding:8px 2px; margin-right:22px; border-bottom:2px solid transparent; }
+  .tab.on { color:#0f172a; font-weight:600; border-color:#0f172a; }
+  .seg { display:inline-flex; border:1px solid #e2e8f0; border-radius:9px; padding:2px; background:#f8fafc; }
+  .seg span { font-size:12.5px; padding:5px 11px; border-radius:7px; color:#475569; white-space:nowrap; }
+  .seg span.on { background:#fff; color:#0f172a; font-weight:600; box-shadow:0 1px 2px rgba(15,23,42,.08); }
+  .seg i { font-style:normal; color:#94a3b8; font-weight:500; margin-left:4px; }
+  .dd { font-size:12.5px; border:1px solid #e2e8f0; border-radius:8px; padding:4px 10px; background:#fff; color:#334155; display:inline-flex; gap:6px; align-items:center; }
+  .dd b { font-weight:500; color:#94a3b8; }
+  .card { border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; background:#fff; position:relative; }
+  .card::before { content:''; position:absolute; left:0; right:0; top:0; height:2px; background:linear-gradient(90deg,#FF7A4D,#F59DA6 50%,#C5A6E8); }
+  .ch { padding:10px 14px; display:flex; gap:8px; align-items:center; background:linear-gradient(90deg,#fff6f1,#fdf4f7 50%,#f8f4ff); border-bottom:1px solid #f1f5f9; }
+  .ct { font-size:13px; font-weight:600; }
+  .g { background:linear-gradient(90deg,#e4602f,#d9677f 50%,#9a72d1); -webkit-background-clip:text; background-clip:text; color:transparent; font-size:11px; font-weight:600; }
+  .r { padding:10px 14px; border-top:1px solid #f1f5f9; }
+  .r:first-of-type { border-top:0; }
+  .rt { font-size:13px; font-weight:500; line-height:1.35; }
+  .rm { font-size:11.5px; color:#64748b; margin-top:2px; line-height:1.4; }
+  .chip { font-size:10.5px; font-weight:600; padding:1px 7px; border-radius:99px; background:#f1f5f9; color:#475569; }
+  .hm td { text-align:center; } .hm td.text-left { text-align:left; } .hm td { font-size:12px; padding:7px 4px; }
+  .h0 { color:#cbd5e1; } .h1 { background:#fff1ec; } .h2 { background:#ffd9cc; } .h3 { background:#ffb59c; color:#7c2d12; font-weight:600; }
+</style>
+</head>
+<body class="p-8 space-y-14">
+
+<div>
+  <div class="lab">Screen 4 · Roll up · Sketches</div>
+  <h1 class="text-[24px] font-semibold mt-1">Sales Roll up: how to slice it</h1>
+  <p class="text-[13.5px] text-slate-500 mt-1 max-w-[980px]">One Roll up for all of Sales: 81 deals across Discovery, Demo, Sales meeting and Proposal calls. Slice by stage, rep, region or segment. Rough on purpose. Same data in all three.</p>
+</div>
+
+<!-- shared header -->
+<template id="hdr"></template>
+
+<!-- ============ A ============ -->
+<section>
+  <div class="flex items-baseline justify-between mb-3"><div><div class="text-[16px] font-semibold">A · Stage switch, then Slice by</div><div class="text-[13px] text-slate-500 mt-0.5">The same Summary as every Roll up. A stage switch sits above the tabs and a Slice by row adds rep, region or segment. Everything below follows. Familiar and calm. Comparing two slices means flipping between them.</div></div><div class="text-[16px] font-semibold">8/10</div></div>
+  <div class="frame px-10 py-8">
+    <div class="flex items-center gap-3"><span class="text-[26px]">📈</span><span class="text-[24px] font-semibold tracking-tight">Sales</span></div>
+    <div class="text-[12.5px] text-slate-500 mt-1">81 deals · 4 stages · 512 sources · Last added 40m ago</div>
+    <div class="mt-5 flex items-center justify-between">
+      <div class="seg"><span class="on">All<i>81</i></span><span>Discovery<i>31</i></span><span>Demo<i>23</i></span><span>Sales meeting<i>18</i></span><span>Proposal<i>9</i></span></div>
+      <div class="flex items-center gap-2"><span class="text-[12px] text-slate-400">Slice by</span><span class="dd"><b>Rep</b> All</span><span class="dd"><b>Region</b> All</span><span class="dd"><b>Segment</b> All</span></div>
+    </div>
+    <div class="mt-4 border-b border-slate-200 flex"><span class="tab on">Summary</span><span class="tab">Issues</span><span class="tab">Actions</span><span class="tab">Decisions</span><span class="tab">Contexts</span></div>
+    <div class="mt-5 grid grid-cols-[1fr_330px] gap-5 items-start">
+      <div class="card"><div class="ch"><span class="ct">Needs attention</span><span class="g">suggested by Neuma</span></div>
+        <div class="r"><div class="rt">Northwind’s security doc is 6 days late</div><div class="rm">Promised Oct 28. Their security lead is the blocker. <span class="chip">Demo</span> <span class="chip">Daniel K.</span></div></div>
+        <div class="r"><div class="rt">Three proposals wait on one price sheet</div><div class="rm">Fabrikam, Tailspin and Litware were told it would follow the demo. <span class="chip">Proposal</span> <span class="chip">Sarah M.</span></div></div>
+        <div class="r"><div class="rt">Budget owners missing from first calls</div><div class="rm">27 of 31 discoveries. The 4 that had one reached demo within a week. <span class="chip">Discovery</span></div></div>
+      </div>
+      <div class="card"><div class="ch"><span class="ct">Patterns</span><span class="g">across all stages</span></div>
+        <div class="r"><div class="rt">Gong comes up right after pricing</div><div class="rm">14 deals. Starts in Demo, peaks in Proposal.</div></div>
+        <div class="r"><div class="rt">Data retention is the first security question</div><div class="rm">11 deals. Mostly US and UK.</div></div>
+        <div class="r"><div class="rt">Deals with the budget owner early close faster</div><div class="rm">Proposal in 19 days, not 41.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ B ============ -->
+<section>
+  <div class="flex items-baseline justify-between mb-3"><div><div class="text-[16px] font-semibold">B · Stages as a strip</div><div class="text-[13px] text-slate-500 mt-0.5">Summary opens on the stages side by side: deals in each, the top issue and the top pattern. Click a stage to filter the page. Group by swaps the strip to reps or regions. Shows where the pipeline leaks at a glance. Busier.</div></div><div class="text-[16px] font-semibold">7.5/10</div></div>
+  <div class="frame px-10 py-8">
+    <div class="flex items-center justify-between">
+      <div><div class="flex items-center gap-3"><span class="text-[26px]">📈</span><span class="text-[24px] font-semibold tracking-tight">Sales</span></div><div class="text-[12.5px] text-slate-500 mt-1">81 deals · 512 sources</div></div>
+      <div class="flex items-center gap-2"><span class="text-[12px] text-slate-400">Group by</span><div class="seg"><span class="on">Stage</span><span>Rep</span><span>Region</span><span>Segment</span></div></div>
+    </div>
+    <div class="mt-4 border-b border-slate-200 flex"><span class="tab on">Summary</span><span class="tab">Issues</span><span class="tab">Actions</span><span class="tab">Decisions</span><span class="tab">Contexts</span></div>
+    <div class="mt-5 grid grid-cols-4 gap-3">
+      <div class="card"><div class="ch"><span class="ct">Discovery</span><span class="text-[11.5px] text-slate-500 ml-auto">31 deals</span></div>
+        <div class="r"><div class="text-[10.5px] text-slate-400 font-medium">TOP ISSUE</div><div class="rt mt-0.5">Budget owner missing</div><div class="rm">27 of 31 first calls</div></div>
+        <div class="r"><div class="text-[10.5px] text-slate-400 font-medium">PATTERN</div><div class="rt mt-0.5">“We lose context between calls”</div><div class="rm">12 of 31, same words</div></div>
+        <div class="r"><div class="rm">→ Demo: <span class="font-semibold text-slate-800">74%</span></div></div></div>
+      <div class="card"><div class="ch"><span class="ct">Demo</span><span class="text-[11.5px] text-slate-500 ml-auto">23 deals</span></div>
+        <div class="r"><div class="text-[10.5px] text-slate-400 font-medium">TOP ISSUE</div><div class="rt mt-0.5">Security doc unsent</div><div class="rm">Northwind, 6 days late</div></div>
+        <div class="r"><div class="text-[10.5px] text-slate-400 font-medium">PATTERN</div><div class="rt mt-0.5">No agenda, 15 min over</div><div class="rm">9 deals, no next step</div></div>
+        <div class="r"><div class="rm">→ Meeting: <span class="font-semibold text-slate-800">78%</span></div></div></div>
+      <div class="card"><div class="ch"><span class="ct">Sales meeting</span><span class="text-[11.5px] text-slate-500 ml-auto">18 deals</span></div>
+        <div class="r"><div class="text-[10.5px] text-slate-400 font-medium">TOP ISSUE</div><div class="rt mt-0.5">No champion named</div><div class="rm">7 of 18 deals</div></div>
+        <div class="r"><div class="text-[10.5px] text-slate-400 font-medium">PATTERN</div><div class="rt mt-0.5">Gong asked after price</div><div class="rm">11 of 18</div></div>
+        <div class="r"><div class="rm">→ Proposal: <span class="font-semibold text-rose-600">50%</span></div></div></div>
+      <div class="card"><div class="ch"><span class="ct">Proposal</span><span class="text-[11.5px] text-slate-500 ml-auto">9 deals</span></div>
+        <div class="r"><div class="text-[10.5px] text-slate-400 font-medium">TOP ISSUE</div><div class="rt mt-0.5">One price sheet, 3 waiting</div><div class="rm">Fabrikam, Tailspin, Litware</div></div>
+        <div class="r"><div class="text-[10.5px] text-slate-400 font-medium">PATTERN</div><div class="rt mt-0.5">Annual vs monthly clash</div><div class="rm">Terms differ by rep</div></div>
+        <div class="r"><div class="rm">→ Won: <span class="font-semibold text-slate-800">44%</span></div></div></div>
+    </div>
+    <div class="mt-4 text-[12.5px] text-slate-500">Biggest drop: Sales meeting to Proposal. Neuma links it to no champion being named. <a class="text-indigo-600 font-medium">See the 7 deals</a></div>
+  </div>
+</section>
+
+<!-- ============ C ============ -->
+<section>
+  <div class="flex items-baseline justify-between mb-3"><div><div class="text-[16px] font-semibold">C · Pattern grid</div><div class="text-[13px] text-slate-500 mt-0.5">Patterns as rows, slices as columns, shaded by how many deals. Answers “where does this happen?” in one look. Strong for a sales leader. Too analytical for the Summary; better as its own Patterns view.</div></div><div class="text-[16px] font-semibold">6.5/10</div></div>
+  <div class="frame px-10 py-8">
+    <div class="flex items-center justify-between">
+      <div><div class="flex items-center gap-3"><span class="text-[26px]">📈</span><span class="text-[24px] font-semibold tracking-tight">Sales</span></div><div class="text-[12.5px] text-slate-500 mt-1">81 deals · 512 sources</div></div>
+      <div class="flex items-center gap-2"><span class="text-[12px] text-slate-400">Columns</span><div class="seg"><span class="on">Stage</span><span>Rep</span><span>Region</span><span>Segment</span></div></div>
+    </div>
+    <div class="mt-4 border-b border-slate-200 flex"><span class="tab">Summary</span><span class="tab on">Patterns</span><span class="tab">Issues</span><span class="tab">Actions</span><span class="tab">Decisions</span><span class="tab">Contexts</span></div>
+    <div class="mt-5 card" style="overflow:visible"><div class="ch"><span class="ct">Patterns by stage</span><span class="g">deals where it came up</span></div>
+      <table class="w-full hm">
+        <thead><tr class="text-[11.5px] text-slate-500"><th class="text-left font-medium px-4 py-2 w-[46%]">Pattern</th><th class="font-medium">Discovery</th><th class="font-medium">Demo</th><th class="font-medium">Sales meeting</th><th class="font-medium">Proposal</th><th class="font-medium">All</th></tr></thead>
+        <tbody>
+          <tr class="border-t border-slate-100"><td class="text-left px-4 text-[13px]">Gong comes up right after pricing</td><td class="h1">3</td><td class="h3">11</td><td class="h3">11</td><td class="h2">6</td><td class="font-semibold">14</td></tr>
+          <tr class="border-t border-slate-100"><td class="text-left px-4 text-[13px]">Budget owner missing from the call</td><td class="h3">27</td><td class="h2">9</td><td class="h1">4</td><td class="h0">0</td><td class="font-semibold">29</td></tr>
+          <tr class="border-t border-slate-100"><td class="text-left px-4 text-[13px]">Data retention is the first security question</td><td class="h1">2</td><td class="h3">11</td><td class="h2">6</td><td class="h1">3</td><td class="font-semibold">11</td></tr>
+          <tr class="border-t border-slate-100"><td class="text-left px-4 text-[13px]">Monthly vs annual terms differ by rep</td><td class="h0">0</td><td class="h1">2</td><td class="h2">5</td><td class="h3">7</td><td class="font-semibold">8</td></tr>
+          <tr class="border-t border-slate-100"><td class="text-left px-4 text-[13px]">Teams over 20 reps ask for admin controls</td><td class="h2">8</td><td class="h2">6</td><td class="h1">3</td><td class="h1">2</td><td class="font-semibold">8</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
