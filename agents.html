@@ -211,6 +211,30 @@
 .agv .oc.rtn{color:#94a3b8;font-weight:500}.agv .oc.cls,.agv .oc.snt,.agv .oc.chg{color:#334155}
 .agv .afbar{display:flex;align-items:center;gap:8px;margin:-4px 0 12px;font-size:12.5px;color:#64748b}.agv .afbar b{color:#0f172a;font-weight:500}
 .agv .afbar span{color:#4f46e5;cursor:pointer;margin-left:4px}
+.agv .ihead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
+.agv .ihead h3{margin:0;font-family:var(--geist);font-size:22px;font-weight:600;letter-spacing:-.02em}
+.agv .ihr{display:flex;gap:8px;align-items:center}.agv .ihr .tq input{width:120px}.agv .ihr .scw,.agv .ihr .tq{margin-top:0}
+.agv .itabs{display:flex;gap:26px;border-bottom:1px solid #eef0f4;margin-bottom:14px;font-size:14px;color:#64748b}
+.agv .itabs span{padding:8px 0 11px;cursor:pointer;position:relative}
+.agv .itabs span.on{color:#0f172a;font-weight:500}.agv .itabs span.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#0f172a;border-radius:2px}
+.agv .itabs em{font-style:normal;font-size:12px;color:#94a3b8;margin-left:7px;font-weight:400}
+.agv .igrp{display:flex;align-items:baseline;gap:8px;background:#f4f5f7;border-radius:8px;padding:8px 12px;margin:14px 0 4px;cursor:pointer;font-size:13px}
+.agv .igrp:first-of-type{margin-top:0}
+.agv .igrp b{font-weight:600;color:#0f172a}.agv .igrp .n{color:#64748b}.agv .igrp .gx{margin-left:auto;color:#94a3b8;font-size:12px}
+.agv .igrp .cv{width:10px;color:#94a3b8;font-size:11px}
+.agv .irow{display:grid;grid-template-columns:10px 180px minmax(0,1fr) 104px 84px;gap:10px;align-items:center;padding:11px 12px;border-radius:8px;cursor:pointer;font-size:13.5px}
+.agv .irow.nost{grid-template-columns:10px 180px minmax(0,1fr) 0 120px}.agv .irow:hover{background:#fafafb}.agv .irow.open{background:#f8f9fb}
+.agv .irow .dot{width:6px;height:6px;border-radius:50%;background:transparent}.agv .irow.new .dot{background:#f97316}
+.agv .isrc{display:flex;align-items:center;gap:10px;min-width:0;color:#334155}.agv .isrc span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agv .isrc:hover span:last-child{color:#0f172a;text-decoration:underline;text-decoration-color:#cbd5e1;text-underline-offset:3px}
+.agv .iav{width:24px;height:24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;flex:none}
+.agv .itx{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#94a3b8}
+.agv .itx b{font-weight:600;color:#0f172a;margin-right:8px}.agv .irow.mut .itx b{font-weight:500;color:#334155}
+.agv .ist{font-size:12.5px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.agv .ist.amb{color:#b45309;font-weight:500}
+.agv .itm{font-size:12.5px;color:#94a3b8;text-align:right;white-space:nowrap}
+.agv .iexp{margin:-2px 0 8px 212px;padding:4px 12px 12px;font-size:13px;color:#475569}
+.agv .iexp p{margin:0 0 10px;line-height:1.55}.agv .iexp .g{color:#94a3b8}
+.agv .imore{padding:9px 12px 9px 224px;font-size:12.5px;color:#64748b;cursor:pointer}.agv .imore:hover{color:#0f172a}
 .agn2 .sep{height:1px;background:#eef0f4;margin:14px 8px}
 .agv .sch span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#334155;border:1px solid #e2e8f0;border-radius:999px;padding:4px 11px;cursor:pointer;background:#fff}
 .agv .sch span:hover{border-color:#94a3b8}.agv .sch span.on{background:#0f172a;border-color:#0f172a;color:#fff}
@@ -254,7 +278,7 @@
         <div class="mt-auto pt-4 border-t border-slate-200"><div class="w-full flex items-center gap-2 text-xs px-2 py-1.5"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-pink-500 flex items-center justify-center text-white text-[10px] font-semibold">JK</div><div class="text-left"><div class="font-medium text-slate-900">Jared K.</div><div class="text-slate-500">acmegtm.com</div></div></div></div>
       </aside>
       <nav class="agn2 w-[232px] shrink-0 border-r border-slate-200 px-3 pt-8 pb-6" data-n2></nav>
-      <main class="flex-1 min-w-0 px-12 pt-10 pb-14"><div class="max-w-[880px] mx-auto">
+      <main class="flex-1 min-w-0 px-10 pt-10 pb-14"><div class="max-w-[960px] mx-auto">
         <div class="agv" data-lt="on"><div class="agl0"></div><div class="agd0"></div></div>
       </div></main>
     </div>
@@ -351,11 +375,6 @@
   const cnt=(arr,ki,kk,yi,f)=>v=>arr.filter(x=>(!f||f(x))&&(v==='all'||(v==='me'?!!x[yi]:scOf(x[ki],x[kk])===v))).length;
   const tagFor=(kd,k)=>`<span class="agref" data-go="${kd}:${k}">${MK}${nm(kd,k)}</span>`;
 
-  const needHTML=()=>{const L=NEED.filter(n=>keep(n[3],n[4],n[8]));
-    return `<div class="ah"><div><h3>Needs you</h3><p>${SC==='me'?'Approvals and decisions waiting on you.':'Approvals and decisions waiting on anyone.'}</p></div>${scd(cnt(NEED,3,4,8),ACT)}</div>
-    ${L.length?L.map(n=>`<div class="ny${n[8]?'':' oth'}"><div><b>${n[1]}</b><p>${n[2]}</p><div class="ft"><span class="kd ${n[7]}">${n[7]==='a'?'Approve':'Decide'}</span>${tagFor(n[3],n[4])}${n[8]?'':`<span class="wo">Waiting on ${n[9]}</span>`}</div></div>${n[8]?`<span class="agbt${n[7]==='d'?' ch':''}">${n[5].map((b,i)=>`<span class="${i||n[7]==='d'?'':'y'}" data-ok="${n[0]}" data-i="${i}">${b}</span>`).join('')}</span>`:`<span class="agbt"><span data-nudge="${n[0]}">Nudge</span></span>`}</div>`).join(''):'<div class="empty">Nothing waiting here.</div>'}`;};
-  // ---- Up next and Done as tables, built for a company with 30+ agents ----
-  // Up next: [g, when, sub, title, detail, kd, k, y, to, status]
   let UPX=[
     ['out','Today','4:00 PM','Week of Dec 14 update','Week of Dec 14. Wins, what changed, needs help.','rec',3,1,'40 people','Sends at 4:00 PM'],
     ['out','Today','5:00 PM','Top 3 ticket areas','CSV export leads for the third week.','on',TT,0,'#product-feedback','Sends at 5:00 PM'],
@@ -389,35 +408,6 @@
     ['Support escalation check','on',-1,22,'Every 2 hours',0,'Priya S.']
   ];
   const ROUT_MORE={n:18,runs:63};
-  let OPEN_RT=false, OPEN_DAY=new Set(['Today']), OPEN_ROW=new Set(), DQ='', AF=null, USORT=null, DSORT=null;
-  const inSc=(kd,k,y)=>SC==='all'?true:SC==='me'?!!y:(k<0?SC==='co':scOf(kd,k)===SC);
-  const afOk=name=>!AF||AF===name;
-  const aCell=(kd,k,name)=>`<span class="agref${k<0?' nolink':''}" data-af="${name.replace(/"/g,'&quot;')}" title="Show only ${name.replace(/"/g,'&quot;')}">${MK}${name}</span>`;
-  const sortBy=(L,key,get)=>key?[...L].sort((a,b)=>String(get(a,key)).localeCompare(String(get(b,key)),undefined,{numeric:true})):L;
-  const th=(cols,cur,attr)=>`<thead><tr>${cols.map(c=>c[0]?`<th style="${c[2]||''}" data-${attr}="${c[0]}" class="${cur===c[0]?'on':''}">${c[1]}${cur===c[0]?' ↓':''}</th>`:`<th style="${c[2]||''}"></th>`).join('')}</tr></thead>`;
-  const afBar=()=>AF?`<div class="afbar">Showing only <b>${AF}</b><span data-afx>Clear ✕</span></div>`:'';
-
-  const UCOLS=[['when','When','width:150px'],['what','What'],['agent','Agent','width:200px'],['to','To','width:150px']];
-  const whenTxt=x=>x[0]==='out'?x[1]+' '+x[2]:x[0]==='wait'?'Waiting '+x[1]:x[9];
-  const uget=(r,key)=>{const x=r[0]; return key==='when'?whenTxt(x):key==='what'?x[3]:key==='agent'?nm(x[5],x[6]):x[8];};
-  const uRow=(x,i)=>{const key='u'+i, p=PAUSED.has('x'+i), o=OPEN_ROW.has(key), can=x[7]||ownIt(x[5],x[6]);
-    return `<tr class="r${p?' paused':''}${o?' open':''}" data-row="${key}" title="${x[4].replace(/"/g,'&quot;')}"><td class="wh">${p?'Paused':whenTxt(x)}</td><td class="wt"><b>${x[3]}</b></td><td>${aCell(x[5],x[6],nm(x[5],x[6]))}</td><td class="mut">${x[8]}</td></tr>
-      ${o?`<tr class="det"><td></td><td colspan="3"><div class="dl">${x[4]}${x[0]==='wait'?' '+x[9]+'.':''}</div>${can?`<span class="act">${p?`<span data-ux="resume" data-i="${i}">Resume</span>`:(x[0]==='out'?`<span data-ux="run" data-i="${i}">Send now</span>`:x[0]==='wait'?`<span data-ux="nudge" data-i="${i}">Nudge</span>`:'')+`<span data-ux="pause" data-i="${i}">Pause</span>`}</span>`:''}</td></tr>`:''}`;};
-  const uGroup=(g,label,hint)=>{const L=sortBy(UPX.map((x,i)=>[x,i]).filter(([x])=>x[0]===g&&inSc(x[5],x[6],x[7])&&afOk(nm(x[5],x[6]))),USORT,uget);
-    return L.length?`<tr class="grp"><td colspan="4">${label} · ${L.length}<span class="hint">${hint}</span></td></tr>${L.map(([x,i])=>uRow(x,i)).join('')}`:'';};
-  const rtL=()=>ROUT.filter(r=>inSc(r[1],r[2],r[5])&&afOk(r[0]));
-  const rtTotals=()=>{const L=rtL(); let n=L.length, runs=L.reduce((a,r)=>a+r[3],0); if((SC==='co'||SC==='all')&&!AF){n+=ROUT_MORE.n; runs+=ROUT_MORE.runs;} return [n,runs];};
-  const upHTML=()=>{const f=g=>UPX.filter(x=>x[0]===g&&inSc(x[5],x[6],x[7])&&afOk(nm(x[5],x[6]))).length, [an,runs]=rtTotals();
-    const c=v=>{const o=SC; SC=v; const n=UPX.filter(x=>x[0]!=='event'&&inSc(x[5],x[6],x[7])).length; SC=o; return n;};
-    const rt=rtL();
-    return `<div class="ah"><div><h3>Up next</h3><p>This week, ${f('out')} ${f('out')===1?'thing':'things'} will reach someone and ${f('wait')} ${f('wait')===1?'is':'are'} waiting on a person. ${runs} routine ${runs===1?'run happens':'runs happen'} quietly.</p></div>${scd(c,ACT)}</div>${afBar()}
-    <table class="tbl">${th(UCOLS,USORT,'us')}<tbody>
-    ${uGroup('out','Will go out','Sent, posted or shared')}${uGroup('wait','Waiting on a person','Neuma nudges them')}${uGroup('event','Waiting on an event','')}
-    ${rt.length?`<tr class="grp tog" data-rt><td colspan="4">Routine · ${runs} runs<span class="hint">Checks and updates that go nowhere unless something is found</span><span class="tgl">${OPEN_RT?'Hide':'Show '+an+' agents'}</span></td></tr>
-    ${OPEN_RT?rt.map(r=>`<tr class="r"><td class="wh">${r[4]}</td><td class="wt rtw">${r[3]} ${r[3]===1?'run':'runs'} this week</td><td>${aCell(r[1],r[2],r[0])}</td><td></td></tr>`).join('')+((SC==='co'||SC==='all')&&!AF?`<tr class="r"><td></td><td class="wt mut">+ ${ROUT_MORE.n} more agents · ${ROUT_MORE.runs} runs</td><td colspan="2"></td></tr>`:''):''}`:''}
-    </tbody></table>`;};
-
-  // Done. Worth knowing: [day, outcome, title, detail, kd, k, y]
   let WK=[
     ['Today','Escalated','Hooli flagged as at risk to Sarah M.','They said they are looking at other options. $180K account.','on',0,1],
     ['Today','Sent','Export bug raised with Engineering','It came up in 4 Support weeklies. It is now on the board.','on',0,1],
@@ -447,22 +437,60 @@
       ['Product feedback loop','on',1,9,'9 calls read · 1 bug sent',0,['Sent the Globex CSV export bug']]
     ]};
   const DAYSUM={'Today':{me:[38,4],co:[142,24],all:[151,27]},'Yesterday':{me:[41,6],co:[131,23],all:[138,25]},'Dec 16':{me:[35,5],co:[127,22],all:[133,24]},'Dec 15':{me:[29,5],co:[118,21],all:[121,22]}};
-  const OUTC={Escalated:'esc',Sent:'snt',Changed:'chg',Flagged:'flg',Closed:'cls',Decided:'snt',Routine:'rtn'};
-  const DCOLS=[['outcome','Outcome','width:104px'],['what','What'],['agent','Agent','width:200px'],['runs','Runs','width:80px;text-align:right']];
+  // ---- Inbox: Needs you, Up next, Done as one calm list ----
+  let OPEN_RT=false, OPEN_DAY=new Set(['Today']), OPEN_ROUT=new Set(), OPEN_ROW=new Set(), DQ='', AF=null, COLL=new Set();
+  const inSc=(kd,k,y)=>SC==='all'?true:SC==='me'?!!y:(k<0?SC==='co':scOf(kd,k)===SC);
+  const afOk=name=>!AF||AF===name;
+  const AVC=['#fde7dc','#e8e6fb','#dcf2e9','#fdf0d5','#e3eefc','#f6e2ef'], AVT=['#c2410c','#4338ca','#047857','#b45309','#1d4ed8','#be185d'];
+  const hsh=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%6;
+  const av=name=>{const h=hsh(name); return `<span class="iav" style="background:${AVC[h]};color:${AVT[h]}">${name[0]}</span>`;};
+  const src=name=>`<span class="isrc" data-af="${name.replace(/"/g,'&quot;')}" title="Show only ${name.replace(/"/g,'&quot;')}">${av(name)}<span>${name}</span></span>`;
+  const grp=(id,label,n,extra)=>`<div class="igrp" data-coll="${id}"><span class="cv">${COLL.has(id)?'›':'⌄'}</span><b>${label}</b><span class="n">${n}</span>${extra?`<span class="gx">${extra}</span>`:''}</div>`;
+  const row=(o)=>`<div class="irow${o.status?'':' nost'}${o.dot?' new':''}${o.open?' open':''}${o.muted?' mut':''}" data-row="${o.key}"><span class="dot"></span>${src(o.agent)}<span class="itx"><b>${o.title}</b><span>${o.detail}</span></span><span class="ist ${o.stc||''}">${o.status||''}</span><span class="itm">${o.time||''}</span></div>${o.open&&o.more?`<div class="iexp">${o.more}</div>`:''}`;
+  const afBar=()=>AF?`<div class="afbar">Showing only <b>${AF}</b><span data-afx>Clear ✕</span></div>`:'';
+  const TABS=[['needs','Needs you'],['up','Up next'],['done','Done']];
+  const cntNeed=()=>NEED.filter(n=>keep(n[3],n[4],n[8])).length, cntUp=()=>UPX.filter(x=>x[0]!=='event'&&inSc(x[5],x[6],x[7])).length;
+  const inboxHead=(c,opts)=>`<div class="ihead"><h3>Inbox</h3><div class="ihr">${view==='done'?`<label class="tq"><svg viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="text" data-dq placeholder="Search" value="${DQ.replace(/"/g,'&quot;')}"></label>`:''}${scd(c,opts)}</div></div>
+    <div class="itabs">${TABS.map(([v,l])=>`<span class="${view===v?'on':''}" data-view="${v}">${l}${v==='needs'?`<em>${cntNeed()}</em>`:v==='up'?`<em>${cntUp()}</em>`:''}</span>`).join('')}</div>${afBar()}`;
+
+  // Needs you
+  const NT={p1:'Today',h1:'Today',b1:'Yesterday',c1:'Dec 16',m1:'4 days',s1:'2 days',q1:'Mon'};
+  const needHTML=()=>{const L=NEED.filter(n=>keep(n[3],n[4],n[8])&&afOk(nm(n[3],n[4])));
+    const c=v=>{const o=SC; SC=v; const n=NEED.filter(x=>keep(x[3],x[4],x[8])).length; SC=o; return n;};
+    const mine=L.filter(n=>n[8]), oth=L.filter(n=>!n[8]);
+    const r=n=>{const key='n|'+n[0], open=OPEN_ROW.has(key);
+      return row({key,dot:n[8],open,agent:nm(n[3],n[4]),title:n[1],detail:n[2],status:n[8]?(n[7]==='a'?'Approve':'Decide'):'Waiting on '+n[9].split(' · ')[0],stc:n[8]&&n[7]==='d'?'amb':'',time:NT[n[0]]||'',
+        more:`<p>${n[2]}</p>${n[8]?`<div class="agbt${n[7]==='d'?' ch':''}">${n[5].map((b,i)=>`<span class="${i||n[7]==='d'?'':'y'}" data-ok="${n[0]}" data-i="${i}">${b}</span>`).join('')}</div>`:`<div class="agbt"><span data-nudge="${n[0]}">Nudge ${n[9].split(' · ')[0]}</span></div>`}`});};
+    return `${inboxHead(c,ACT)}
+      ${mine.length?grp('nw','Waiting on you',mine.length)+(COLL.has('nw')?'':mine.map(r).join('')):''}
+      ${oth.length?grp('no','Waiting on others',oth.length)+(COLL.has('no')?'':oth.map(r).join('')):''}
+      ${L.length?'':'<div class="empty">Nothing needs you. Your agents are working.</div>'}`;};
+
+  // Up next
+  const whenTxt=x=>x[0]==='out'?x[1]+' '+x[2]:x[0]==='wait'?x[1]:x[9];
+  const upHTML=()=>{const c=v=>{const o=SC; SC=v; const n=UPX.filter(x=>x[0]!=='event'&&inSc(x[5],x[6],x[7])).length; SC=o; return n;};
+    const sec=(g,id,label)=>{const L=UPX.map((x,i)=>[x,i]).filter(([x])=>x[0]===g&&inSc(x[5],x[6],x[7])&&afOk(nm(x[5],x[6]))); if(!L.length) return '';
+      return grp(id,label,L.length)+(COLL.has(id)?'':L.map(([x,i])=>{const key='u|'+i, p=PAUSED.has('x'+i), can=x[7]||ownIt(x[5],x[6]);
+        return row({key,open:OPEN_ROW.has(key),muted:p,agent:nm(x[5],x[6]),title:x[3],detail:x[0]==='wait'?x[8]+' · '+x[9]+'. '+x[4]:'To '+x[8]+' · '+x[4],status:p?'Paused':'',time:x[0]==='wait'?'Waiting '+x[1]:whenTxt(x),
+          more:`<p>${x[4]}</p>${can?`<div class="agbt">${p?`<span data-ux="resume" data-i="${i}">Resume</span>`:(x[0]==='out'?`<span class="y" data-ux="run" data-i="${i}">Send now</span>`:x[0]==='wait'?`<span class="y" data-ux="nudge" data-i="${i}">Nudge</span>`:'')+`<span data-ux="pause" data-i="${i}">Pause</span>`}</div>`:''}`});}).join(''));};
+    const rt=ROUT.filter(r=>inSc(r[1],r[2],r[5])&&afOk(r[0])); let runs=rt.reduce((a,r)=>a+r[3],0), an=rt.length; if((SC==='co'||SC==='all')&&!AF){runs+=ROUT_MORE.runs; an+=ROUT_MORE.n;}
+    return `${inboxHead(c,ACT)}${sec('out','uo','Will go out')}${sec('wait','uw','Waiting on a person')}${sec('event','ue','Waiting on an event')}
+      ${rt.length?grp('ur','Routine',runs+' runs','Checks that only speak up when they find something')+(OPEN_RT?rt.map(r=>row({key:'r|'+r[0],agent:r[0],title:r[3]+(r[3]===1?' run':' runs')+' this week',detail:'Owned by '+r[6],status:'',time:'Next '+r[4]})).join('')+((SC==='co'||SC==='all')&&!AF?`<div class="imore">${ROUT_MORE.n} more agents · ${ROUT_MORE.runs} runs</div>`:'')+`<div class="imore" data-rt>Hide</div>`:`<div class="imore" data-rt>Show ${an} agents</div>`):''}`;};
+
+  // Done
+  const OUTS={Escalated:'amb',Flagged:'amb'};
   const qm=t=>!DQ||t.toLowerCase().includes(DQ.toLowerCase());
-  const dget=(x,key)=>key==='outcome'?x.o:key==='what'?x.t:key==='agent'?x.a:String(x.n).padStart(4,'0');
-  const daySec=d=>{const sum=DAYSUM[d], s=sum[SC==='sh'?'co':SC]||sum.all;
-    const wk=WK.filter(x=>x[0]===d&&inSc(x[4],x[5],x[6])&&afOk(nm(x[4],x[5]))&&qm(x[2]+' '+x[3])).map(x=>({o:x[1],t:x[2],det:x[3],kd:x[4],k:x[5],a:nm(x[4],x[5]),n:1,key:'w|'+d+'|'+x[2]}));
-    const rs=(RUNS[d]||[]).filter(r=>inSc(r[1],r[2],r[5])&&afOk(r[0])&&qm(r[0]+' '+r[4]+' '+r[6].join(' '))).map(r=>({o:'Routine',t:r[4],det:r[6].join(' · ')+(r[3]>r[6].length?` · and ${r[3]-r[6].length} more`:''),kd:r[1],k:r[2],a:r[0],n:r[3],key:'r|'+d+'|'+r[0]}));
-    const open=OPEN_DAY.has(d)||!!DQ||!!AF;
-    const rows=[...sortBy(wk,DSORT,dget),...sortBy(rs,DSORT,dget)];
-    return `<tr class="grp tog" data-day="${d}"><td colspan="4"><b>${d}</b><span class="hint">${s[0]} runs across ${s[1]} agents</span><span class="tgl">${wk.length?wk.length+' worth knowing':'Nothing to flag'} ${open?'⌃':'⌄'}</span></td></tr>
-    ${open?rows.map(x=>{const o=OPEN_ROW.has(x.key); return `<tr class="r${x.o==='Routine'?' rt':''}${o?' open':''}" data-row="${x.key}" title="${x.det.replace(/"/g,'&quot;')}"><td><span class="oc ${OUTC[x.o]||''}">${x.o}</span></td><td class="wt"><b>${x.t}</b></td><td>${aCell(x.kd,x.k,x.a)}</td><td class="mut" style="text-align:right">${x.o==='Routine'?x.n:''}</td></tr>${o?`<tr class="det"><td></td><td colspan="3">${x.det}</td></tr>`:''}`;}).join('')||`<tr class="r"><td></td><td class="mut" colspan="3">Nothing matches.</td></tr>`:''}`;};
   const DAYS=['Today','Yesterday','Dec 16','Dec 15'];
-  const doneBody=()=>`<table class="tbl">${th(DCOLS,DSORT,'ds')}<tbody>${DAYS.map(daySec).join('')}</tbody></table>`;
+  const dayList=()=>DAYS.map(d=>{const sum=DAYSUM[d], s=sum[SC==='sh'?'co':SC]||sum.all;
+    const wk=WK.filter(x=>x[0]===d&&inSc(x[4],x[5],x[6])&&afOk(nm(x[4],x[5]))&&qm(x[2]+' '+x[3]));
+    const rs=(RUNS[d]||[]).filter(r=>inSc(r[1],r[2],r[5])&&afOk(r[0])&&qm(r[0]+' '+r[4]+' '+r[6].join(' ')));
+    const open=OPEN_DAY.has(d)||!!DQ||!!AF, ro=OPEN_ROUT.has(d)||!!DQ;
+    return `<div class="igrp" data-day="${d}"><span class="cv">${open?'⌄':'›'}</span><b>${d}</b><span class="n">${wk.length?wk.length+' worth knowing':'Nothing to flag'}</span><span class="gx">${s[0]} runs across ${s[1]} agents</span></div>
+    ${open?wk.map(x=>{const key='w|'+d+'|'+x[2]; return row({key,dot:d==='Today'&&x[6],open:OPEN_ROW.has(key),agent:nm(x[4],x[5]),title:x[2],detail:x[3],status:x[1],stc:OUTS[x[1]]||'',time:d==='Today'?'':d,more:`<p>${x[3]}</p>`});}).join('')
+      +(rs.length?(ro?rs.map(r=>{const key='r|'+d+'|'+r[0]; return row({key,open:OPEN_ROW.has(key),muted:1,agent:r[0],title:r[4],detail:r[6].join(' · '),status:'Routine',time:'',more:`<p>${r[6].join('<br>')}${r[3]>r[6].length?`<br><span class="g">and ${r[3]-r[6].length} more</span>`:''}</p>`});}).join('')+`<div class="imore" data-rout="${d}">Hide routine</div>`:`<div class="imore" data-rout="${d}">Show ${rs.length} routine ${rs.length===1?'agent':'agents'} · ${rs.reduce((a,r)=>a+r[3],0)} runs</div>`):''):''}`;}).join('');
+  const doneBody=dayList;
   const doneHTML=()=>{const c=v=>{const o=SC; SC=v; const n=WK.filter(x=>x[0]==='Today'&&inSc(x[4],x[5],x[6])).length; SC=o; return n;};
-    return `<div class="ah"><div><h3>Done</h3><p>The few worth knowing first. The rest folded by agent.</p></div><div class="dhr"><label class="tq"><svg viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="text" data-dq placeholder="Search" value="${DQ.replace(/"/g,'&quot;')}"></label>${scd(c,ACT)}</div></div>${afBar()}
-    <div data-dbody>${doneBody()}</div>`;};
+    return `${inboxHead(c,ACT)}<div data-dbody>${dayList()}</div>`;};
 
   // ---- All agents ----
   const nxt=(kd,k)=>{const u=UP.find((x,i)=>x[6]===kd&&x[7]===k&&x[2]!=='event'&&!PAUSED.has(i)); return u?'Next '+(u[0]==='Today'?'today':u[1]&&u[0].length<4?u[0]+' '+u[1].split(' ')[1]:u[0]):(UP.some(x=>x[6]===kd&&x[7]===k&&x[2]==='event')?'On event':'');};
@@ -557,9 +585,7 @@
   let view='needs', sel=null, lt='on', from='all';
   const yN=()=>NEED.filter(n=>n[8]).length, yU=()=>UPX.filter(x=>x[0]!=='event'&&x[7]).length;
   const navHTML=()=>`<div class="nw${view==='new'?' on':''}" data-view="new">+ New agent</div>
-    <div class="it${view==='needs'?' on':''}" data-view="needs"><span>Needs you</span>${yN()?`<em>${yN()}</em>`:''}</div>
-    <div class="it${view==='up'?' on':''}" data-view="up"><span>Up next</span><small class="n">${yU()}</small></div>
-    <div class="it${view==='done'?' on':''}" data-view="done"><span>Done</span></div>
+    <div class="it${['needs','up','done'].includes(view)?' on':''}" data-view="needs"><span>Inbox</span>${yN()?`<em>${yN()}</em>`:''}</div>
     <div class="sep"></div>
     <div class="it${view==='all'||(view==='agent'&&from==='all')?' on':''}" data-view="all"><span>All agents</span><small class="n">${REG.length}</small></div>
     <div class="it${view==='tpl'||(view==='agent'&&from==='tpl')?' on':''}" data-view="tpl"><span>Templates</span><small class="n">${tplFree()}</small></div>`;
@@ -590,6 +616,8 @@
       else {UPX.splice(i,1); WK.unshift(['Today','Sent',x[3],'Sent now, ahead of schedule.',x[5],x[6],1]);}
       render(); return;}
     if(e.target.closest('[data-rt]')){OPEN_RT=!OPEN_RT; render(); return;}
+    const co=e.target.closest('[data-coll]'); if(co){const k=co.dataset.coll; if(k==='ur'){OPEN_RT=!OPEN_RT;} else {COLL.has(k)?COLL.delete(k):COLL.add(k);} render(); return;}
+    const rto=e.target.closest('[data-rout]'); if(rto){const d=rto.dataset.rout; OPEN_ROUT.has(d)?OPEN_ROUT.delete(d):OPEN_ROUT.add(d); render(); return;}
     const dy=e.target.closest('[data-day]'); if(dy){const d=dy.dataset.day; OPEN_DAY.has(d)?OPEN_DAY.delete(d):OPEN_DAY.add(d); render(); return;}
     const af=e.target.closest('[data-af]'); if(af){AF=AF===af.dataset.af?null:af.dataset.af; render(); return;}
     if(e.target.closest('[data-afx]')){AF=null; render(); return;}
