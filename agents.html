@@ -139,7 +139,7 @@
 .agv .ah{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .agv .scw{position:relative;flex:none;margin-top:2px}
 .agv .scd{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 12px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;font-size:13px;color:#334155;cursor:pointer}
-.agv .scd:hover{border-color:#cbd5e1}.agv .scd svg{color:#94a3b8}
+.agv .scd:hover{border-color:#cbd5e1}.agv .scd em{font-style:normal;color:#94a3b8}.agv .scd svg{color:#94a3b8}
 .agv .scmenu{position:absolute;top:calc(100% + 6px);right:0;z-index:30;min-width:240px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:4px;box-shadow:0 16px 40px -8px rgba(15,23,42,.2),0 2px 8px -2px rgba(15,23,42,.1);font-family:Inter,sans-serif;letter-spacing:0}
 .agv .scmenu>div{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;cursor:pointer}
 .agv .scmenu>div:hover{background:#f8fafc}.agv .scmenu>div.on{background:#f1f5f9}
@@ -281,7 +281,7 @@
   const SCL={me:'Yours',co:'Company',sh:'Shared',all:'All'};
   const SCD={me:'Involves you',co:'From company agents',sh:'Shared by teammates',all:'Everything you can see'};
   const ACT=['me','co','all'], EVERY=['me','co','sh','all'];
-  const scd=(L,opts)=>`<span class="scw"><span class="scd" data-scm>${SCL[SC]}<svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${MENU?`<div class="scmenu">${opts.map(v=>`<div class="${SC===v?'on':''}" data-sc="${v}"><span><b>${SCL[v]}</b><small>${SCD[v]}</small></span><i>${L(v)}</i></div>`).join('')}</div>`:''}</span>`;
+  const scd=(L,opts)=>`<span class="scw"><span class="scd" data-scm><em>Show</em>${SCL[SC]}<svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${MENU?`<div class="scmenu">${opts.map(v=>`<div class="${SC===v?'on':''}" data-sc="${v}"><span><b>${SCL[v]}</b><small>${SCD[v]}</small></span><i>${L(v)}</i></div>`).join('')}</div>`:''}</span>`;
   const cnt=(arr,ki,kk,yi,f)=>v=>arr.filter(x=>(!f||f(x))&&(v==='all'||(v==='me'?!!x[yi]:scOf(x[ki],x[kk])===v))).length;
   const tagFor=(kd,k)=>`<span class="agtag" data-go="${kd}:${k}">${nm(kd,k)}</span>`;
 
