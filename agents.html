@@ -124,6 +124,18 @@
 .agv .nmi{font:inherit;font-weight:600;font-size:14px;border:0;border-bottom:1px dashed #cbd5e1;outline:0;padding:0 0 1px;min-width:260px;color:#0f172a;background:transparent}
 .agv .typing{display:inline-flex;gap:4px}.agv .typing i{width:6px;height:6px;border-radius:50%;background:#cbd5e1;animation:tp 1s infinite}.agv .typing i:nth-child(2){animation-delay:.15s}.agv .typing i:nth-child(3){animation-delay:.3s}
 @keyframes tp{0%,100%{opacity:.3}50%{opacity:1}}
+.agv .un{display:flex;align-items:flex-start;gap:12px;padding:11px 14px;border-top:1px solid #eef0f4}.agv .un:first-child{border-top:0}
+.agv .un .w{width:86px;flex:none;font-size:12px;color:#0f172a;font-weight:500;padding-top:1px}.agv .un .w small{display:block;font-weight:400;color:#94a3b8;font-size:11px}
+.agv .un>div.b{flex:1;min-width:0}.agv .un b{font-size:13.5px;font-weight:500;display:block}
+.agv .un .r{display:flex;align-items:center;gap:7px;margin-top:3px;font-size:12.5px;color:#64748b}
+.agv .un .wt{font-size:10.5px;font-weight:500;border-radius:5px;padding:0 6px;line-height:17px;white-space:nowrap;flex:none}
+.agv .wt.time{background:#eef2ff;color:#4338ca}.agv .wt.event{background:#f0fdf4;color:#15803d}.agv .wt.source{background:#f1f5f9;color:#475569}.agv .wt.person{background:#fff7ed;color:#c2410c}
+.agv .un .agtag{cursor:pointer;margin-top:6px;display:inline-block}
+.agv .un .act{display:flex;gap:6px;flex:none;opacity:.55;transition:opacity .15s}.agv .un:hover .act{opacity:1}
+.agv .un .act span{font-size:11.5px;font-weight:500;padding:4px 9px;border-radius:7px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;white-space:nowrap}
+.agv .un.paused b,.agv .un.paused .w{color:#94a3b8}
+.agv .uplater{font-size:12.5px;color:#4f46e5;cursor:pointer;margin:10px 0 0}
+.agn2 .it small.n{font-family:Inter,sans-serif;font-size:11px;color:#94a3b8}
 .agv .agds.agdc{background:#fffdf7}.agv .agds.agdc>em{color:#b45309}.agv .agds.agdc .agli{font-weight:500}
 </style>
 </head>
@@ -193,6 +205,21 @@
     ['Dec 4','Process check','Flagged a late handover','Initech closed on Nov 27. Kickoff is due within 5 days of signature.','on',4],
     ['Dec 2','Handover and onboarding plan','Sent the Initech handover to Sarah M.','Promises, stakeholders and open concerns from 6 sales calls.','trg',1]
   ];
+  // Up next: [when, sub, group, title, reason, type, kind, k, action]
+  let UP=[
+    ['Today','2:00 PM','week','Nudge Daniel K. to send the Pendo proposal','You approved it this morning. It has not gone to Pendo yet.','person','trg',0,'Nudge now'],
+    ['Today','~20 min','week','Write up the Hooli quarterly review','Waiting on the Zoom transcript. It usually lands 20 minutes after the call.','source','on',0,'Check now'],
+    ['Today','4:00 PM','week','Send the week of Dec 14 update to the COO','Goes out every Friday afternoon.','time','rec',3,'Run now'],
+    ['Mon','Dec 21','week','Send Product the weekly feature request roll up','Custom reports is still the top request. 7 accounts.','time','on',1,'Run now'],
+    ['Tue','Dec 22','week','Follow up actions from the leadership sync','Runs once the sync ends and the transcript is in.','event','on',0,'Run now'],
+    ['Wed','Dec 23','week','Check the Figma kickoff is booked','Due within 5 days of signature. Figma signed on Dec 18.','time','on',4,'Run now'],
+    ['Closed Won','Pendo','event','Write the Pendo handover','Runs when Pendo is marked Closed Won in Salesforce.','event','trg',1,''],
+    ['Asked','Any prospect','event','Draft a proposal for the next prospect who asks','Figma and Stripe are the closest. Neither has asked yet.','event','trg',0,''],
+    ['Jan 5','','later','Check every top 20 account has an exec sponsor','Runs on the first Monday of each month.','time','on',4,'Run now'],
+    ['Jan 20','','later','Start the February board pack','2 weeks before the Feb 3 board meeting.','time','rec',1,'Start now']
+  ];
+  const PAUSED=new Set(); let LATER=false;
+  const WT={time:'Time',event:'Event',source:'Source',person:'Person'};
   const MK='<svg><use href="#mk"/></svg>';
   const TYP={on:'Always on',trg:'Triggered',rec:'Operating rhythm'};
 
@@ -226,6 +253,9 @@
   const needHTML=()=>`<div class="ah"><div><h3>Needs you</h3><p>Approvals and decisions from your agents.</p></div></div>${NEED.length?NEED.map(n=>`<div class="ny"><div><span class="kd ${n[7]}">${n[7]==='a'?'Approve':'Decide'}</span><b>${n[1]}</b><p>${n[2]}</p><div class="from" data-go="${n[3]}:${n[4]}">${MK}${nm(n[3],n[4])} ›</div></div><span class="agbt${n[7]==='d'?' ch':''}">${n[5].map((b,i)=>`<span class="${i||n[7]==='d'?'':'y'}" data-ok="${n[0]}" data-i="${i}">${b}</span>`).join('')}</span></div>`).join(''):'<div class="empty">Nothing needs you. Your agents are working.</div>'}`;
   const doneHTML=()=>{const days=[...new Set(DONE.map(x=>x[0]))];
     return `<div class="ah"><div><h3>Done</h3><p>What your agents finished.</p></div></div>${days.map(d=>`<div class="day">${d}</div><div class="aglist" style="margin-bottom:0">${DONE.filter(x=>x[0]===d).map(x=>`<div class="dn"><div><b>${x[2]}</b><span class="x">${x[3]}</span></div><span class="agtag" data-go="${x[4]}:${x[5]}">${x[1]}</span></div>`).join('')}</div>`).join('')}`;};
+  const upRow=(x,i)=>`<div class="un${PAUSED.has(i)?' paused':''}"><div class="w">${x[0]}${x[1]?`<small>${x[1]}</small>`:''}</div><div class="b"><b>${x[3]}</b><div class="r"><span class="wt ${x[5]}">${WT[x[5]]}</span>${PAUSED.has(i)?'Paused.':x[4]}</div><span class="agtag" data-go="${x[6]}:${x[7]}">${nm(x[6],x[7])}</span></div><span class="act">${PAUSED.has(i)?`<span data-up="resume" data-i="${i}">Resume</span>`:`${x[8]?`<span data-up="run" data-i="${i}">${x[8]}</span>`:''}<span data-up="pause" data-i="${i}">Pause</span>`}</span></div>`;
+  const upGroup=(g,label)=>{const L=UP.map((x,i)=>[x,i]).filter(([x])=>x[2]===g); return L.length?`<div class="day">${label}</div><div class="aglist" style="margin-bottom:0">${L.map(([x,i])=>upRow(x,i)).join('')}</div>`:'';};
+  const upHTML=()=>`<div class="ah"><div><h3>Up next</h3><p>What your agents will do, and what they are waiting on.</p></div></div>${upGroup('week','Next 7 days')}${upGroup('event','Waiting on an event')}${LATER?upGroup('later','Later'):`<div class="uplater" data-uplater>Show later (${UP.filter(x=>x[2]==='later').length})</div>`}`;
   const SUG=['Tell Product when the same bug comes up 3 times','Every Monday, send me the renewals due in 90 days','Flag deals that go quiet for 10 days after pricing'];
   const SPEC={
     [SUG[0]]:{n:'Repeated bugs to Product',kd:'on',sp:[['When','The same bug is raised by 3 or more customers'],['Where','All Customer Contexts'],['Then','Open a ticket for Product with the accounts and quotes'],['Approval','Sends automatically']]},
@@ -262,17 +292,19 @@
   let view='needs', sel=null, tab='jobs';
   const navHTML=()=>`<div class="nw${view==='new'?' on':''}" data-view="new">+ New agent</div>
     <div class="it${view==='needs'?' on':''}" data-view="needs"><span>Needs you</span>${NEED.length?`<em>${NEED.length}</em>`:''}</div>
+    <div class="it${view==='up'?' on':''}" data-view="up"><span>Up next</span><small class="n">${UP.filter(x=>x[2]==='week').length}</small></div>
     <div class="it${view==='done'?' on':''}" data-view="done"><span>Done</span></div>
     <div class="lb">Your agents</div>
     ${MINE.map(([kd,k])=>{const off=OFF.has(kd+':'+k), c=NEED.filter(n=>n[3]===kd&&n[4]===k).length;
-      return `<div class="ag2${view==='agent'&&sel&&sel[0]===kd&&sel[1]===k?' on':''}${off?' off':''}" data-go="${kd}:${k}"><i></i><div><b>${nm(kd,k)}</b><small>${TYP[kd]}${off?' · Off':c?` · <u>${c} needs you</u>`:''}</small></div></div>`;}).join('')}
+      return `<div class="ag2${view==='agent'&&sel&&sel[0]===kd&&sel[1]===k?' on':''}${off?' off':''}" data-go="${kd}:${k}"><i></i><div><b>${nm(kd,k)}</b><small>${TYP[kd]}${off?' · Off':c?` · <u>${c} needs you</u>`:nx(kd,k)}</small></div></div>`;}).join('')}
     <div class="lb">Start from</div>
     <div class="it${view==='templates'||(view==='agent'&&sel&&!isMine(sel[0],sel[1]))?' on':''}" data-view="templates"><span>Templates</span><small>${AG.length+TRG.length+RCR.length-MINE.length}</small></div>`;
+  function nx(kd,k){const u=UP.find((x,i)=>x[6]===kd&&x[7]===k&&x[2]!=='event'&&!PAUSED.has(i)); return u?' · Next '+(u[0]==='Today'?'today':u[1]&&u[0].length<4?u[0]+' '+u[1].split(' ')[1]:u[0]):'';}
   function render(){
     N2.innerHTML=navHTML();
     if(view==='templates'){ag.classList.remove('det'); L.innerHTML=agList(ag.dataset.lt); return;}
     ag.classList.add('det');
-    D.innerHTML=view==='needs'?needHTML():view==='done'?doneHTML():view==='new'?newHTML()
+    D.innerHTML=view==='needs'?needHTML():view==='done'?doneHTML():view==='up'?upHTML():view==='new'?newHTML()
       :sel[0]==='rec'?recDet(sel[1]):sel[0]==='trg'?trgDet(sel[1]):agDet(sel[1],tab);
   }
   function go(v,s){view=v; sel=s||null; tab='jobs'; render(); window.scrollTo(0,0);}
@@ -284,6 +316,11 @@
     if(view==='agent'&&sel&&sel[0]==='on'){AG[sel[1]].jobs.unshift([v[0].toUpperCase()+v.slice(1).replace(/\.$/,''),1,'Not run yet',1]); render(); AG[sel[1]].jobs[0][3]=0; return;}
     if(view==='new'){inp.value=''; propose(v);}}
   document.querySelector('#agents').addEventListener('click',e=>{
+    const up=e.target.closest('[data-up]'); if(up){const i=+up.dataset.i, x=UP[i];
+      if(up.dataset.up==='pause') PAUSED.add(i); else if(up.dataset.up==='resume') PAUSED.delete(i);
+      else {UP=UP.filter((_,j)=>j!==i); const P=[...PAUSED].map(j=>j>i?j-1:j).filter(j=>j!==i); PAUSED.clear(); P.forEach(j=>PAUSED.add(j)); DONE.unshift(['Today',nm(x[6],x[7]),x[3],x[5]==='person'?'Nudged just now.':'Ran just now, ahead of schedule.',x[6],x[7]]);}
+      render(); return;}
+    if(e.target.closest('[data-uplater]')){LATER=true; render(); return;}
     const ms=e.target.closest('[data-master]'); if(ms){const key=ms.dataset.master; OFF.has(key)?OFF.delete(key):OFF.add(key); render(); return;}
     const t=e.target.closest('.agv .tg'); if(t){t.classList.toggle('off'); return;}
     const on=e.target.closest('[data-on]'); if(on){turnOn(); return;}
