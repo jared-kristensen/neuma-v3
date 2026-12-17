@@ -187,6 +187,30 @@
 .agv .ra:first-child{border-top:0}.agv .ra:hover{background:#fafbfc}.agv .ra .sm{color:#64748b;font-size:12.5px}
 .agv .rsm{padding:2px 14px 10px 46px;font-size:12.5px;color:#475569;line-height:1.7}.agv .rsm .more{color:#94a3b8}
 .agv .dhr{display:flex;gap:8px;align-items:flex-start}.agv .dhr .tq input{width:120px}
+.agv .tbl{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;background:#fff;table-layout:fixed;font-size:13px}
+.agv .tbl th{position:sticky;top:var(--navh,0px);z-index:5;background:#fff;text-align:left;font-size:11px;font-weight:500;color:#94a3b8;padding:9px 14px;border-bottom:1px solid #e5e7eb;cursor:pointer;white-space:nowrap}
+.agv .tbl th:first-child{border-top-left-radius:12px}.agv .tbl th:last-child{border-top-right-radius:12px}
+.agv .tbl th:hover,.agv .tbl th.on{color:#0f172a}
+.agv .tbl td{padding:9px 14px;border-top:1px solid #f1f5f9;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agv .tbl tr.grp td{background:#f8fafc;border-top:1px solid #eef0f4;font-size:11px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#64748b;padding:7px 14px}
+.agv .tbl thead+tbody tr.grp:first-child td{border-top:0}
+.agv .tbl tr.grp td b{font-family:Inter,sans-serif;font-size:13px;letter-spacing:0;text-transform:none;color:#0f172a;margin-right:10px}
+.agv .tbl tr.grp .hint{font-family:Inter,sans-serif;letter-spacing:0;text-transform:none;color:#94a3b8;margin-left:10px;font-size:11.5px}
+.agv .tbl tr.grp .tgl{float:right;font-family:Inter,sans-serif;letter-spacing:0;text-transform:none;font-size:12px;color:#0f172a;font-weight:500}
+.agv .tbl tr.tog{cursor:pointer}.agv .tbl tr.tog:hover td{background:#f1f5f9}
+.agv .tbl tr.r{cursor:pointer}.agv .tbl tr.r:hover td{background:#fafbfc}
+.agv .tbl .wh{font-weight:500;color:#0f172a}.agv .tbl td small{color:#94a3b8;font-size:11.5px;margin-left:6px}
+.agv .tbl .wt b{font-weight:500;color:#0f172a}.agv .tbl .mut{color:#64748b;font-size:12.5px}
+.agv .tbl .act{display:flex;gap:6px;margin-top:8px}.agv .tbl .act span{font-size:11.5px;font-weight:500;padding:4px 10px;border-radius:7px;border:1px solid #e2e8f0;background:#fff;cursor:pointer}
+.agv .tbl .act span:first-child{background:#0f172a;border-color:#0f172a;color:#fff}
+.agv .tbl td small.blk{display:block;margin:1px 0 0}
+.agv .tbl tr.paused td{color:#94a3b8}.agv .tbl tr.paused .wt b,.agv .tbl tr.paused .wh{color:#94a3b8}
+.agv .tbl tr.det td{border-top:0;padding:0 14px 10px;white-space:normal;color:#475569;font-size:12.5px;background:#fafbfc}
+.agv .tbl tr.open td{background:#fafbfc}
+.agv .tbl tr.rt .wt b{font-weight:400;color:#334155}
+.agv .oc.rtn{color:#94a3b8;font-weight:500}.agv .oc.cls,.agv .oc.snt,.agv .oc.chg{color:#334155}
+.agv .afbar{display:flex;align-items:center;gap:8px;margin:-4px 0 12px;font-size:12.5px;color:#64748b}.agv .afbar b{color:#0f172a;font-weight:500}
+.agv .afbar span{color:#4f46e5;cursor:pointer;margin-left:4px}
 .agn2 .sep{height:1px;background:#eef0f4;margin:14px 8px}
 .agv .sch span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#334155;border:1px solid #e2e8f0;border-radius:999px;padding:4px 11px;cursor:pointer;background:#fff}
 .agv .sch span:hover{border-color:#94a3b8}.agv .sch span.on{background:#0f172a;border-color:#0f172a;color:#fff}
@@ -217,7 +241,7 @@
     <div class="text-sm text-slate-500 max-w-[860px] text-right">Needs you and Done collect what every agent does. Your agents are listed by name. Set one up with New agent or a template.</div>
   </div>
 
-  <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-card">
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-card" style="overflow:clip">
     <div class="flex min-h-[820px]">
       <aside class="w-[240px] border-r border-slate-200 bg-slate-50/50 px-4 pt-8 pb-6 flex flex-col shrink-0">
         <div class="flex items-center gap-2 mb-8 px-2"><svg width="28" height="28" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><div class="nm-wordmark text-[18px]">neuma</div></div>
@@ -230,7 +254,7 @@
         <div class="mt-auto pt-4 border-t border-slate-200"><div class="w-full flex items-center gap-2 text-xs px-2 py-1.5"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-pink-500 flex items-center justify-center text-white text-[10px] font-semibold">JK</div><div class="text-left"><div class="font-medium text-slate-900">Jared K.</div><div class="text-slate-500">acmegtm.com</div></div></div></div>
       </aside>
       <nav class="agn2 w-[232px] shrink-0 border-r border-slate-200 px-3 pt-8 pb-6" data-n2></nav>
-      <main class="flex-1 min-w-0 px-12 pt-10 pb-14"><div class="max-w-[760px] mx-auto">
+      <main class="flex-1 min-w-0 px-12 pt-10 pb-14"><div class="max-w-[880px] mx-auto">
         <div class="agv" data-lt="on"><div class="agl0"></div><div class="agd0"></div></div>
       </div></main>
     </div>
@@ -330,23 +354,23 @@
   const needHTML=()=>{const L=NEED.filter(n=>keep(n[3],n[4],n[8]));
     return `<div class="ah"><div><h3>Needs you</h3><p>${SC==='me'?'Approvals and decisions waiting on you.':'Approvals and decisions waiting on anyone.'}</p></div>${scd(cnt(NEED,3,4,8),ACT)}</div>
     ${L.length?L.map(n=>`<div class="ny${n[8]?'':' oth'}"><div><b>${n[1]}</b><p>${n[2]}</p><div class="ft"><span class="kd ${n[7]}">${n[7]==='a'?'Approve':'Decide'}</span>${tagFor(n[3],n[4])}${n[8]?'':`<span class="wo">Waiting on ${n[9]}</span>`}</div></div>${n[8]?`<span class="agbt${n[7]==='d'?' ch':''}">${n[5].map((b,i)=>`<span class="${i||n[7]==='d'?'':'y'}" data-ok="${n[0]}" data-i="${i}">${b}</span>`).join('')}</span>`:`<span class="agbt"><span data-nudge="${n[0]}">Nudge</span></span>`}</div>`).join(''):'<div class="empty">Nothing waiting here.</div>'}`;};
-  // ---- Up next and Done, built for a company with 30+ agents ----
-  // Up next. g: out (will reach someone) | wait (waiting on a person) | event. [g, when, sub, title, detail, kd, k, y]
+  // ---- Up next and Done as tables, built for a company with 30+ agents ----
+  // Up next: [g, when, sub, title, detail, kd, k, y, to, status]
   let UPX=[
-    ['out','Today','4:00 PM','Weekly company update to 40 people','Week of Dec 14. Wins, what changed, needs help.','rec',3,1],
-    ['out','Today','5:00 PM','Top 3 ticket areas to #product-feedback','CSV export leads for the third week.','on',TT,0],
-    ['out','Mon','8:00 AM','Renewal digest to you','3 renewals due in 90 days. Hooli moved to at risk.','rec',RDG,1],
-    ['out','Mon','9:00 AM','Feature request roll up to Product','Custom reports is still top. 7 accounts, $1.1M.','on',1,0],
-    ['out','Tue','After sync','Leadership sync actions to 6 owners','Sent once the transcript is in.','on',0,1],
-    ['out','Wed','9:00 AM','Kickoff reminder to Priya S.','Figma signed Dec 18. Kickoff is due within 5 days.','on',4,1],
-    ['out','Wed','10:00 AM','Month end checklist to Finance lead','2 invoices do not match what was agreed on calls.','rec',2,0],
-    ['wait','Daniel K.','2 days','Send the Pendo proposal you approved','Nudged today at 2:00 PM. Nudges again Monday.','trg',0,1],
-    ['wait','Dana L.','Globex','Name a new main user','Asked Nov 28. Sarah M. follows up Monday.','on',0,1],
-    ['wait','Finance lead','4 days','Decide on the Acme discount','Invoicing runs Dec 31.','rec',2,0],
-    ['wait','Sarah M.','since Mon','Call Acme about the quiet account','12 days with no reply since the QBR.','on',QA,0],
-    ['event','Closed Won','Pendo','Write the Pendo handover','Runs when Pendo is marked Closed Won in Salesforce.','trg',1,1],
-    ['event','Asked','Any prospect','Draft the next proposal','Figma and Stripe are closest. Neither has asked yet.','trg',0,1],
-    ['event','Board date','Feb 3','Start the February board pack','Starts 2 weeks before the meeting, on Jan 20.','rec',1,1]
+    ['out','Today','4:00 PM','Weekly company update','Week of Dec 14. Wins, what changed, needs help.','rec',3,1,'40 people','Sends at 4:00 PM'],
+    ['out','Today','5:00 PM','Top 3 ticket areas','CSV export leads for the third week.','on',TT,0,'#product-feedback','Sends at 5:00 PM'],
+    ['out','Mon','8:00 AM','Renewal digest','3 renewals due in 90 days. Hooli moved to at risk.','rec',RDG,1,'You','Sends at 8:00 AM'],
+    ['out','Mon','9:00 AM','Feature request roll up','Custom reports is still top. 7 accounts, $1.1M.','on',1,0,'Product','Sends at 9:00 AM'],
+    ['out','Tue','After sync','Leadership sync actions','Sent once the transcript is in.','on',0,1,'6 owners','After the sync'],
+    ['out','Wed','9:00 AM','Kickoff reminder','Figma signed Dec 18. Kickoff is due within 5 days.','on',4,1,'Priya S.','Sends at 9:00 AM'],
+    ['out','Wed','10:00 AM','Month end checklist','2 invoices do not match what was agreed on calls.','rec',2,0,'Finance lead','Sends at 10:00 AM'],
+    ['wait','2 days','','Send the Pendo proposal you approved','Nudged today at 2:00 PM. Nudges again Monday.','trg',0,1,'Daniel K.','Nudged today'],
+    ['wait','3 weeks','','Name a new main user at Globex','Asked Nov 28. Sarah M. follows up Monday.','on',0,1,'Dana L. · Globex','Follow up Mon'],
+    ['wait','4 days','','Decide on the Acme discount','Invoicing runs Dec 31.','rec',2,0,'Finance lead','Nudged yesterday'],
+    ['wait','4 days','','Call Acme about the quiet account','12 days with no reply since the QBR.','on',QA,0,'Sarah M.','Not nudged yet'],
+    ['event','No date','','Write the Pendo handover','Runs when Pendo is marked Closed Won in Salesforce.','trg',1,1,'Priya S.','On Closed Won'],
+    ['event','No date','','Draft the next proposal','Figma and Stripe are closest. Neither has asked yet.','trg',0,1,'Deal owner','When a prospect asks'],
+    ['event','Jan 20','','Start the February board pack','Starts 2 weeks before the Feb 3 meeting.','rec',1,1,'You','2 weeks before the board']
   ];
   // Routine runs this week, by agent. [name, kd, k (or -1 when not set up here), runs, next, y, owner]
   const ROUT=[
@@ -365,59 +389,79 @@
     ['Support escalation check','on',-1,22,'Every 2 hours',0,'Priya S.']
   ];
   const ROUT_MORE={n:18,runs:63};
-  let OPEN_RT=false, OPEN_AG=new Set(), OPEN_DAY=new Set(['Today']), DQ='';
-  const inSc=(kd,k,y,owner)=>SC==='all'?true:SC==='me'?!!y:(k<0?SC==='co':scOf(kd,k)===SC);
-  const aRef=(kd,k,name)=>k<0?`<span class="agref nolink">${MK}${name}</span>`:tagFor(kd,k);
-  const upx2=(x,i)=>{const p=PAUSED.has('x'+i);
-    return `<div class="ur${p?' paused':''}"><span class="uw">${x[1]}<small>${x[2]}</small></span><div class="ub2"><b>${x[3]}</b><span class="ud">${p?'Paused':x[4]}</span></div>${aRef(x[5],x[6],nm(x[5],x[6]))}<span class="act">${x[7]||ownIt(x[5],x[6])?(p?`<span data-ux="resume" data-i="${i}">Resume</span>`:(x[0]==='out'?`<span data-ux="run" data-i="${i}">Send now</span>`:x[0]==='wait'?`<span data-ux="nudge" data-i="${i}">Nudge</span>`:'')+`<span data-ux="pause" data-i="${i}">Pause</span>`):''}</span></div>`;};
-  const upSec=(g,label,hint)=>{const L=UPX.map((x,i)=>[x,i]).filter(([x])=>x[0]===g&&inSc(x[5],x[6],x[7])); return L.length?`<div class="day">${label} · ${L.length}<span class="hint">${hint}</span></div><div class="aglist">${L.map(([x,i])=>upx2(x,i)).join('')}</div>`:'';};
-  const rtL=()=>ROUT.filter(r=>inSc(r[1],r[2],r[5]));
-  const rtTotals=()=>{const L=rtL(); let n=L.length, runs=L.reduce((a,r)=>a+r[3],0); if(SC==='co'||SC==='all'){n+=ROUT_MORE.n; runs+=ROUT_MORE.runs;} return [n,runs];};
-  const upHTML=()=>{const outN=UPX.filter(x=>x[0]==='out'&&inSc(x[5],x[6],x[7])).length, waitN=UPX.filter(x=>x[0]==='wait'&&inSc(x[5],x[6],x[7])).length, [an,runs]=rtTotals();
+  let OPEN_RT=false, OPEN_DAY=new Set(['Today']), OPEN_ROW=new Set(), DQ='', AF=null, USORT=null, DSORT=null;
+  const inSc=(kd,k,y)=>SC==='all'?true:SC==='me'?!!y:(k<0?SC==='co':scOf(kd,k)===SC);
+  const afOk=name=>!AF||AF===name;
+  const aCell=(kd,k,name)=>`<span class="agref${k<0?' nolink':''}" data-af="${name.replace(/"/g,'&quot;')}" title="Show only ${name.replace(/"/g,'&quot;')}">${MK}${name}</span>`;
+  const sortBy=(L,key,get)=>key?[...L].sort((a,b)=>String(get(a,key)).localeCompare(String(get(b,key)),undefined,{numeric:true})):L;
+  const th=(cols,cur,attr)=>`<thead><tr>${cols.map(c=>c[0]?`<th style="${c[2]||''}" data-${attr}="${c[0]}" class="${cur===c[0]?'on':''}">${c[1]}${cur===c[0]?' ↓':''}</th>`:`<th style="${c[2]||''}"></th>`).join('')}</tr></thead>`;
+  const afBar=()=>AF?`<div class="afbar">Showing only <b>${AF}</b><span data-afx>Clear ✕</span></div>`:'';
+
+  const UCOLS=[['when','When','width:96px'],['what','What'],['agent','Agent','width:190px'],['to','To','width:130px'],['status','Status','width:140px']];
+  const uget=(r,key)=>{const x=r[0]; return key==='when'?x[1]+x[2]:key==='what'?x[3]:key==='agent'?nm(x[5],x[6]):key==='to'?x[8]:x[9];};
+  const uRow=(x,i)=>{const key='u'+i, p=PAUSED.has('x'+i), o=OPEN_ROW.has(key), can=x[7]||ownIt(x[5],x[6]);
+    return `<tr class="r${p?' paused':''}${o?' open':''}" data-row="${key}" title="${x[4].replace(/"/g,'&quot;')}"><td><b class="wh">${x[1]}</b>${x[2]?`<small class="blk">${x[2]}</small>`:''}</td><td class="wt"><b>${x[3]}</b></td><td>${aCell(x[5],x[6],nm(x[5],x[6]))}</td><td class="mut">${x[8]}</td><td class="mut">${p?'Paused':x[9]}</td></tr>
+      ${o?`<tr class="det"><td></td><td colspan="4"><div class="dl">${x[4]}</div>${can?`<span class="act">${p?`<span data-ux="resume" data-i="${i}">Resume</span>`:(x[0]==='out'?`<span data-ux="run" data-i="${i}">Send now</span>`:x[0]==='wait'?`<span data-ux="nudge" data-i="${i}">Nudge</span>`:'')+`<span data-ux="pause" data-i="${i}">Pause</span>`}</span>`:''}</td></tr>`:''}`;};
+  const uGroup=(g,label,hint)=>{const L=sortBy(UPX.map((x,i)=>[x,i]).filter(([x])=>x[0]===g&&inSc(x[5],x[6],x[7])&&afOk(nm(x[5],x[6]))),USORT,uget);
+    return L.length?`<tr class="grp"><td colspan="5">${label} · ${L.length}<span class="hint">${hint}</span></td></tr>${L.map(([x,i])=>uRow(x,i)).join('')}`:'';};
+  const rtL=()=>ROUT.filter(r=>inSc(r[1],r[2],r[5])&&afOk(r[0]));
+  const rtTotals=()=>{const L=rtL(); let n=L.length, runs=L.reduce((a,r)=>a+r[3],0); if((SC==='co'||SC==='all')&&!AF){n+=ROUT_MORE.n; runs+=ROUT_MORE.runs;} return [n,runs];};
+  const upHTML=()=>{const f=g=>UPX.filter(x=>x[0]===g&&inSc(x[5],x[6],x[7])&&afOk(nm(x[5],x[6]))).length, [an,runs]=rtTotals();
     const c=v=>{const o=SC; SC=v; const n=UPX.filter(x=>x[0]!=='event'&&inSc(x[5],x[6],x[7])).length; SC=o; return n;};
-    return `<div class="ah"><div><h3>Up next</h3><p>This week, ${outN} things will reach someone and ${waitN} are waiting on a person. ${runs} routine runs happen quietly.</p></div>${scd(c,ACT)}</div>
-    ${upSec('out','Will go out','Sent, posted or shared')}${upSec('wait','Waiting on a person','Neuma nudges them')}${upSec('event','Waiting on an event','No date yet')}
-    <div class="day">Routine · ${runs} runs<span class="hint">Checks and updates that go nowhere unless something is found</span></div>
-    <div class="aglist"><div class="rsum" data-rt><span>${OPEN_RT?'Hide':'Show'} ${an} agents</span><small>${OPEN_RT?'':'Commitment follow through, Process check and '+(an-2)+' more'}</small><span class="chv">${OPEN_RT?'⌃':'⌄'}</span></div>
-    ${OPEN_RT?rtL().map(r=>`<div class="rr"><span>${r[0]}</span><small>${r[6]}</small><span class="rn">${r[3]} runs</span><span class="rx">Next ${r[4]}</span></div>`).join('')+((SC==='co'||SC==='all')?`<div class="rr more"><span>+ ${ROUT_MORE.n} more agents</span><small></small><span class="rn">${ROUT_MORE.runs} runs</span><span class="rx"></span></div>`:''):''}</div>`;};
+    const rt=rtL();
+    return `<div class="ah"><div><h3>Up next</h3><p>This week, ${f('out')} ${f('out')===1?'thing':'things'} will reach someone and ${f('wait')} ${f('wait')===1?'is':'are'} waiting on a person. ${runs} routine ${runs===1?'run happens':'runs happen'} quietly.</p></div>${scd(c,ACT)}</div>${afBar()}
+    <table class="tbl">${th(UCOLS,USORT,'us')}<tbody>
+    ${uGroup('out','Will go out','Sent, posted or shared')}${uGroup('wait','Waiting on a person','Neuma nudges them')}${uGroup('event','Waiting on an event','')}
+    ${rt.length?`<tr class="grp tog" data-rt><td colspan="5">Routine · ${runs} runs<span class="hint">Checks and updates that go nowhere unless something is found</span><span class="tgl">${OPEN_RT?'Hide':'Show '+an+' agents'}</span></td></tr>
+    ${OPEN_RT?rt.map(r=>`<tr class="r"><td><b class="wh">${r[4].split(' ')[0]}</b><small class="blk">${r[4].split(' ').slice(1).join(' ')}</small></td><td class="wt"><b>${r[3]} ${r[3]===1?'run':'runs'} this week</b></td><td>${aCell(r[1],r[2],r[0])}</td><td class="mut">${r[6]}</td><td class="mut">Routine</td></tr>`).join('')+((SC==='co'||SC==='all')&&!AF?`<tr class="r"><td></td><td class="wt mut">+ ${ROUT_MORE.n} more agents · ${ROUT_MORE.runs} runs</td><td colspan="3"></td></tr>`:''):''}`:''}
+    </tbody></table>`;};
 
   // Done. Worth knowing: [day, outcome, title, detail, kd, k, y]
   let WK=[
     ['Today','Escalated','Hooli flagged as at risk to Sarah M.','They said they are looking at other options. $180K account.','on',0,1],
-    ['Today','Sent','Raised the export bug with Engineering','It came up in 4 Support weeklies. It is now on the board.','on',0,1],
+    ['Today','Sent','Export bug raised with Engineering','It came up in 4 Support weeklies. It is now on the board.','on',0,1],
     ['Today','Changed','Sales playbook SSO answer updated','It said Dec 1. Product moved it to mid January.','on',2,0],
     ['Today','Flagged','Acme quiet for 12 days after the QBR','Sent to Sarah M.','on',QA,0],
     ['Today','Closed','4 overdue actions closed after a nudge','2 from the leadership sync, 2 from CS weekly.','on',0,1],
-    ['Yesterday','Sent','Globex CSV export bug to Product','It drops custom fields. $240K account.','on',1,0],
+    ['Yesterday','Sent','Globex CSV export bug sent to Product','It drops custom fields. $240K account.','on',1,0],
     ['Yesterday','Flagged','Custom reports promised again after being ruled out','Ruled out on Oct 21. Promised to Globex on Nov 18.','on',0,1],
     ['Yesterday','Flagged','3 renewals have no security review','The process says reviews start at proposal.','on',4,1],
-    ['Dec 16','Sent','Renewal digest to you','3 renewals due in 90 days.','rec',RDG,1],
+    ['Dec 16','Sent','Renewal digest sent to you','3 renewals due in 90 days.','rec',RDG,1],
     ['Dec 16','Flagged','Initech kickoff is 2 days late','Due within 5 days of signature.','on',4,1]
   ];
-  // Runs per agent per day: {day:[[name,kd,k,runs,summary,y,samples[]]]}
+  // Routine per agent per day: [name, kd, k, runs, summary, y, samples]
   const RUNS={
     'Today':[
-      ['Commitment follow through','on',0,14,'14 checks · 3 follow ups sent · 1 escalation',1,['Chased Priya S. on the security questionnaire','Chased Daniel K. on the Initech follow up','Checked 9 meetings for new actions']],
+      ['Commitment follow through','on',0,14,'14 checks · 3 follow ups sent',1,['Chased Priya S. on the security questionnaire','Chased Daniel K. on the Initech follow up','Checked 9 meetings for new actions']],
       ['Process check','on',4,9,'9 checks · 1 flag',1,['Checked 4 handovers. All on time.','Checked 3 renewals for a price approver','Checked the top 20 for exec sponsors']],
       ['Product feedback loop','on',1,7,'7 calls read · 2 requests sent',0,['Read the Hooli quarterly review','Sent an admin roles request from Figma']],
       ['Build the sales playbook','on',2,5,'5 calls read · 1 answer changed',0,['Read 5 second calls','Changed the SSO answer']],
       ['Quiet account alerts','on',QA,4,'4 checks · 1 flag',0,['Flagged Acme','Checked Umbrella, Hooli and Initech']],
       ['Meeting notes to Salesforce','on',-1,11,'11 notes written',0,['Pendo second call','Figma security review']],
       ['Support escalation check','on',-1,6,'6 checks · nothing found',0,['No escalations open longer than 4 hours']]
+    ],
+    'Yesterday':[
+      ['Commitment follow through','on',0,12,'12 checks · 2 follow ups sent',1,['Chased Sarah M. on the Initech handover']],
+      ['Process check','on',4,10,'10 checks · 1 flag',1,['Flagged 3 renewals with no security review']],
+      ['Product feedback loop','on',1,9,'9 calls read · 1 bug sent',0,['Sent the Globex CSV export bug']]
     ]};
   const DAYSUM={'Today':{me:[38,4],co:[142,24],all:[151,27]},'Yesterday':{me:[41,6],co:[131,23],all:[138,25]},'Dec 16':{me:[35,5],co:[127,22],all:[133,24]},'Dec 15':{me:[29,5],co:[118,21],all:[121,22]}};
-  const OUTC={Escalated:'esc',Sent:'snt',Changed:'chg',Flagged:'flg',Closed:'cls',Decided:'snt'};
-  const wkRow=x=>`<div class="wr"><span class="oc ${OUTC[x[1]]||''}">${x[1]}</span><div class="ub2"><b>${x[2]}</b><span class="ud">${x[3]}</span></div>${tagFor(x[4],x[5])}</div>`;
+  const OUTC={Escalated:'esc',Sent:'snt',Changed:'chg',Flagged:'flg',Closed:'cls',Decided:'snt',Routine:'rtn'};
+  const DCOLS=[['outcome','Outcome','width:104px'],['what','What'],['agent','Agent','width:200px'],['runs','Runs','width:80px;text-align:right']];
   const qm=t=>!DQ||t.toLowerCase().includes(DQ.toLowerCase());
-  const daySec=d=>{const sum=DAYSUM[d]||{me:[0,0],co:[0,0],all:[0,0]}, s=sum[SC==='sh'?'co':SC]||sum.all, wk=WK.filter(x=>x[0]===d&&inSc(x[4],x[5],x[6])&&qm(x[2]+' '+x[3]));
-    const runs=(RUNS[d]||[]).filter(r=>inSc(r[1],r[2],r[5])&&qm(r[0]+' '+r[4]+' '+r[6].join(' '))), open=OPEN_DAY.has(d)||!!DQ;
-    return `<div class="dsum${open?' open':''}" data-day="${d}"><b>${d}</b><span>${s[0]} runs across ${s[1]} agents</span><span class="wkn">${wk.length?wk.length+' worth knowing':'Nothing to flag'}</span><span class="chv">${open?'⌃':'⌄'}</span></div>
-    ${open?`${wk.length?`<div class="aglist">${wk.map(wkRow).join('')}</div>`:''}
-      ${runs.length?`<div class="sub">Everything else, by agent</div><div class="aglist">${runs.map(r=>{const key=d+'|'+r[0], o=OPEN_AG.has(key);
-        return `<div class="ra" data-ag="${key}"><span class="nmx">${r[0]}</span><span class="sm">${r[4]}</span><span class="chv">${o?'⌃':'⌄'}</span></div>${o?`<div class="rsm">${r[6].map(t=>`<div>${t}</div>`).join('')}${r[3]>r[6].length?`<div class="more">and ${r[3]-r[6].length} more</div>`:''}</div>`:''}`;}).join('')}</div>`:''}`:''}`;};
+  const dget=(x,key)=>key==='outcome'?x.o:key==='what'?x.t:key==='agent'?x.a:String(x.n).padStart(4,'0');
+  const daySec=d=>{const sum=DAYSUM[d], s=sum[SC==='sh'?'co':SC]||sum.all;
+    const wk=WK.filter(x=>x[0]===d&&inSc(x[4],x[5],x[6])&&afOk(nm(x[4],x[5]))&&qm(x[2]+' '+x[3])).map(x=>({o:x[1],t:x[2],det:x[3],kd:x[4],k:x[5],a:nm(x[4],x[5]),n:1,key:'w|'+d+'|'+x[2]}));
+    const rs=(RUNS[d]||[]).filter(r=>inSc(r[1],r[2],r[5])&&afOk(r[0])&&qm(r[0]+' '+r[4]+' '+r[6].join(' '))).map(r=>({o:'Routine',t:r[4],det:r[6].join(' · ')+(r[3]>r[6].length?` · and ${r[3]-r[6].length} more`:''),kd:r[1],k:r[2],a:r[0],n:r[3],key:'r|'+d+'|'+r[0]}));
+    const open=OPEN_DAY.has(d)||!!DQ||!!AF;
+    const rows=[...sortBy(wk,DSORT,dget),...sortBy(rs,DSORT,dget)];
+    return `<tr class="grp tog" data-day="${d}"><td colspan="4"><b>${d}</b><span class="hint">${s[0]} runs across ${s[1]} agents</span><span class="tgl">${wk.length?wk.length+' worth knowing':'Nothing to flag'} ${open?'⌃':'⌄'}</span></td></tr>
+    ${open?rows.map(x=>{const o=OPEN_ROW.has(x.key); return `<tr class="r${x.o==='Routine'?' rt':''}${o?' open':''}" data-row="${x.key}" title="${x.det.replace(/"/g,'&quot;')}"><td><span class="oc ${OUTC[x.o]||''}">${x.o}</span></td><td class="wt"><b>${x.t}</b></td><td>${aCell(x.kd,x.k,x.a)}</td><td class="mut" style="text-align:right">${x.n}</td></tr>${o?`<tr class="det"><td></td><td colspan="3">${x.det}</td></tr>`:''}`;}).join('')||`<tr class="r"><td></td><td class="mut" colspan="3">Nothing matches.</td></tr>`:''}`;};
+  const DAYS=['Today','Yesterday','Dec 16','Dec 15'];
+  const doneBody=()=>`<table class="tbl">${th(DCOLS,DSORT,'ds')}<tbody>${DAYS.map(daySec).join('')}</tbody></table>`;
   const doneHTML=()=>{const c=v=>{const o=SC; SC=v; const n=WK.filter(x=>x[0]==='Today'&&inSc(x[4],x[5],x[6])).length; SC=o; return n;};
-    return `<div class="ah"><div><h3>Done</h3><p>The few worth knowing first. The rest folded by agent.</p></div><div class="dhr"><label class="tq"><svg viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="text" data-dq placeholder="Search" value="${DQ.replace(/"/g,'&quot;')}"></label>${scd(c,ACT)}</div></div>
-    <div data-dbody>${['Today','Yesterday','Dec 16','Dec 15'].map(daySec).join('')}</div>`;};
+    return `<div class="ah"><div><h3>Done</h3><p>The few worth knowing first. The rest folded by agent.</p></div><div class="dhr"><label class="tq"><svg viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="text" data-dq placeholder="Search" value="${DQ.replace(/"/g,'&quot;')}"></label>${scd(c,ACT)}</div></div>${afBar()}
+    <div data-dbody>${doneBody()}</div>`;};
 
   // ---- All agents ----
   const nxt=(kd,k)=>{const u=UP.find((x,i)=>x[6]===kd&&x[7]===k&&x[2]!=='event'&&!PAUSED.has(i)); return u?'Next '+(u[0]==='Today'?'today':u[1]&&u[0].length<4?u[0]+' '+u[1].split(' ')[1]:u[0]):(UP.some(x=>x[6]===kd&&x[7]===k&&x[2]==='event')?'On event':'');};
@@ -518,12 +562,12 @@
     <div class="sep"></div>
     <div class="it${view==='all'||(view==='agent'&&from==='all')?' on':''}" data-view="all"><span>All agents</span><small class="n">${REG.length}</small></div>
     <div class="it${view==='tpl'||(view==='agent'&&from==='tpl')?' on':''}" data-view="tpl"><span>Templates</span><small class="n">${tplFree()}</small></div>`;
-  function render(){
+  function render(){const nb=document.getElementById('neuma-nav'); document.documentElement.style.setProperty('--navh',(nb?nb.offsetHeight:0)+'px');
     N2.innerHTML=navHTML();
     D.innerHTML=view==='needs'?needHTML():view==='up'?upHTML():view==='done'?doneHTML():view==='all'?allHTML():view==='tpl'?tplHTML():view==='new'?newHTML()
       :detail(sel[0],sel[1]);
   }
-  function go(v,s){MENU=false; if(v!==view) DQ=""; if(v==='agent'){from=reg(s[0],s[1])?'all':'tpl';} else if(v!==view&&['needs','up','done','all'].includes(v)) SC='me'; view=v; sel=s||null; tab=null; render(); window.scrollTo(0,0);}
+  function go(v,s){MENU=false; if(v!==view){DQ=""; AF=null; OPEN_ROW.clear();} if(v==='agent'){from=reg(s[0],s[1])?'all':'tpl';} else if(v!==view&&['needs','up','done','all'].includes(v)) SC='me'; view=v; sel=s||null; tab=null; render(); window.scrollTo(0,0);}
   function ok(id,i){const n=NEED.find(x=>x[0]===id); if(!n) return; if(n[7]==='a'&&i===1) return;
     NEED=NEED.filter(x=>x!==n); WK.unshift(['Today',n[7]==='a'?'Sent':'Decided',n[7]==='a'&&n[6]?n[6]:n[7]==='a'?'Approved: '+n[1].replace(/\.$/,''):'Decided: '+n[5][i],n[7]==='a'?n[2]:n[1],n[3],n[4],1]); DONE.unshift(['Today',n[7]==='a'&&n[6]?n[6]:n[7]==='a'?'Approved: '+n[1].replace(/\.$/,''):'Decided: '+n[5][i],n[7]==='a'?n[2]:n[1],n[3],n[4],1]); render();}
   function use(kd,k){if(!isMine(kd,k)) REG.unshift([kd,k,'me','Jared K.','You own this']); else if(reg(kd,k)[2]==='sh'){const a=JSON.parse(JSON.stringify(ref(kd,k))); a.n=a.n+' (copy)'; AG.push(a); REG.unshift(['on',AG.length-1,'me','Jared K.','You own this']); kd='on'; k=AG.length-1;} go('agent',[kd,k]);}
@@ -546,7 +590,11 @@
       render(); return;}
     if(e.target.closest('[data-rt]')){OPEN_RT=!OPEN_RT; render(); return;}
     const dy=e.target.closest('[data-day]'); if(dy){const d=dy.dataset.day; OPEN_DAY.has(d)?OPEN_DAY.delete(d):OPEN_DAY.add(d); render(); return;}
-    const ra=e.target.closest('[data-ag]'); if(ra){const k=ra.dataset.ag; OPEN_AG.has(k)?OPEN_AG.delete(k):OPEN_AG.add(k); render(); return;}
+    const af=e.target.closest('[data-af]'); if(af){AF=AF===af.dataset.af?null:af.dataset.af; render(); return;}
+    if(e.target.closest('[data-afx]')){AF=null; render(); return;}
+    const us=e.target.closest('[data-us]'); if(us){USORT=USORT===us.dataset.us?null:us.dataset.us; render(); return;}
+    const dsr=e.target.closest('[data-ds]'); if(dsr){DSORT=DSORT===dsr.dataset.ds?null:dsr.dataset.ds; render(); return;}
+    const rw=e.target.closest('[data-row]'); if(rw&&!e.target.closest('.act')){const k=rw.dataset.row; OPEN_ROW.has(k)?OPEN_ROW.delete(k):OPEN_ROW.add(k); render(); return;}
     const nu=e.target.closest('[data-nudge]'); if(nu){nu.textContent='Nudged'; nu.removeAttribute('data-nudge'); return;}
     const jn=e.target.closest('[data-join]'); if(jn){jn.textContent='Asked'; jn.classList.add('added'); jn.removeAttribute('data-join'); return;}
     const ms=e.target.closest('[data-master]'); if(ms){const key=ms.dataset.master; OFF.has(key)?OFF.delete(key):OFF.add(key); render(); return;}
@@ -563,7 +611,7 @@
     const tb=e.target.closest('[data-agtab]'); if(tb){tab=tb.dataset.agtab; render(); return;}
     const tm=e.target.closest('[data-team]'); if(tm){TTM=tm.dataset.team; render(); return;}
   });
-  ag.addEventListener('input',e=>{if(e.target.matches('[data-dq]')){DQ=e.target.value; D.querySelector('[data-dbody]').innerHTML=['Today','Yesterday','Dec 16','Dec 15'].map(daySec).join(''); return;}if(e.target.matches('.tq input')){TQ=e.target.value; D.querySelector('.tpll').outerHTML=`<div class="aglist tpll">${tplList().map(([kd,k])=>tplRow(kd,k)).join('')||'<div class="ar2"><div class="nmc"><small>No templates match.</small></div></div>'}</div>`;}});
+  ag.addEventListener('input',e=>{if(e.target.matches('[data-dq]')){DQ=e.target.value; D.querySelector('[data-dbody]').innerHTML=doneBody(); return;}if(e.target.matches('.tq input')){TQ=e.target.value; D.querySelector('.tpll').outerHTML=`<div class="aglist tpll">${tplList().map(([kd,k])=>tplRow(kd,k)).join('')||'<div class="ar2"><div class="nmc"><small>No templates match.</small></div></div>'}</div>`;}});
   ag.addEventListener('keydown',e=>{if(e.target.matches('.agcmp input')&&e.key==='Enter') add(); if(e.target.matches('.nmi')&&e.key==='Enter') turnOn();});
   render();
 })();
