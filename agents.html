@@ -136,7 +136,15 @@
 .agv .un.paused b,.agv .un.paused .w{color:#94a3b8}
 .agv .uplater{font-size:12.5px;color:#4f46e5;cursor:pointer;margin:10px 0 0}
 .agn2 .it small.n{font-family:Inter,sans-serif;font-size:11px;color:#94a3b8}
-.agv .sch{display:flex;gap:6px;margin:-4px 0 16px}
+.agv .scw{position:relative;display:inline-block;margin-left:4px}
+.agv .scd{display:inline-flex;align-items:center;gap:4px;color:#94a3b8;cursor:pointer;border-radius:6px;padding:0 4px}
+.agv .scd:hover{color:#0f172a;background:#f1f5f9}.agv .scd svg{margin-top:3px}
+.agv .scmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;min-width:240px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:4px;box-shadow:0 16px 40px -8px rgba(15,23,42,.2),0 2px 8px -2px rgba(15,23,42,.1);font-family:Inter,sans-serif;letter-spacing:0}
+.agv .scmenu>div{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;cursor:pointer}
+.agv .scmenu>div:hover{background:#f8fafc}.agv .scmenu>div.on{background:#f1f5f9}
+.agv .scmenu b{display:block;font-size:13px;font-weight:500;color:#0f172a}.agv .scmenu small{display:block;font-size:11.5px;font-weight:400;color:#94a3b8}
+.agv .scmenu i{margin-left:auto;font-style:normal;font-size:12px;font-weight:400;color:#94a3b8}
+.agv .sch{display:none}
 .agv .sch span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#334155;border:1px solid #e2e8f0;border-radius:999px;padding:4px 11px;cursor:pointer;background:#fff}
 .agv .sch span:hover{border-color:#94a3b8}.agv .sch span.on{background:#0f172a;border-color:#0f172a;color:#fff}
 .agv .sch i{font-style:normal;font-size:11px;color:#94a3b8}.agv .sch span.on i{color:#cbd5e1}
@@ -268,21 +276,25 @@
   let SC='me';
   const scOf=(kd,k)=>{const r=reg(kd,k); return r?r[2]:'co';};
   const keep=(kd,k,y)=>SC==='all'?true:SC==='me'?!!y:scOf(kd,k)===SC;
-  const chips=(L)=>`<div class="sch">${[['me','Yours'],['co','Company'],['sh','Shared'],['all','All']].map(([v,l])=>`<span class="${SC===v?'on':''}" data-sc="${v}">${l}<i>${L(v)}</i></span>`).join('')}</div>`;
+  let MENU=false;
+  const SCL={me:'Yours',co:'Company',sh:'Shared',all:'All'};
+  const SCD={me:'Involves you',co:'From company agents',sh:'Shared by teammates',all:'Everything you can see'};
+  const ACT=['me','co','all'], EVERY=['me','co','sh','all'];
+  const scd=(L,opts)=>`<span class="scw"><span class="scd" data-scm>${SCL[SC]}<svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${MENU?`<div class="scmenu">${opts.map(v=>`<div class="${SC===v?'on':''}" data-sc="${v}"><span><b>${SCL[v]}</b><small>${SCD[v]}</small></span><i>${L(v)}</i></div>`).join('')}</div>`:''}</span>`;
   const cnt=(arr,ki,kk,yi,f)=>v=>arr.filter(x=>(!f||f(x))&&(v==='all'||(v==='me'?!!x[yi]:scOf(x[ki],x[kk])===v))).length;
   const tagFor=(kd,k)=>`<span class="agtag" data-go="${kd}:${k}">${nm(kd,k)}</span>`;
 
   const needHTML=()=>{const L=NEED.filter(n=>keep(n[3],n[4],n[8]));
-    return `<div class="ah"><div><h3>Needs you</h3><p>${SC==='me'?'Approvals and decisions waiting on you.':'Approvals and decisions waiting on anyone.'}</p></div></div>${chips(cnt(NEED,3,4,8))}
+    return `<div class="ah"><div><h3>Needs you ${scd(cnt(NEED,3,4,8),ACT)}</h3><p>${SC==='me'?'Approvals and decisions waiting on you.':'Approvals and decisions waiting on anyone.'}</p></div></div>
     ${L.length?L.map(n=>`<div class="ny${n[8]?'':' oth'}"><div><span class="kd ${n[7]}">${n[7]==='a'?'Approve':'Decide'}</span><b>${n[1]}</b><p>${n[2]}</p><div class="ft">${tagFor(n[3],n[4])}${n[8]?'':`<span class="wo">Waiting on ${n[9]}</span>`}</div></div>${n[8]?`<span class="agbt${n[7]==='d'?' ch':''}">${n[5].map((b,i)=>`<span class="${i||n[7]==='d'?'':'y'}" data-ok="${n[0]}" data-i="${i}">${b}</span>`).join('')}</span>`:`<span class="agbt"><span data-nudge="${n[0]}">Nudge</span></span>`}</div>`).join(''):'<div class="empty">Nothing waiting here.</div>'}`;};
   const WT={time:'Time',event:'Event',source:'Source',person:'Person'};
   let LATER=false;
   const upRow=(x,i)=>`<div class="un${PAUSED.has(i)?' paused':''}"><div class="w">${x[0]}${x[1]?`<small>${x[1]}</small>`:''}</div><div class="b"><b>${x[3]}</b><div class="r"><span class="wt ${x[5]}">${WT[x[5]]}</span>${PAUSED.has(i)?'Paused.':x[4]}</div>${tagFor(x[6],x[7])}</div>${x[9]||ownIt(x[6],x[7])?`<span class="act">${PAUSED.has(i)?`<span data-up="resume" data-i="${i}">Resume</span>`:`${x[8]?`<span data-up="run" data-i="${i}">${x[8]}</span>`:''}<span data-up="pause" data-i="${i}">Pause</span>`}</span>`:''}</div>`;
   const upGroup=(g,label)=>{const L=UP.map((x,i)=>[x,i]).filter(([x])=>x[2]===g&&keep(x[6],x[7],x[9])); return L.length?`<div class="day">${label}</div><div class="aglist" style="margin-bottom:0">${L.map(([x,i])=>upRow(x,i)).join('')}</div>`:'';};
   const upHTML=()=>{const nl=UP.filter(x=>x[2]==='later'&&keep(x[6],x[7],x[9])).length;
-    return `<div class="ah"><div><h3>Up next</h3><p>What agents will do, and what they are waiting on.</p></div></div>${chips(cnt(UP,6,7,9,x=>x[2]==='week'))}${upGroup('week','Next 7 days')}${upGroup('event','Waiting on an event')}${nl?(LATER?upGroup('later','Later'):`<div class="uplater" data-uplater>Show later (${nl})</div>`):''}`;};
+    return `<div class="ah"><div><h3>Up next ${scd(cnt(UP,6,7,9,x=>x[2]==='week'),ACT)}</h3><p>What agents will do, and what they are waiting on.</p></div></div>${upGroup('week','Next 7 days')}${upGroup('event','Waiting on an event')}${nl?(LATER?upGroup('later','Later'):`<div class="uplater" data-uplater>Show later (${nl})</div>`):''}`;};
   const doneHTML=()=>{const L=DONE.filter(x=>keep(x[3],x[4],x[5])); const days=[...new Set(L.map(x=>x[0]))];
-    return `<div class="ah"><div><h3>Done</h3><p>What agents finished.</p></div></div>${chips(cnt(DONE,3,4,5))}${days.map(d=>`<div class="day">${d}</div><div class="aglist" style="margin-bottom:0">${L.filter(x=>x[0]===d).map(x=>`<div class="dn"><div><b>${x[1]}</b><span class="x">${x[2]}</span></div>${tagFor(x[3],x[4])}</div>`).join('')}</div>`).join('')||'<div class="empty">Nothing yet.</div>'}`;};
+    return `<div class="ah"><div><h3>Done ${scd(cnt(DONE,3,4,5),ACT)}</h3><p>What agents finished.</p></div></div>${days.map(d=>`<div class="day">${d}</div><div class="aglist" style="margin-bottom:0">${L.filter(x=>x[0]===d).map(x=>`<div class="dn"><div><b>${x[1]}</b><span class="x">${x[2]}</span></div>${tagFor(x[3],x[4])}</div>`).join('')}</div>`).join('')||'<div class="empty">Nothing yet.</div>'}`;};
 
   // ---- All agents ----
   const nxt=(kd,k)=>{const u=UP.find((x,i)=>x[6]===kd&&x[7]===k&&x[2]!=='event'&&!PAUSED.has(i)); return u?'Next '+(u[0]==='Today'?'today':u[1]&&u[0].length<4?u[0]+' '+u[1].split(' ')[1]:u[0]):'';};
@@ -291,7 +303,7 @@
     return `<div class="agc${off?' off':''}" data-go="${kd}:${k}"><div class="agt"><span class="agi">${MK}</span><b>${nm(kd,k)}</b><span class="own ${sc}">${sc==='me'?'Mine':sc==='co'?'Company':ow}</span>${c?`<span class="agn">${c} needs you</span>`:''}</div><div class="agdd">${a.d}</div><div class="agm agmm"><span>${TYP[kd]}</span>${sc==='me'?'<span>Private</span>':`<span>Owned by ${ow}</span>`}<span class="${roleCls(role)}">${role}</span>${off?'<span>Off</span>':nxt(kd,k)?`<span>${nxt(kd,k)}</span>`:''}</div></div>`;};
   const allHTML=()=>{const L=REG.filter(r=>SC==='all'||(SC==='me'?r[4]!=='Not part of it'&&r[2]!=='sh'||r[2]==='me':r[2]===SC));
     const c=v=>REG.filter(r=>v==='all'||(v==='me'?r[4]!=='Not part of it'&&r[2]!=='sh'||r[2]==='me':r[2]===v)).length;
-    return `<div class="ah"><div><h3>All agents</h3><p>Yours, the company's, and ones shared with you.</p></div></div>${chips(c)}<div class="agg">${L.map(allRow).join('')}</div>`;};
+    return `<div class="ah"><div><h3>All agents ${scd(c,EVERY)}</h3><p>Yours, the company's, and ones shared with you.</p></div></div><div class="agg">${L.map(allRow).join('')}</div>`;};
 
   // ---- Templates ----
   const useBtn=(kind,k)=>isMine(kind,k)?'<span class="use added">In use</span>':`<span class="use" data-use="${kind}:${k}">Use template</span>`;
@@ -376,7 +388,7 @@
     D.innerHTML=view==='needs'?needHTML():view==='up'?upHTML():view==='done'?doneHTML():view==='all'?allHTML():view==='tpl'?tplHTML(lt):view==='new'?newHTML()
       :sel[0]==='rec'?recDet(sel[1]):sel[0]==='trg'?trgDet(sel[1]):agDet(sel[1]);
   }
-  function go(v,s){if(v==='agent'){from=reg(s[0],s[1])?'all':'tpl';} else if(v!==view&&['needs','up','done','all'].includes(v)) SC='me'; view=v; sel=s||null; tab='jobs'; render(); window.scrollTo(0,0);}
+  function go(v,s){MENU=false; if(v==='agent'){from=reg(s[0],s[1])?'all':'tpl';} else if(v!==view&&['needs','up','done','all'].includes(v)) SC='me'; view=v; sel=s||null; tab='jobs'; render(); window.scrollTo(0,0);}
   function ok(id,i){const n=NEED.find(x=>x[0]===id); if(!n) return; if(n[7]==='a'&&i===1) return;
     NEED=NEED.filter(x=>x!==n); DONE.unshift(['Today',n[7]==='a'&&n[6]?n[6]:n[7]==='a'?'Approved: '+n[1].replace(/\.$/,''):'Decided: '+n[5][i],n[7]==='a'?n[2]:n[1],n[3],n[4],1]); render();}
   function use(kd,k){if(!isMine(kd,k)) REG.unshift([kd,k,'me','Jared K.','You own this']); else if(reg(kd,k)[2]==='sh'){const a=JSON.parse(JSON.stringify(ref(kd,k))); a.n=a.n+' (copy)'; AG.push(a); REG.unshift(['on',AG.length-1,'me','Jared K.','You own this']); kd='on'; k=AG.length-1;} go('agent',[kd,k]);}
@@ -384,7 +396,9 @@
     if(view==='agent'&&sel&&sel[0]==='on'){AG[sel[1]].jobs.unshift([cap(v).replace(/\.$/,''),1,'Not run yet',1]); render(); AG[sel[1]].jobs[0][3]=0; return;}
     if(view==='new'){inp.value=''; propose(v);}}
   document.querySelector('#agents').addEventListener('click',e=>{
-    const sc=e.target.closest('[data-sc]'); if(sc){SC=sc.dataset.sc; render(); return;}
+    const sm=e.target.closest('[data-scm]'); if(sm){MENU=!MENU; render(); return;}
+    const sc=e.target.closest('[data-sc]'); if(sc){SC=sc.dataset.sc; MENU=false; render(); return;}
+    if(MENU&&!e.target.closest('.scmenu')){MENU=false; render();}
     const up=e.target.closest('[data-up]'); if(up){const i=+up.dataset.i, x=UP[i];
       if(up.dataset.up==='pause') PAUSED.add(i); else if(up.dataset.up==='resume') PAUSED.delete(i);
       else {UP=UP.filter((_,j)=>j!==i); const P=[...PAUSED].filter(j=>j!==i).map(j=>j>i?j-1:j); PAUSED.clear(); P.forEach(j=>PAUSED.add(j)); DONE.unshift(['Today',x[3],x[5]==='person'?'Nudged just now.':'Ran just now, ahead of schedule.',x[6],x[7],1]);}
