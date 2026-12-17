@@ -192,14 +192,14 @@
 .agv .tbl th:first-child{border-top-left-radius:12px}.agv .tbl th:last-child{border-top-right-radius:12px}
 .agv .tbl th:hover,.agv .tbl th.on{color:#0f172a}
 .agv .tbl td{padding:9px 14px;border-top:1px solid #f1f5f9;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.agv .tbl tr.grp td{background:#f8fafc;border-top:1px solid #eef0f4;font-size:11px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#64748b;padding:7px 14px}
+.agv .tbl tr.grp td{background:#f8fafc;border-top:1px solid #eef0f4;font-size:12.5px;font-weight:600;color:#0f172a;padding:8px 14px}
 .agv .tbl thead+tbody tr.grp:first-child td{border-top:0}
-.agv .tbl tr.grp td b{font-family:Inter,sans-serif;font-size:13px;letter-spacing:0;text-transform:none;color:#0f172a;margin-right:10px}
-.agv .tbl tr.grp .hint{font-family:Inter,sans-serif;letter-spacing:0;text-transform:none;color:#94a3b8;margin-left:10px;font-size:11.5px}
-.agv .tbl tr.grp .tgl{float:right;font-family:Inter,sans-serif;letter-spacing:0;text-transform:none;font-size:12px;color:#0f172a;font-weight:500}
+.agv .tbl tr.grp td b{font-size:13px;margin-right:6px}
+.agv .tbl tr.grp .hint{color:#94a3b8;margin-left:10px;font-size:12px;font-weight:400}
+.agv .tbl tr.grp .tgl{float:right;font-size:12px;color:#0f172a;font-weight:500}
 .agv .tbl tr.tog{cursor:pointer}.agv .tbl tr.tog:hover td{background:#f1f5f9}
 .agv .tbl tr.r{cursor:pointer}.agv .tbl tr.r:hover td{background:#fafbfc}
-.agv .tbl .wh{font-weight:500;color:#0f172a}.agv .tbl td small{color:#94a3b8;font-size:11.5px;margin-left:6px}
+.agv .tbl .wh{font-weight:500;color:#0f172a;font-size:12.5px}.agv .tbl .rtw{color:#334155}.agv .tbl td small{color:#94a3b8;font-size:11.5px;margin-left:6px}
 .agv .tbl .wt b{font-weight:500;color:#0f172a}.agv .tbl .mut{color:#64748b;font-size:12.5px}
 .agv .tbl .act{display:flex;gap:6px;margin-top:8px}.agv .tbl .act span{font-size:11.5px;font-weight:500;padding:4px 10px;border-radius:7px;border:1px solid #e2e8f0;background:#fff;cursor:pointer}
 .agv .tbl .act span:first-child{background:#0f172a;border-color:#0f172a;color:#fff}
@@ -357,20 +357,20 @@
   // ---- Up next and Done as tables, built for a company with 30+ agents ----
   // Up next: [g, when, sub, title, detail, kd, k, y, to, status]
   let UPX=[
-    ['out','Today','4:00 PM','Weekly company update','Week of Dec 14. Wins, what changed, needs help.','rec',3,1,'40 people','Sends at 4:00 PM'],
+    ['out','Today','4:00 PM','Week of Dec 14 update','Week of Dec 14. Wins, what changed, needs help.','rec',3,1,'40 people','Sends at 4:00 PM'],
     ['out','Today','5:00 PM','Top 3 ticket areas','CSV export leads for the third week.','on',TT,0,'#product-feedback','Sends at 5:00 PM'],
-    ['out','Mon','8:00 AM','Renewal digest','3 renewals due in 90 days. Hooli moved to at risk.','rec',RDG,1,'You','Sends at 8:00 AM'],
+    ['out','Mon','8:00 AM','3 renewals due in 90 days','3 renewals due in 90 days. Hooli moved to at risk.','rec',RDG,1,'You','Sends at 8:00 AM'],
     ['out','Mon','9:00 AM','Feature request roll up','Custom reports is still top. 7 accounts, $1.1M.','on',1,0,'Product','Sends at 9:00 AM'],
-    ['out','Tue','After sync','Leadership sync actions','Sent once the transcript is in.','on',0,1,'6 owners','After the sync'],
-    ['out','Wed','9:00 AM','Kickoff reminder','Figma signed Dec 18. Kickoff is due within 5 days.','on',4,1,'Priya S.','Sends at 9:00 AM'],
-    ['out','Wed','10:00 AM','Month end checklist','2 invoices do not match what was agreed on calls.','rec',2,0,'Finance lead','Sends at 10:00 AM'],
+    ['out','Tue','after sync','Leadership sync actions','Sent once the transcript is in.','on',0,1,'6 owners','After the sync'],
+    ['out','Wed','9:00 AM','Figma kickoff reminder','Figma signed Dec 18. Kickoff is due within 5 days.','on',4,1,'Priya S.','Sends at 9:00 AM'],
+    ['out','Wed','10:00 AM','December checklist','2 invoices do not match what was agreed on calls.','rec',2,0,'Finance lead','Sends at 10:00 AM'],
     ['wait','2 days','','Send the Pendo proposal you approved','Nudged today at 2:00 PM. Nudges again Monday.','trg',0,1,'Daniel K.','Nudged today'],
     ['wait','3 weeks','','Name a new main user at Globex','Asked Nov 28. Sarah M. follows up Monday.','on',0,1,'Dana L. · Globex','Follow up Mon'],
     ['wait','4 days','','Decide on the Acme discount','Invoicing runs Dec 31.','rec',2,0,'Finance lead','Nudged yesterday'],
     ['wait','4 days','','Call Acme about the quiet account','12 days with no reply since the QBR.','on',QA,0,'Sarah M.','Not nudged yet'],
     ['event','No date','','Write the Pendo handover','Runs when Pendo is marked Closed Won in Salesforce.','trg',1,1,'Priya S.','On Closed Won'],
-    ['event','No date','','Draft the next proposal','Figma and Stripe are closest. Neither has asked yet.','trg',0,1,'Deal owner','When a prospect asks'],
-    ['event','Jan 20','','Start the February board pack','Starts 2 weeks before the Feb 3 meeting.','rec',1,1,'You','2 weeks before the board']
+    ['event','No date','','Draft the next proposal','Figma and Stripe are closest. Neither has asked yet.','trg',0,1,'Deal owner','On request'],
+    ['event','Jan 20','','Start the February board pack','Starts 2 weeks before the Feb 3 meeting.','rec',1,1,'You','Jan 20']
   ];
   // Routine runs this week, by agent. [name, kd, k (or -1 when not set up here), runs, next, y, owner]
   const ROUT=[
@@ -397,13 +397,14 @@
   const th=(cols,cur,attr)=>`<thead><tr>${cols.map(c=>c[0]?`<th style="${c[2]||''}" data-${attr}="${c[0]}" class="${cur===c[0]?'on':''}">${c[1]}${cur===c[0]?' ↓':''}</th>`:`<th style="${c[2]||''}"></th>`).join('')}</tr></thead>`;
   const afBar=()=>AF?`<div class="afbar">Showing only <b>${AF}</b><span data-afx>Clear ✕</span></div>`:'';
 
-  const UCOLS=[['when','When','width:96px'],['what','What'],['agent','Agent','width:190px'],['to','To','width:130px'],['status','Status','width:140px']];
-  const uget=(r,key)=>{const x=r[0]; return key==='when'?x[1]+x[2]:key==='what'?x[3]:key==='agent'?nm(x[5],x[6]):key==='to'?x[8]:x[9];};
+  const UCOLS=[['when','When','width:150px'],['what','What'],['agent','Agent','width:200px'],['to','To','width:150px']];
+  const whenTxt=x=>x[0]==='out'?x[1]+' '+x[2]:x[0]==='wait'?'Waiting '+x[1]:x[9];
+  const uget=(r,key)=>{const x=r[0]; return key==='when'?whenTxt(x):key==='what'?x[3]:key==='agent'?nm(x[5],x[6]):x[8];};
   const uRow=(x,i)=>{const key='u'+i, p=PAUSED.has('x'+i), o=OPEN_ROW.has(key), can=x[7]||ownIt(x[5],x[6]);
-    return `<tr class="r${p?' paused':''}${o?' open':''}" data-row="${key}" title="${x[4].replace(/"/g,'&quot;')}"><td><b class="wh">${x[1]}</b>${x[2]?`<small class="blk">${x[2]}</small>`:''}</td><td class="wt"><b>${x[3]}</b></td><td>${aCell(x[5],x[6],nm(x[5],x[6]))}</td><td class="mut">${x[8]}</td><td class="mut">${p?'Paused':x[9]}</td></tr>
-      ${o?`<tr class="det"><td></td><td colspan="4"><div class="dl">${x[4]}</div>${can?`<span class="act">${p?`<span data-ux="resume" data-i="${i}">Resume</span>`:(x[0]==='out'?`<span data-ux="run" data-i="${i}">Send now</span>`:x[0]==='wait'?`<span data-ux="nudge" data-i="${i}">Nudge</span>`:'')+`<span data-ux="pause" data-i="${i}">Pause</span>`}</span>`:''}</td></tr>`:''}`;};
+    return `<tr class="r${p?' paused':''}${o?' open':''}" data-row="${key}" title="${x[4].replace(/"/g,'&quot;')}"><td class="wh">${p?'Paused':whenTxt(x)}</td><td class="wt"><b>${x[3]}</b></td><td>${aCell(x[5],x[6],nm(x[5],x[6]))}</td><td class="mut">${x[8]}</td></tr>
+      ${o?`<tr class="det"><td></td><td colspan="3"><div class="dl">${x[4]}${x[0]==='wait'?' '+x[9]+'.':''}</div>${can?`<span class="act">${p?`<span data-ux="resume" data-i="${i}">Resume</span>`:(x[0]==='out'?`<span data-ux="run" data-i="${i}">Send now</span>`:x[0]==='wait'?`<span data-ux="nudge" data-i="${i}">Nudge</span>`:'')+`<span data-ux="pause" data-i="${i}">Pause</span>`}</span>`:''}</td></tr>`:''}`;};
   const uGroup=(g,label,hint)=>{const L=sortBy(UPX.map((x,i)=>[x,i]).filter(([x])=>x[0]===g&&inSc(x[5],x[6],x[7])&&afOk(nm(x[5],x[6]))),USORT,uget);
-    return L.length?`<tr class="grp"><td colspan="5">${label} · ${L.length}<span class="hint">${hint}</span></td></tr>${L.map(([x,i])=>uRow(x,i)).join('')}`:'';};
+    return L.length?`<tr class="grp"><td colspan="4">${label} · ${L.length}<span class="hint">${hint}</span></td></tr>${L.map(([x,i])=>uRow(x,i)).join('')}`:'';};
   const rtL=()=>ROUT.filter(r=>inSc(r[1],r[2],r[5])&&afOk(r[0]));
   const rtTotals=()=>{const L=rtL(); let n=L.length, runs=L.reduce((a,r)=>a+r[3],0); if((SC==='co'||SC==='all')&&!AF){n+=ROUT_MORE.n; runs+=ROUT_MORE.runs;} return [n,runs];};
   const upHTML=()=>{const f=g=>UPX.filter(x=>x[0]===g&&inSc(x[5],x[6],x[7])&&afOk(nm(x[5],x[6]))).length, [an,runs]=rtTotals();
@@ -412,8 +413,8 @@
     return `<div class="ah"><div><h3>Up next</h3><p>This week, ${f('out')} ${f('out')===1?'thing':'things'} will reach someone and ${f('wait')} ${f('wait')===1?'is':'are'} waiting on a person. ${runs} routine ${runs===1?'run happens':'runs happen'} quietly.</p></div>${scd(c,ACT)}</div>${afBar()}
     <table class="tbl">${th(UCOLS,USORT,'us')}<tbody>
     ${uGroup('out','Will go out','Sent, posted or shared')}${uGroup('wait','Waiting on a person','Neuma nudges them')}${uGroup('event','Waiting on an event','')}
-    ${rt.length?`<tr class="grp tog" data-rt><td colspan="5">Routine · ${runs} runs<span class="hint">Checks and updates that go nowhere unless something is found</span><span class="tgl">${OPEN_RT?'Hide':'Show '+an+' agents'}</span></td></tr>
-    ${OPEN_RT?rt.map(r=>`<tr class="r"><td><b class="wh">${r[4].split(' ')[0]}</b><small class="blk">${r[4].split(' ').slice(1).join(' ')}</small></td><td class="wt"><b>${r[3]} ${r[3]===1?'run':'runs'} this week</b></td><td>${aCell(r[1],r[2],r[0])}</td><td class="mut">${r[6]}</td><td class="mut">Routine</td></tr>`).join('')+((SC==='co'||SC==='all')&&!AF?`<tr class="r"><td></td><td class="wt mut">+ ${ROUT_MORE.n} more agents · ${ROUT_MORE.runs} runs</td><td colspan="3"></td></tr>`:''):''}`:''}
+    ${rt.length?`<tr class="grp tog" data-rt><td colspan="4">Routine · ${runs} runs<span class="hint">Checks and updates that go nowhere unless something is found</span><span class="tgl">${OPEN_RT?'Hide':'Show '+an+' agents'}</span></td></tr>
+    ${OPEN_RT?rt.map(r=>`<tr class="r"><td class="wh">${r[4]}</td><td class="wt rtw">${r[3]} ${r[3]===1?'run':'runs'} this week</td><td>${aCell(r[1],r[2],r[0])}</td><td></td></tr>`).join('')+((SC==='co'||SC==='all')&&!AF?`<tr class="r"><td></td><td class="wt mut">+ ${ROUT_MORE.n} more agents · ${ROUT_MORE.runs} runs</td><td colspan="2"></td></tr>`:''):''}`:''}
     </tbody></table>`;};
 
   // Done. Worth knowing: [day, outcome, title, detail, kd, k, y]
@@ -456,7 +457,7 @@
     const open=OPEN_DAY.has(d)||!!DQ||!!AF;
     const rows=[...sortBy(wk,DSORT,dget),...sortBy(rs,DSORT,dget)];
     return `<tr class="grp tog" data-day="${d}"><td colspan="4"><b>${d}</b><span class="hint">${s[0]} runs across ${s[1]} agents</span><span class="tgl">${wk.length?wk.length+' worth knowing':'Nothing to flag'} ${open?'⌃':'⌄'}</span></td></tr>
-    ${open?rows.map(x=>{const o=OPEN_ROW.has(x.key); return `<tr class="r${x.o==='Routine'?' rt':''}${o?' open':''}" data-row="${x.key}" title="${x.det.replace(/"/g,'&quot;')}"><td><span class="oc ${OUTC[x.o]||''}">${x.o}</span></td><td class="wt"><b>${x.t}</b></td><td>${aCell(x.kd,x.k,x.a)}</td><td class="mut" style="text-align:right">${x.n}</td></tr>${o?`<tr class="det"><td></td><td colspan="3">${x.det}</td></tr>`:''}`;}).join('')||`<tr class="r"><td></td><td class="mut" colspan="3">Nothing matches.</td></tr>`:''}`;};
+    ${open?rows.map(x=>{const o=OPEN_ROW.has(x.key); return `<tr class="r${x.o==='Routine'?' rt':''}${o?' open':''}" data-row="${x.key}" title="${x.det.replace(/"/g,'&quot;')}"><td><span class="oc ${OUTC[x.o]||''}">${x.o}</span></td><td class="wt"><b>${x.t}</b></td><td>${aCell(x.kd,x.k,x.a)}</td><td class="mut" style="text-align:right">${x.o==='Routine'?x.n:''}</td></tr>${o?`<tr class="det"><td></td><td colspan="3">${x.det}</td></tr>`:''}`;}).join('')||`<tr class="r"><td></td><td class="mut" colspan="3">Nothing matches.</td></tr>`:''}`;};
   const DAYS=['Today','Yesterday','Dec 16','Dec 15'];
   const doneBody=()=>`<table class="tbl">${th(DCOLS,DSORT,'ds')}<tbody>${DAYS.map(daySec).join('')}</tbody></table>`;
   const doneHTML=()=>{const c=v=>{const o=SC; SC=v; const n=WK.filter(x=>x[0]==='Today'&&inSc(x[4],x[5],x[6])).length; SC=o; return n;};
