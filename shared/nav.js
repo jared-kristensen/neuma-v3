@@ -8,7 +8,7 @@
     ['contact.html',       'Outside contact'],
     ['people.html',        'People'],
     ['profile.html',       'Person profile'],
-    ['agents.html',        'Jobs'],
+    ['agents.html',        'Agents'],
     ['rollup.html',        'Context Roll Up'],
     ['claude.html',        'AI Tools MCP'],
     ['integrations.html',  'Integrations'],

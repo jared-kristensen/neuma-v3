@@ -102,6 +102,28 @@
 .agv .sugs span{font-size:12px;color:#334155;border:1px solid #e2e8f0;border-radius:999px;padding:4px 11px;cursor:pointer;background:#fff}.agv .sugs span:hover{border-color:#94a3b8}
 .agv .ah p{margin:-8px 0 16px;font-size:13px;color:#64748b}
 .agv .ds{display:block;color:#64748b;font-size:12.5px;margin-top:2px}
+.agn2 .ag2{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;color:#334155}
+.agn2 .ag2:hover{background:#f1f5f9}.agn2 .ag2.on{background:#f1f5f9}
+.agn2 .ag2 i{width:6px;height:6px;border-radius:50%;background:#22c55e;flex:none;margin-top:6px}.agn2 .ag2.off i{background:#cbd5e1}
+.agn2 .ag2 div{min-width:0;flex:1}.agn2 .ag2 b{display:block;font-weight:500;font-size:13px;line-height:1.35;color:#0f172a}.agn2 .ag2.off b{color:#94a3b8}
+.agn2 .ag2 small{display:block;font-size:11px;color:#94a3b8;margin-top:1px}.agn2 .ag2 small u{text-decoration:none;color:#b45309;font-weight:500}
+.agv .day{font-size:11px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#94a3b8;margin:18px 0 6px}.agv .day:first-of-type{margin-top:0}
+.agv .dn{display:flex;align-items:baseline;gap:12px;padding:9px 14px;border-top:1px solid #eef0f4}.agv .dn:first-child{border-top:0}
+.agv .dn>div{flex:1;min-width:0}.agv .dn b{font-size:13.5px;font-weight:500}.agv .dn span.x{display:block;font-size:12.5px;color:#64748b;margin-top:1px}
+.agv .dn .agtag{cursor:pointer;flex:none}.agv .dn .agtag:hover{background:#e2e8f0;color:#0f172a}
+.agv .ny .kd{display:block;font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#94a3b8;margin-bottom:3px}
+.agv .ny .kd.d{color:#b45309}
+.agv .agbt.ch span{background:#fff;color:#0f172a;border-color:#cbd5e1}.agv .agbt.ch span:hover{border-color:#0f172a}
+.agv .ub{margin-left:auto;max-width:78%;width:fit-content;background:#4a5bff;color:#fff;font-size:13.5px;line-height:1.5;padding:9px 13px;border-radius:14px 14px 4px 14px;margin-bottom:12px}
+.agv .nb{display:flex;gap:10px;align-items:flex-start;margin-bottom:22px}
+.agv .nb .av{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#fff1ec,#f5eefb);display:flex;align-items:center;justify-content:center;flex:none}.agv .nb .av svg{width:12px;height:12px}
+.agv .nb .bd{flex:1;min-width:0;font-size:13.5px;line-height:1.5;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:12px 14px;background:#fff}
+.agv .spec{margin:10px 0 12px;border:1px solid #eef0f4;border-radius:10px;overflow:hidden}
+.agv .spec div{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:8px 12px;border-top:1px solid #eef0f4;font-size:13px}.agv .spec div:first-child{border-top:0}
+.agv .spec b{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#94a3b8;padding-top:2px}
+.agv .nmi{font:inherit;font-weight:600;font-size:14px;border:0;border-bottom:1px dashed #cbd5e1;outline:0;padding:0 0 1px;min-width:260px;color:#0f172a;background:transparent}
+.agv .typing{display:inline-flex;gap:4px}.agv .typing i{width:6px;height:6px;border-radius:50%;background:#cbd5e1;animation:tp 1s infinite}.agv .typing i:nth-child(2){animation-delay:.15s}.agv .typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{opacity:.3}50%{opacity:1}}
 .agv .agds.agdc{background:#fffdf7}.agv .agds.agdc>em{color:#b45309}.agv .agds.agdc .agli{font-weight:500}
 </style>
 </head>
@@ -127,12 +149,12 @@
         <nav class="flex flex-col gap-0.5">
           <a class="nav-link" href="contexts.html#contexts">Contexts</a>
           <a class="nav-link" href="people.html">People</a>
-          <a class="nav-link on" href="agents.html">Jobs</a>
+          <a class="nav-link on" href="agents.html">Agents</a>
           <a class="nav-link" href="settings.html">Settings</a>
         </nav>
         <div class="mt-auto pt-4 border-t border-slate-200"><div class="w-full flex items-center gap-2 text-xs px-2 py-1.5"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-pink-500 flex items-center justify-center text-white text-[10px] font-semibold">JK</div><div class="text-left"><div class="font-medium text-slate-900">Jared K.</div><div class="text-slate-500">acmegtm.com</div></div></div></div>
       </aside>
-      <nav class="agn2 w-[210px] shrink-0 border-r border-slate-200 px-3 pt-8 pb-6" data-n2></nav>
+      <nav class="agn2 w-[232px] shrink-0 border-r border-slate-200 px-3 pt-8 pb-6" data-n2></nav>
       <main class="flex-1 min-w-0 px-12 pt-10 pb-14"><div class="max-w-[760px] mx-auto">
         <div class="agv" data-lt="on"><div class="agl0"></div><div class="agd0"></div></div>
       </div></main>
@@ -148,16 +170,17 @@
   const TRG=[{"n": "Build sales proposal", "when": "When a prospect asks for a proposal", "d": "Drafts the proposal from what the prospect said on calls: their goals, the scope they asked for and the terms discussed.", "to": "The deal owner", "ap": 1, "runs": "Ran 3 times this month", "last": {"t": "Pendo · Sales proposal", "m": "Ready today for Daniel K.", "fid": "p1", "secs": [["What they want", ["Cut onboarding time for new customers. Their CFO asked for the ROI case.", "SSO in place before the pilot starts."]], ["Proposed scope", ["A 30 seat pilot for 60 days.", "Okta SSO from mid January, the date Product has confirmed."]], ["Terms discussed", ["List price. No discount before the technical call, per the Nov 4 decision."]], ["Check before sending", ["They were quoted SSO on Dec 1. This proposal uses the new date.", "A competitor came up on the second call, on reporting."]], ["Built from", ["4 calls and 9 emails, Nov 12 to Dec 8."]]]}}, {"n": "Handover and onboarding plan", "when": "When a deal closes", "d": "Writes the brief CS needs, then turns what was agreed in the sale into the onboarding plan.", "to": "The new account owner", "ap": 1, "runs": "Ran 2 times this month", "last": {"t": "Figma · Handover and onboarding plan", "m": "Ready today for Priya S.", "fid": "h1", "secs": [["What was promised", ["A 20 seat pilot at list price.", "SSO on Dec 1. Product has since moved it to mid January."]], ["Who matters", ["Ana R. is the champion. She asked for weekly check-ins.", "Their security lead joins from the next call."]], ["Still open", ["The security questionnaire is due Friday and has no owner."]], ["Onboarding plan", ["Week one: kickoff within 5 days and admin training.", "Request integration credentials at signature, not after.", "Week two: first report, against a target of 7 days."]], ["Built from", ["6 sales calls and 14 emails, Oct 30 to Dec 8."]]]}}, {"n": "QBR prep", "when": "2 weeks before a QBR", "d": "Prepares the QBR: what changed since the last one, what was promised, what is unresolved and what to raise.", "to": "The account owner", "ap": 0, "runs": "Ran 3 times this quarter", "last": {"t": "Umbrella · QBR prep", "m": "Sent Nov 26 to Sarah M.", "secs": [["Since the last QBR", ["Logins fell 35% in two weeks, then recovered after Support resolved two tickets in a day.", "Seat growth came through Support, not the champion."]], ["What we promised", ["A fix for the CSV export bug. Logged with no date.", "A named exec sponsor. Still open."]], ["Raise in the room", ["They asked Support about more seats twice. Bring an expansion offer."]], ["Seen at other accounts", ["Accounts with a named exec sponsor renewed on time, 5 out of 5."]]]}}];
   const DONEL={p1:'Sent the Pendo proposal to Daniel K.',h1:'Sent the Figma handover to Priya S.'};
   // Agents this company has set up. Everything in AG, TRG and RCR is a template.
-  const MINE=[['on',0],['on',1],['trg',0],['trg',1],['rec',1],['rec',3]];
+  const MINE=[['on',0],['on',1],['on',4],['trg',0],['trg',1],['rec',1],['rec',3]];
+  const OFF=new Set();
   const isMine=(kind,k)=>MINE.some(m=>m[0]===kind&&m[1]===k);
   const ref=(kind,k)=>kind==='on'?AG[k]:kind==='trg'?TRG[k]:RCR[k];
   const nm=(kind,k)=>{const a=ref(kind,k); return kind==='rec'?(a.title||a.n+' monthly'):a.n;};
   // Needs you: [id, title, detail, kind, k, buttons, doneText]
   let NEED=[
-    ['p1','The Pendo proposal is ready for Daniel K.','A 30 seat pilot for 60 days at list price. It uses the mid January SSO date, not the Dec 1 they were quoted.','trg',0,['Approve and send','Edit'],DONEL.p1],
-    ['h1','The Figma handover is ready for Priya S.','20 seat pilot at list price. Security review still open. Ana R. asked for weekly check-ins.','trg',1,['Approve and send','Edit'],DONEL.h1],
-    ['b1','Board prep needs a decision.','Put the Globex risk in the pack, or cover it in the room? The pack goes to you on Jan 20.','rec',1,['In the pack','In the room'],'Globex risk goes in the board pack'],
-    ['c1','The Globex renewal has no price approver.','Process check found it on Dec 2. Deal desk covers new deals, not renewals. The renewal is due Dec 14.','on',0,['Name an approver','Dismiss'],'Asked Jared K. to name an approver']
+    ['p1','The Pendo proposal is ready for Daniel K.','A 30 seat pilot for 60 days at list price. It uses the mid January SSO date, not the Dec 1 they were quoted.','trg',0,['Approve','Edit'],DONEL.p1,'a'],
+    ['h1','The Figma handover is ready for Priya S.','20 seat pilot at list price. Security review still open. Ana R. asked for weekly check-ins.','trg',1,['Approve','Edit'],DONEL.h1,'a'],
+    ['b1','Put the Globex risk in the board pack, or cover it in the room?','The pack goes to you on Jan 20. The $240K renewal is due Dec 14 and the security review has not started.','rec',1,['In the pack','In the room'],null,'d'],
+    ['c1','Who approves renewal prices?','Deal desk covers new deals, not renewals. The Globex renewal is due Dec 14 and has no approver.','on',4,['Finance lead','Jared K.'],null,'d']
   ];
   let DONE=[
     ['Today','Commitment follow through','Raised the export bug after 4 Support weeklies','It has come up every week since Nov 10 and is not on the engineering board.','on',0],
@@ -167,9 +190,11 @@
     ['Dec 4','Commitment follow through','Chased 4 overdue actions','2 were closed the same day.','on',0],
     ['Dec 4','Product feedback loop','Sent Figma\'s complaint that admin roles are too broad','$60K deal. The second prospect to raise it.','on',1],
     ['Dec 3','Product feedback loop','Told Product that custom reports are now the top request','7 accounts. $1.1M of renewals.','on',1],
+    ['Dec 4','Process check','Flagged a late handover','Initech closed on Nov 27. Kickoff is due within 5 days of signature.','on',4],
     ['Dec 2','Handover and onboarding plan','Sent the Initech handover to Sarah M.','Promises, stakeholders and open concerns from 6 sales calls.','trg',1]
   ];
   const MK='<svg><use href="#mk"/></svg>';
+  const TYP={on:'Always on',trg:'Triggered',rec:'Operating rhythm'};
 
   const agNeed=a=>0;
   const useBtn=(kind,k)=>isMine(kind,k)?'<span class="use added">Added</span>':`<span class="use" data-use="${kind}:${k}">Use template</span>`;
@@ -180,31 +205,58 @@
   const back=(kind,k)=>isMine(kind,k)?'':`<div class="back" data-tback>‹ Templates</div>`;
   const head=(kind,k,t,d)=>`${back(kind,k)}<div class="ah agah" style="display:flex;align-items:flex-start;gap:12px"><div style="flex:1"><h3>${t}</h3><div class="ags2">${d}</div></div>${isMine(kind,k)?'':`<span class="use" data-use="${kind}:${k}" style="margin-top:6px">Use template</span>`}</div>`;
   const trgDet=k=>{const t=TRG[k], l=t.last, pend=NEED.some(n=>n[0]===l.fid);return `${head('trg',k,t.n,t.d)}
-    <div class="agsch"><div><em>Starts</em>${t.when}</div><div><em>Sends to</em>${t.to}</div><div><em>Approval</em>${APL[t.ap]}</div>${isMine('trg',k)?'<span class="tg"></span>':''}</div>
+    <div class="agsch"><div><em>Starts</em>${t.when}</div><div><em>Sends to</em>${t.to}</div><div><em>Approval</em>${APL[t.ap]}</div>${isMine('trg',k)?`<span class="tg${OFF.has('trg:'+k)?' off':''}" data-master="trg:${k}"></span>`:''}</div>
     <div class="agsec">${isMine('trg',k)?'Latest':'Example'}</div>
     <div class="agdoc"><div class="agdh"><b>${l.t}</b><span>${pend?l.m:(l.fid?DONEL[l.fid]+' just now':l.m)}</span>${pend&&isMine('trg',k)?`<span class="agbt"><span class="y" data-ok="${l.fid}">Approve</span><span>Edit</span></span>`:''}</div>
       ${l.secs.map(x=>`<div class="agds"><em>${x[0]}</em>${x[1].map(y=>`<div class="agli">${y}</div>`).join('')}</div>`).join('')}</div>`;};
   const recDet=k=>{const r=RCR[k], li=L=>L.map(x=>`<div class="agli">${x}</div>`).join('');return `${head('rec',k,r.title||r.n+' monthly',r.d)}
-    <div class="agsch"><div><em>Runs</em>${r.runsL||'Last working day of each month'}</div><div><em>Sends to</em>${r.to}${r.toNote||''}</div><div><em>Next run</em>${r.next||'Dec 31'}</div>${isMine('rec',k)?'<span class="tg"></span>':''}</div>
+    <div class="agsch"><div><em>Runs</em>${r.runsL||'Last working day of each month'}</div><div><em>Sends to</em>${r.to}${r.toNote||''}</div><div><em>Next run</em>${r.next||'Dec 31'}</div>${isMine('rec',k)?`<span class="tg${OFF.has('rec:'+k)?' off':''}" data-master="rec:${k}"></span>`:''}</div>
     <div class="agsec">${isMine('rec',k)?'Latest':'Example'} · ${r.per||'November'}</div>
     <div class="agdoc"><div class="agdh"><b>${r.title||r.n+' monthly'} · ${r.per||'November'}</b><span>Sent ${r.sent||'Nov 28'} to ${r.to}</span></div>
       ${r.secs.map(x=>`<div class="agds"><em>${x[0]}</em>${x[1].map(y=>Array.isArray(y)?`<div class="agli"><span class="agtag">${y[0]}</span>${y[1]}</div>`:`<div class="agli">${y}</div>`).join('')}</div>`).join('')}
       ${r.dc.length?`<div class="agds agdc"><em>Needs a decision</em>${li(r.dc)}</div>`:''}</div>`;};
   const agDet=(k,tab)=>{const a=AG[k], mine=isMine('on',k); tab=tab||'jobs'; const act=DONE.filter(x=>x[4]==='on'&&x[5]===k);
     return `${head('on',k,a.n,a.d)}
+    <div class="agsch"><div><em>Type</em>Always on</div><div><em>Covers</em>${a.w}</div><div><em>For</em>${a.team}</div>${mine?`<span class="tg${OFF.has('on:'+k)?' off':''}" data-master="on:${k}"></span>`:''}</div>
     ${mine?`<div class="agcmp">${MK}<input type="text" placeholder="Describe what else you want this agent to do, in your own words"><button type="button">↑</button></div>`:''}
     <div class="agtabs"><span class="${tab==='jobs'?'on':''}" data-agtab="jobs">Jobs</span>${mine?`<span class="${tab==='act'?'on':''}" data-agtab="act">Activity</span>`:''}</div>
     ${tab==='jobs'?`<div class="aglist">${a.jobs.map(j=>`<div class="agrow${j[3]?' new':''}"><div><div class="agjt"><b>${j[0]}</b>${j[4]?`<span class="agtag">${j[4]}</span>`:''}</div><div class="agm"><span>${APL[j[1]]}</span><span>${mine?j[2]:'Not set up'}</span></div>${mine&&j[5]?`<div class="aglast"><i></i><em>${j[5][0]}</em>${j[5][1]}</div>`:''}</div>${mine?'<span class="tg"></span>':''}</div>`).join('')}</div>`
     :`<div class="aglist">${act.map(x=>`<div class="agw"><span class="agtm">${x[0]}</span><div><b>${x[2]}</b><div class="agx">${x[3]}</div></div></div>`).join('')||'<div class="agw"><div class="agx">Nothing yet.</div></div>'}</div>`}`;};
 
-  const needHTML=()=>`<div class="ah"><div><h3>Needs you</h3><p>Approvals and decisions from your agents.</p></div></div>${NEED.length?NEED.map(n=>`<div class="ny"><div><b>${n[1]}</b><p>${n[2]}</p><div class="from" data-go="${n[3]}:${n[4]}">${MK}${nm(n[3],n[4])} ›</div></div><span class="agbt">${n[5].map((b,i)=>`<span class="${i?'':'y'}" data-ok="${n[0]}" data-i="${i}">${b}</span>`).join('')}</span></div>`).join(''):'<div class="empty">Nothing needs you. Your agents are working.</div>'}`;
-  const doneHTML=()=>`<div class="ah"><div><h3>Done</h3><p>What your agents finished.</p></div></div><div class="aglist">${DONE.map(x=>`<div class="agw"><span class="agtm">${x[0]}</span><div><b>${x[2]}</b><div class="agx">${x[3]}</div><div class="from" data-go="${x[4]}:${x[5]}" style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11.5px;color:#94a3b8;cursor:pointer">${MK.replace('<svg>','<svg style="width:10px;height:10px">')}${x[1]} ›</div></div></div>`).join('')}</div>`;
+  const needHTML=()=>`<div class="ah"><div><h3>Needs you</h3><p>Approvals and decisions from your agents.</p></div></div>${NEED.length?NEED.map(n=>`<div class="ny"><div><span class="kd ${n[7]}">${n[7]==='a'?'Approve':'Decide'}</span><b>${n[1]}</b><p>${n[2]}</p><div class="from" data-go="${n[3]}:${n[4]}">${MK}${nm(n[3],n[4])} ›</div></div><span class="agbt${n[7]==='d'?' ch':''}">${n[5].map((b,i)=>`<span class="${i||n[7]==='d'?'':'y'}" data-ok="${n[0]}" data-i="${i}">${b}</span>`).join('')}</span></div>`).join(''):'<div class="empty">Nothing needs you. Your agents are working.</div>'}`;
+  const doneHTML=()=>{const days=[...new Set(DONE.map(x=>x[0]))];
+    return `<div class="ah"><div><h3>Done</h3><p>What your agents finished.</p></div></div>${days.map(d=>`<div class="day">${d}</div><div class="aglist" style="margin-bottom:0">${DONE.filter(x=>x[0]===d).map(x=>`<div class="dn"><div><b>${x[2]}</b><span class="x">${x[3]}</span></div><span class="agtag" data-go="${x[4]}:${x[5]}">${x[1]}</span></div>`).join('')}</div>`).join('')}`;};
   const SUG=['Tell Product when the same bug comes up 3 times','Every Monday, send me the renewals due in 90 days','Flag deals that go quiet for 10 days after pricing'];
+  const SPEC={
+    [SUG[0]]:{n:'Repeated bugs to Product',kd:'on',sp:[['When','The same bug is raised by 3 or more customers'],['Where','All Customer Contexts'],['Then','Open a ticket for Product with the accounts and quotes'],['Approval','Sends automatically']]},
+    [SUG[1]]:{n:'Weekly renewal digest',kd:'rec',sp:[['When','Every Monday at 8am'],['Where','Customers renewing in the next 90 days'],['Then','Slack DM to you: risks, open asks and owners'],['Approval','Sends automatically']]},
+    [SUG[2]]:{n:'Quiet deal alerts',kd:'trg',sp:[['When','A prospect has not replied for 10 days after pricing'],['Where','All Prospect Contexts'],['Then','Slack DM to the deal owner with the last thing they said'],['Approval','Sends automatically']]}};
+  const cap=x=>x?x[0].toUpperCase()+x.slice(1):x;
+  function parse(text){
+    if(SPEC[text]) return SPEC[text];
+    const t=text.trim().replace(/[.]$/,'');
+    const m=t.match(/^(.*?)(?:,\s*|\s+then\s+|\s+)(tell|post|send|notify|alert|email|message|open|create|add|flag|ping|share|remind|let)\b(.*)$/i);
+    let when=t, then='Slack DM to you, with the source';
+    if(m&&m[1].trim()){when=m[1]; then=m[2]+m[3];}
+    when=when.replace(/^(when|whenever|if|every time)\s+/i,'').replace(/,\s*$/,'');
+    const where=/prospect|deal|lead/i.test(t)?'All Prospect Contexts':/customer|client|account/i.test(t)?'All Customer Contexts':'All Contexts you can open';
+    return {n:'',kd:/every (day|week|monday|tuesday|wednesday|thursday|friday|month)/i.test(t)?'rec':'on',sp:[['When',cap(when)],['Where',where],['Then',cap(then.trim())],['Approval','Approve before sending']]};
+  }
+  let PEND=null;
+  function propose(text){
+    const p=parse(text); PEND={text,...p}; const cv=D.querySelector('.conv');
+    cv.innerHTML=`<div class="ub">${text.replace(/</g,'&lt;')}</div><div class="nb"><span class="av">${MK}</span><div class="bd"><span class="typing"><i></i><i></i><i></i></span></div></div>`;
+    setTimeout(()=>{if(!PEND) return; cv.querySelector('.bd').innerHTML=`Here is what I will set up.<div style="margin-top:10px"><input class="nmi" value="${p.n}" placeholder="Name this agent"></div><div class="spec">${[['Type',TYP[p.kd]],...p.sp].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><div class="agbt"><span class="y" data-on>Turn on</span><span data-change>Change it</span></div>`; if(!p.n) cv.querySelector('.nmi').focus();},700);
+  }
+  function turnOn(){const nmv=(D.querySelector('.nmi')||{}).value; const n=(nmv&&nmv.trim())||cap(PEND.sp[2][1]).split(' ').slice(0,4).join(' ');
+    AG.push({n,d:PEND.sp[2][1].replace(/[.]$/,'')+', when '+PEND.sp[0][1].charAt(0).toLowerCase()+PEND.sp[0][1].slice(1)+'.',w:PEND.sp[1][1].replace(/^All /,''),r:0,team:'You',jobs:[[PEND.sp[2][1],PEND.sp[3][1]==='Sends automatically'?0:1,'Not run yet',1]],did:[]});
+    PEND=null; MINE.push(['on',AG.length-1]); go('agent',['on',AG.length-1]);}
   const newHTML=()=>`<div class="ah"><div><h3>New agent</h3><p>Say what you want done. Neuma sets up the agent.</p></div></div>
+    <div class="conv"></div>
     <div class="agcmp">${MK}<input type="text" placeholder="Describe what you want an agent to do, in your own words"><button type="button">↑</button></div>
     <div class="sugs">${SUG.map(s=>`<span data-sug>${s}</span>`).join('')}</div>
     <div class="agsec">Or start from a template</div><div class="agg">${[['on',2],['on',3],['rec',0]].map(([kd,k])=>kd==='on'?agCard(AG[k],k):recCard(RCR[k],k)).join('')}</div>
-    <div style="margin-top:12px;font-size:12.5px"><span data-view="templates" style="color:#4f46e5;cursor:pointer">See all ${AG.length+TRG.length+RCR.length} templates ›</span></div>`;
+    <div style="margin-top:12px;font-size:12.5px"><span data-view="templates" style="color:#4f46e5;cursor:pointer">See all templates ›</span></div>`;
 
   const ag=document.querySelector('#agents .agv'), L=ag.querySelector('.agl0'), D=ag.querySelector('.agd0'), N2=document.querySelector('#agents [data-n2]');
   let view='needs', sel=null, tab='jobs';
@@ -212,9 +264,10 @@
     <div class="it${view==='needs'?' on':''}" data-view="needs"><span>Needs you</span>${NEED.length?`<em>${NEED.length}</em>`:''}</div>
     <div class="it${view==='done'?' on':''}" data-view="done"><span>Done</span></div>
     <div class="lb">Your agents</div>
-    ${MINE.map(([kd,k])=>`<div class="it${view==='agent'&&sel&&sel[0]===kd&&sel[1]===k?' on':''}" data-go="${kd}:${k}"><i></i><span>${nm(kd,k)}</span></div>`).join('')}
+    ${MINE.map(([kd,k])=>{const off=OFF.has(kd+':'+k), c=NEED.filter(n=>n[3]===kd&&n[4]===k).length;
+      return `<div class="ag2${view==='agent'&&sel&&sel[0]===kd&&sel[1]===k?' on':''}${off?' off':''}" data-go="${kd}:${k}"><i></i><div><b>${nm(kd,k)}</b><small>${TYP[kd]}${off?' · Off':c?` · <u>${c} needs you</u>`:''}</small></div></div>`;}).join('')}
     <div class="lb">Start from</div>
-    <div class="it${view==='templates'||(view==='agent'&&sel&&!isMine(sel[0],sel[1]))?' on':''}" data-view="templates"><span>Templates</span><small>${AG.length+TRG.length+RCR.length}</small></div>`;
+    <div class="it${view==='templates'||(view==='agent'&&sel&&!isMine(sel[0],sel[1]))?' on':''}" data-view="templates"><span>Templates</span><small>${AG.length+TRG.length+RCR.length-MINE.length}</small></div>`;
   function render(){
     N2.innerHTML=navHTML();
     if(view==='templates'){ag.classList.remove('det'); L.innerHTML=agList(ag.dataset.lt); return;}
@@ -223,26 +276,30 @@
       :sel[0]==='rec'?recDet(sel[1]):sel[0]==='trg'?trgDet(sel[1]):agDet(sel[1],tab);
   }
   function go(v,s){view=v; sel=s||null; tab='jobs'; render(); window.scrollTo(0,0);}
-  function ok(id,i){const n=NEED.find(x=>x[0]===id); if(!n) return; NEED=NEED.filter(x=>x!==n);
-    DONE.unshift(['Just now',nm(n[3],n[4]),i===0?n[6]:(n[5][i]==='Dismiss'?'Dismissed: '+n[1].replace(/\.$/,''):n[5][i]),n[1],n[3],n[4]]); render();}
+  function ok(id,i){const n=NEED.find(x=>x[0]===id); if(!n) return;
+    if(n[7]==='a'&&i===1) return; NEED=NEED.filter(x=>x!==n);
+    DONE.unshift(['Today',nm(n[3],n[4]),n[7]==='a'?n[6]:'Decided: '+n[5][i],n[7]==='a'?n[2]:n[1],n[3],n[4]]); render();}
   function use(kind,k){if(!isMine(kind,k)) MINE.push([kind,k]); go('agent',[kind,k]);}
   function add(){const inp=D.querySelector('.agcmp input'), v=inp&&inp.value.trim(); if(!v) return;
     if(view==='agent'&&sel&&sel[0]==='on'){AG[sel[1]].jobs.unshift([v[0].toUpperCase()+v.slice(1).replace(/\.$/,''),1,'Not run yet',1]); render(); AG[sel[1]].jobs[0][3]=0; return;}
-    if(view==='new'){AG.push({n:v[0].toUpperCase()+v.slice(1).replace(/\.$/,'').split(' ').slice(0,6).join(' '),d:v.replace(/\.$/,'')+'.',w:'All Contexts',r:0,team:'You',jobs:[[v[0].toUpperCase()+v.slice(1).replace(/\.$/,''),1,'Not run yet',1]],did:[]}); use('on',AG.length-1);}}
+    if(view==='new'){inp.value=''; propose(v);}}
   document.querySelector('#agents').addEventListener('click',e=>{
+    const ms=e.target.closest('[data-master]'); if(ms){const key=ms.dataset.master; OFF.has(key)?OFF.delete(key):OFF.add(key); render(); return;}
     const t=e.target.closest('.agv .tg'); if(t){t.classList.toggle('off'); return;}
+    const on=e.target.closest('[data-on]'); if(on){turnOn(); return;}
+    const ch=e.target.closest('[data-change]'); if(ch){const i=D.querySelector('.agcmp input'); i.value=PEND.text; PEND=null; D.querySelector('.conv').innerHTML=''; i.focus(); return;}
     const u=e.target.closest('[data-use]'); if(u){const [kd,k]=u.dataset.use.split(':'); use(kd,+k); return;}
     const o=e.target.closest('[data-ok]'); if(o){ok(o.dataset.ok,+(o.dataset.i||0)); return;}
     const g=e.target.closest('[data-go]'); if(g){const [kd,k]=g.dataset.go.split(':'); go('agent',[kd,+k]); return;}
     const v=e.target.closest('[data-view]'); if(v){go(v.dataset.view); return;}
     if(e.target.closest('[data-tback]')){go('templates'); return;}
     if(e.target.closest('.agcmp button')){add(); return;}
-    const sg=e.target.closest('[data-sug]'); if(sg){const i=D.querySelector('.agcmp input'); i.value=sg.textContent; i.focus(); return;}
+    const sg=e.target.closest('[data-sug]'); if(sg){propose(sg.textContent); return;}
     const tb=e.target.closest('[data-agtab]'); if(tb){tab=tb.dataset.agtab; render(); return;}
     const lt=e.target.closest('[data-agl]'); if(lt){ag.dataset.lt=lt.dataset.agl; render(); return;}
     const c=e.target.closest('.agl0 .agc, .agd0 .agc'); if(c){const kd=c.dataset.r!==undefined?'rec':c.dataset.t!==undefined?'trg':'on'; go('agent',[kd,+(c.dataset.r??c.dataset.t??c.dataset.a)]);}
   });
-  ag.addEventListener('keydown',e=>{if(e.target.matches('.agcmp input')&&e.key==='Enter') add();});
+  ag.addEventListener('keydown',e=>{if(e.target.matches('.agcmp input')&&e.key==='Enter') add(); if(e.target.matches('.nmi')&&e.key==='Enter') turnOn();});
   render();
 })();
 </script>
