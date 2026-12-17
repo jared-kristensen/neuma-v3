@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1440" />
+<title>Neuma · Jobs (parked Dec 18)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="shared/tailwind-config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Geist:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/neuma.css">
+<style>
+  #agents .ag { display:flex; gap:16px; padding:20px 22px; border:1px solid #e2e8f0; border-radius:14px; background:#fff; transition:border-color .12s, box-shadow .12s; cursor:pointer; }
+  #agents .ag:hover { border-color:#cbd5e1; box-shadow:0 8px 24px -14px rgba(15,23,42,.25); }
+  #agents .sv { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:6px 8px; border-radius:6px; font-size:13.5px; color:#334155; cursor:pointer; }
+  #agents .sv:hover { background:#f1f5f9; }
+  #agents .sv.on { background:#f1f5f9; color:#0f172a; font-weight:500; }
+  #agents .sv span { font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#94a3b8; font-weight:400; }
+  #agents .ag-ic { width:40px; height:40px; border-radius:11px; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#fff; }
+</style>
+</head>
+<body class="antialiased">
+<script>document.write('<scr'+'ipt src="shared/nav.js?t='+Date.now()+'"></scr'+'ipt>')</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pc-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF7A4D"/><stop offset="45%" stop-color="#F59DA6"/><stop offset="100%" stop-color="#C5A6E8"/></linearGradient></defs></svg>
+
+
+<!-- ═════════════════════  SCREEN 18 · AGENTS  ═════════════════════ -->
+<section id="agents" class="mb max-w-[1440px] mx-auto px-8 pt-12 pb-12">
+  <div class="flex items-end justify-between mb-4 gap-8">
+    <div class="shrink-0">
+      <div class="eyebrow">Screen 18</div>
+      <h2 class="text-[22px] font-semibold tracking-tight mt-1">Agents</h2>
+    </div>
+    <div class="text-sm text-slate-500 max-w-[860px] text-right">Agents run on the record Neuma already keeps. Each one has a trigger, does one job from the company’s Contexts, and sends the result to the right people.</div>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-card">
+    <div class="flex min-h-[820px]">
+      <aside class="w-[240px] border-r border-slate-200 bg-slate-50/50 px-4 pt-8 pb-6 flex flex-col shrink-0">
+        <div class="flex items-center gap-2 mb-8 px-2"><svg width="28" height="28" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></svg><div class="nm-wordmark text-[18px]">neuma</div></div>
+        <nav class="flex flex-col gap-0.5">
+          <a class="nav-link" href="contexts.html#contexts">Contexts</a>
+          <a class="nav-link" href="people.html">People</a>
+          <a class="nav-link on" href="agents.html">Jobs</a>
+          <a class="nav-link" href="settings.html">Settings</a>
+        </nav>
+        <div class="mt-auto pt-4 border-t border-slate-200"><div class="w-full flex items-center gap-2 text-xs px-2 py-1.5"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-pink-500 flex items-center justify-center text-white text-[10px] font-semibold">JK</div><div class="text-left"><div class="font-medium text-slate-900">Jared K.</div><div class="text-slate-500">acmegtm.com</div></div></div></div>
+      </aside>
+      <nav class="w-[200px] shrink-0 border-r border-slate-200 px-3 pt-10 pb-6" data-ag-nav></nav>
+      <main class="flex-1 min-w-0 px-12 pt-10 pb-14"><div class="max-w-[760px] mx-auto">
+        <div class="flex items-baseline gap-2.5"><h1 class="text-[22px] font-semibold tracking-tight text-slate-900" data-ag-title>Jobs</h1></div>
+        <p class="mt-1 text-[13.5px] text-slate-500">They work from your Contexts. Nobody has to ask.</p>
+        <div class="mt-8" data-ag-list></div>
+      </div></main>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root = document.getElementById('agents');
+  var I = {
+    leave:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>',
+    start:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>',
+    hand:'<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/>',
+    loop:'<path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/>',
+    cascade:'<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/>',
+    moon:'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+    bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+    cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+    send:'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+    alert:'<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+    rise:'<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+    shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    wave:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+    quote:'<path d="M3 21c3 0 7-1 7-8V5H3v8h4c0 3-2 5-4 5z"/><path d="M14 21c3 0 7-1 7-8V5h-7v8h4c0 3-2 5-4 5z"/>',
+    star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'
+  };
+  // name, icon, gradient, trigger, what it does, sends to, last run, on
+  var A = [
+    ['Departing Employee Handover', 'leave', 'linear-gradient(135deg,#FF7A4D,#F59DA6)', 'Someone’s last day is set in your HR system', 'Builds a handover from everything they worked on: open accounts, open actions, promises made to customers and the people they relied on. Their AI stays on as a Past employee.', 'Their manager and whoever takes over', 'Nov 14 · Sam Kelly', 1],
+    ['Employee Onboarding', 'start', 'linear-gradient(135deg,#8e9eff,#C5A6E8)', 'A new hire’s start date arrives', 'Gives them a starter pack from the Contexts they’ll work in: the accounts, the people to meet first, the decisions already made and the issues still open.', 'The new hire and their manager', 'Nov 3 · Lee W.', 1],
+    ['Sales to Customer Success Handover', 'hand', 'linear-gradient(135deg,#34d399,#38bdf8)', 'A deal is Closed Won in Salesforce', 'Writes the handover from every sales call and email: why they bought, what was promised, the risks and who matters. Adds it to the account Context.', 'The account’s CSM and the AE', 'Nov 18 · Initech', 1],
+    ['Product Feedback Loop', 'loop', 'linear-gradient(135deg,#F59DA6,#C5A6E8)', 'Every Friday', 'Pulls feature requests, bugs and complaints from customer calls, emails and chats. Groups them, counts the accounts asking, and links each one to the conversation it came from.', 'The Product team', 'Nov 14 · 23 requests from 11 accounts', 1],
+    ['Core Values Moments', 'star', 'linear-gradient(135deg,#fbbf24,#FF7A4D)', 'Every week', 'Finds moments where your values showed up, checks with the people involved, and shares the stories.', 'A Slack channel or the all-hands deck', 'Nov 17 · 4 moments shared', 1],
+    ['Case Study Finder', 'quote', 'linear-gradient(135deg,#f472b6,#C5A6E8)', 'A customer describes a clear win', 'Spots customers describing a clear win on a call, checks with the account owner, and sends the story to Marketing with the quote.', 'Marketing', '', 1],
+    ['Cascading Communication', 'cascade', 'linear-gradient(135deg,#38bdf8,#8e9eff)', 'Leadership makes a decision', 'Turns leadership decisions into a version for each team, and shows which teams it reached and which it didn’t.', 'Team leads, then leadership', 'Nov 12 · Q1 pricing change, 5 teams', 1],
+    ['Away Mode', 'moon', 'linear-gradient(135deg,#8e9eff,#4a5bff)', 'You’re busy or away', 'When you’re busy or away, your AI answers questions in Slack for you and hands back anything it can’t.', 'Whoever asked, then you', '', 1],
+    ['Welcome Back', 'wave', 'linear-gradient(135deg,#F59DA6,#8e9eff)', 'You’re back from time away', 'After time away, shows what changed in your Contexts, what was decided, and what’s waiting on you.', 'You', '', 1],
+    ['Action Nudges', 'bell', 'linear-gradient(135deg,#fbbf24,#f59e0b)', 'An action stops moving', 'Reminds owners of open actions before they go stale, and asks who should take the ones nobody owns.', 'The action owner', '', 1],
+    ['Meeting Prep', 'cal', 'linear-gradient(135deg,#34d399,#10b981)', 'Before each meeting', 'Before each meeting, a brief on who’s coming, where things stand, and anything you said you’d do.', 'Everyone in the meeting', '', 1],
+    ['Meeting Follow Up', 'send', 'linear-gradient(135deg,#38bdf8,#0ea5e9)', 'After each meeting', 'After each meeting, drafts the follow-up with the decisions and actions agreed, ready for you to send.', 'The meeting host', '', 1],
+    ['At-Risk Accounts', 'alert', 'linear-gradient(135deg,#FF7A4D,#ef4444)', 'Risk builds on an account', 'Flags accounts where issues are piling up, a champion has gone quiet, or a competitor keeps coming up.', 'The account owner', '', 1],
+    ['Rising Issues', 'rise', 'linear-gradient(135deg,#C5A6E8,#8e9eff)', 'Every Monday', 'Shows leadership which issues are growing across teams, with sources, so they can respond before it lands on their desk.', 'The leadership team', '', 1],
+    ['Sensitive Guard', 'shield', 'linear-gradient(135deg,#64748b,#334155)', 'Sensitive content appears', 'Catches pay, HR, legal or health content in shared Contexts and AIs, and pulls it back before anyone sees it.', 'Admins', '', 1]
+  ];
+  function e(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+  var cur = 'All';
+  function render(){
+    var CAT = [
+      ['Assistant', ['Meeting Prep', 'Meeting Follow Up', 'Action Nudges', 'Away Mode', 'Welcome Back']],
+      ['Revenue', ['Sales to Customer Success Handover', 'At-Risk Accounts', 'Case Study Finder', 'Product Feedback Loop']],
+      ['Leadership', ['Rising Issues', 'Cascading Communication', 'Core Values Moments', 'Departing Employee Handover', 'Employee Onboarding']],
+      ['Governance', ['Sensitive Guard']]
+    ];
+    var byName = {}; A.forEach(function(a){ byName[a[0]] = a; });
+    root.querySelector('[data-ag-nav]').innerHTML = [['All', A.map(function(a){ return a[0]; })]].concat(CAT).map(function(c, i){ return (i === 1 ? '<div class="my-3 mx-2 border-t border-slate-200" aria-hidden="true"></div>' : '') + '<a class="sv' + (cur === c[0] ? ' on' : '') + '" data-ag-cat="' + c[0] + '">' + c[0] + '<span>' + c[1].length + '</span></a>'; }).join('');
+    root.querySelector('[data-ag-title]').textContent = cur === 'All' ? 'Jobs' : cur;
+    var show = cur === 'All' ? [['Suggested', ['Departing Employee Handover', 'Away Mode', 'Rising Issues']]].concat(CAT) : CAT.filter(function(c){ return c[0] === cur; });
+    root.querySelector('[data-ag-list]').innerHTML = show.map(function(c){
+      return '<div class="mt-8 first:mt-0">' + (cur === 'All' ? '<div class="mb-3 text-[11px] font-medium uppercase tracking-wider text-slate-400">' + c[0] + '</div>' : '') + '<div class="flex flex-col gap-3">' + c[1].map(function(n){ return card(byName[n]); }).join('') + '</div></div>';
+    }).join('');
+  }
+  function card(a){
+      return '<div class="ag">'
+        + '<div class="ag-ic" style="background:' + a[2] + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + I[a[1]] + '</svg></div>'
+        + '<div class="flex-1 min-w-0">'
+        +   '<div class="text-[15px] font-semibold text-slate-900">' + e(a[0]) + '</div>'
+        +   '<p class="mt-1 text-[13.5px] leading-[1.55] text-slate-600">' + e(a[4]) + '</p>'
+        + '</div></div>';
+  }
+  root.addEventListener('click', function(ev){ var c = ev.target.closest('[data-ag-cat]'); if (c) { cur = c.getAttribute('data-ag-cat'); render(); } });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=1440" />
-<title>Neuma · Jobs</title>
+<title>Neuma · Agents</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="shared/tailwind-config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,18 +11,80 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Geist:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared/neuma.css">
 <style>
-  #agents .ag { display:flex; gap:16px; padding:20px 22px; border:1px solid #e2e8f0; border-radius:14px; background:#fff; transition:border-color .12s, box-shadow .12s; cursor:pointer; }
-  #agents .ag:hover { border-color:#cbd5e1; box-shadow:0 8px 24px -14px rgba(15,23,42,.25); }
-  #agents .sv { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:6px 8px; border-radius:6px; font-size:13.5px; color:#334155; cursor:pointer; }
-  #agents .sv:hover { background:#f1f5f9; }
-  #agents .sv.on { background:#f1f5f9; color:#0f172a; font-weight:500; }
-  #agents .sv span { font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#94a3b8; font-weight:400; }
-  #agents .ag-ic { width:40px; height:40px; border-radius:11px; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#fff; }
+/* Agents view, matched to the design partner deck */
+.agv{--grad:linear-gradient(90deg,#FF7A4D,#F59DA6,#C5A6E8);--geist:'Geist',Inter,sans-serif;--mono:'JetBrains Mono',monospace;--line:#e5e7eb;font-family:Inter,sans-serif;color:#0f172a}
+.agv .ah h3{margin:2px 0 14px;font-family:var(--geist);font-size:22px;font-weight:600;letter-spacing:-.02em}
+.agv .agg{display:grid;grid-template-columns:1fr;gap:10px}
+.agv .agd0{display:none}.agv.det .agl0{display:none}.agv.det .agd0{display:block}
+.agv .agc{border:1px solid var(--line);border-radius:12px;padding:13px 16px 14px;background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.agv .agc:hover{border-color:#cbd5e1;box-shadow:0 6px 18px -10px rgba(15,23,42,.25)}
+.agv .agt{display:flex;align-items:center;gap:9px;min-width:0}
+.agv .agi{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#fff1ec,#f5eefb);display:flex;align-items:center;justify-content:center;flex:none}
+.agv .agi svg{width:12px;height:12px}
+.agv .agt b{font-size:14.5px;font-weight:600;white-space:nowrap}
+.agv .ags{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:11.5px;color:#15803d;flex:none}
+.agv .ags i{width:6px;height:6px;border-radius:50%;background:#22c55e}
+.agv .agn{margin-left:auto;flex:none;font-size:11px;font-weight:600;color:#b45309;background:#fffbeb;border:1px solid #fde9c2;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.agv .agm{display:flex;flex-wrap:wrap;gap:2px 6px;margin-top:3px;font-size:11.5px;color:#94a3b8}.agv .agm span{white-space:nowrap}
+.agv .agm span+span::before{content:"·";margin-right:6px}
+.agv .back{font-size:12.5px;color:#64748b;cursor:pointer;margin:0 0 12px}.agv .back:hover{color:#0f172a}
+.agv .ags2{font-size:13px;color:#475569;margin-top:2px}
+.agv .agcmp{margin-bottom:20px;border:1px solid #d7dbe3;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(11,14,46,.12);padding:9px 9px 9px 14px;display:flex;align-items:center;gap:10px}
+.agv .agcmp svg{width:14px;height:14px;flex:none}
+.agv .agcmp input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:13.5px;color:#0f172a;background:transparent}
+.agv .agcmp input::placeholder{color:#94a3b8}
+.agv .agcmp button{border:0;background:#0f172a;color:#fff;width:28px;height:28px;border-radius:8px;font-size:14px;cursor:pointer;flex:none}
+.agv .agsec{font-size:11px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#64748b;margin:0 0 8px}
+.agv .aglist{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:20px;overflow:hidden}
+.agv .agrow,.agv .agw{display:flex;align-items:center;gap:14px;padding:11px 14px;border-top:1px solid #eef0f4}
+.agv .agrow:first-child,.agv .agw:first-child{border-top:0}
+.agv .agrow>div,.agv .agw>div{flex:1;min-width:0}
+.agv .agrow b,.agv .agw b{font-size:13.5px;font-weight:500;color:#0f172a}
+.agv .agrow.new{background:linear-gradient(90deg,#fff8f5,#faf6fc)}
+.agv .agx{font-size:12.5px;color:#64748b;margin-top:2px;line-height:1.45}
+.agv .agtm{width:64px;flex:none;font-size:11.5px;color:#94a3b8;align-self:flex-start;padding-top:2px}
+.agv .agw.pend{background:#fffdf7}
+.agv .agbt{display:flex;gap:6px;flex:none}
+.agv .agbt span{font-size:12px;font-weight:500;padding:5px 11px;border-radius:7px;border:1px solid #e2e8f0;background:#fff;cursor:pointer}
+.agv .agbt span.y{background:#0f172a;border-color:#0f172a;color:#fff}
+.agv .tg{width:30px;height:18px;border-radius:999px;background:#19b38a;position:relative;flex:none;cursor:pointer}
+.agv .tg::after{content:"";position:absolute;top:2px;left:14px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.agv .tg.off{background:#cbd5e1}.agv .tg.off::after{left:2px}
+.agv .agdd{font-size:12.5px;line-height:1.5;color:#475569;margin:6px 0 0 35px}
+.agv .agmm{margin:6px 0 0 35px}
+.agv .agtabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:0 0 14px;font-size:13.5px;color:#64748b}
+.agv .agtabs span{padding:6px 0 9px;position:relative;cursor:pointer}
+.agv .agtabs span.on{color:#0f172a;font-weight:600}
+.agv .agtabs span.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#0f172a}
+.agv .agtabs em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;border-radius:999px;background:#f59e0b;color:#fff;font-size:10px;font-weight:600;margin-left:6px;padding:0 4px}
+.agv .agrow{padding:13px 16px;align-items:flex-start}.agv .agrow b{font-size:14px}.agv .agrow .tg{margin-top:2px}
+.agv .agah h3{margin-bottom:4px}.agv .agah .ags2{margin:0 0 14px}
+.agv .agjt{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.agv .agtag{font-size:11px;font-weight:500;line-height:18px;color:#475569;background:#f1f5f9;border-radius:5px;padding:0 7px;white-space:nowrap}
+.agv .aglast{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12.5px;color:#334155}
+.agv .aglast i{width:13px;height:13px;border-radius:50%;border:1.5px solid #19b38a;position:relative;flex:none}
+.agv .aglast i::after{content:"";position:absolute;left:3px;top:1px;width:3px;height:6px;border:solid #19b38a;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.agv .aglast.pend i{border-color:#f59e0b}.agv .aglast.pend i::after{border:0;left:3px;top:3px;width:4px;height:4px;border-radius:50%;background:#f59e0b;transform:none}
+.agv .aglast em{font-style:normal;color:#94a3b8}
+.agv .aglast u{text-decoration:none;font-size:11px;font-weight:600;color:#b45309;background:#fffbeb;border:1px solid #fde9c2;border-radius:999px;padding:0 7px;line-height:17px}
+.agv .agfq{margin-left:auto;flex:none;font-size:11px;font-weight:500;color:#475569;background:#f1f5f9;border-radius:999px;padding:1px 9px}
+.agv .agsch{display:flex;align-items:center;gap:28px;border:1px solid var(--line);border-radius:12px;padding:11px 16px;margin-bottom:20px;font-size:13px;color:#0f172a}
+.agv .agsch em{display:block;font-style:normal;font-size:11px;color:#94a3b8;margin-bottom:1px}
+.agv .agsch .tg{margin-left:auto}
+.agv .agdoc{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;position:relative}
+.agv .agdoc::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--grad)}
+.agv .agdh{display:flex;align-items:center;gap:10px;padding:13px 18px 11px;border-bottom:1px solid #eef0f4;background:linear-gradient(90deg,#fff8f5,#faf6fc)}
+.agv .agdh b{font-size:14.5px;font-weight:600}.agv .agdh>span{font-size:11.5px;color:#94a3b8;margin-left:auto}.agv .agdh>.agbt{margin-left:4px}
+.agv .agds{padding:12px 18px;border-top:1px solid #eef0f4}.agv .agdh+.agds{border-top:0}
+.agv .agds>em{display:block;font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#64748b;margin-bottom:5px}
+.agv .agli{font-size:13.5px;line-height:1.5;color:#0f172a;padding:2px 0}
+.agv .agli .agtag{margin-right:7px}
+.agv .agds.agdc{background:#fffdf7}.agv .agds.agdc>em{color:#b45309}.agv .agds.agdc .agli{font-weight:500}
 </style>
 </head>
 <body class="antialiased">
 <script>document.write('<scr'+'ipt src="shared/nav.js?t='+Date.now()+'"></scr'+'ipt>')</script>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pc-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF7A4D"/><stop offset="45%" stop-color="#F59DA6"/><stop offset="100%" stop-color="#C5A6E8"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pc-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF7A4D"/><stop offset="45%" stop-color="#F59DA6"/><stop offset="100%" stop-color="#C5A6E8"/></linearGradient><symbol id="mk" viewBox="0 0 64 64"><path d="M 8 8 H 56 V 56 H 8 Z M 34 14 V 30 H 50 V 14 Z" fill="url(#pc-g)" fill-rule="evenodd"/></symbol></defs></svg>
 
 
 <!-- ═════════════════════  SCREEN 18 · AGENTS  ═════════════════════ -->
@@ -32,7 +94,7 @@
       <div class="eyebrow">Screen 18</div>
       <h2 class="text-[22px] font-semibold tracking-tight mt-1">Agents</h2>
     </div>
-    <div class="text-sm text-slate-500 max-w-[860px] text-right">Agents run on the record Neuma already keeps. Each one has a trigger, does one job from the company’s Contexts, and sends the result to the right people.</div>
+    <div class="text-sm text-slate-500 max-w-[860px] text-right">Matches the Agents tab in the design partner deck. Always on, Triggered and Operating rhythm. Click a card for its detail.</div>
   </div>
 
   <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-card">
@@ -47,11 +109,8 @@
         </nav>
         <div class="mt-auto pt-4 border-t border-slate-200"><div class="w-full flex items-center gap-2 text-xs px-2 py-1.5"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-pink-500 flex items-center justify-center text-white text-[10px] font-semibold">JK</div><div class="text-left"><div class="font-medium text-slate-900">Jared K.</div><div class="text-slate-500">acmegtm.com</div></div></div></div>
       </aside>
-      <nav class="w-[200px] shrink-0 border-r border-slate-200 px-3 pt-10 pb-6" data-ag-nav></nav>
       <main class="flex-1 min-w-0 px-12 pt-10 pb-14"><div class="max-w-[760px] mx-auto">
-        <div class="flex items-baseline gap-2.5"><h1 class="text-[22px] font-semibold tracking-tight text-slate-900" data-ag-title>Jobs</h1></div>
-        <p class="mt-1 text-[13.5px] text-slate-500">They work from your Contexts. Nobody has to ask.</p>
-        <div class="mt-8" data-ag-list></div>
+        <div class="agv" data-lt="on"><div class="agl0"></div><div class="agd0"></div></div>
       </div></main>
     </div>
   </div>
@@ -59,69 +118,55 @@
 
 <script>
 (function(){
-  var root = document.getElementById('agents');
-  var I = {
-    leave:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>',
-    start:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>',
-    hand:'<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/>',
-    loop:'<path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/>',
-    cascade:'<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/>',
-    moon:'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
-    bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
-    cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
-    send:'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
-    alert:'<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
-    rise:'<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
-    shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-    wave:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
-    quote:'<path d="M3 21c3 0 7-1 7-8V5H3v8h4c0 3-2 5-4 5z"/><path d="M14 21c3 0 7-1 7-8V5h-7v8h4c0 3-2 5-4 5z"/>',
-    star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'
-  };
-  // name, icon, gradient, trigger, what it does, sends to, last run, on
-  var A = [
-    ['Departing Employee Handover', 'leave', 'linear-gradient(135deg,#FF7A4D,#F59DA6)', 'Someone’s last day is set in your HR system', 'Builds a handover from everything they worked on: open accounts, open actions, promises made to customers and the people they relied on. Their AI stays on as a Past employee.', 'Their manager and whoever takes over', 'Nov 14 · Sam Kelly', 1],
-    ['Employee Onboarding', 'start', 'linear-gradient(135deg,#8e9eff,#C5A6E8)', 'A new hire’s start date arrives', 'Gives them a starter pack from the Contexts they’ll work in: the accounts, the people to meet first, the decisions already made and the issues still open.', 'The new hire and their manager', 'Nov 3 · Lee W.', 1],
-    ['Sales to Customer Success Handover', 'hand', 'linear-gradient(135deg,#34d399,#38bdf8)', 'A deal is Closed Won in Salesforce', 'Writes the handover from every sales call and email: why they bought, what was promised, the risks and who matters. Adds it to the account Context.', 'The account’s CSM and the AE', 'Nov 18 · Initech', 1],
-    ['Product Feedback Loop', 'loop', 'linear-gradient(135deg,#F59DA6,#C5A6E8)', 'Every Friday', 'Pulls feature requests, bugs and complaints from customer calls, emails and chats. Groups them, counts the accounts asking, and links each one to the conversation it came from.', 'The Product team', 'Nov 14 · 23 requests from 11 accounts', 1],
-    ['Core Values Moments', 'star', 'linear-gradient(135deg,#fbbf24,#FF7A4D)', 'Every week', 'Finds moments where your values showed up, checks with the people involved, and shares the stories.', 'A Slack channel or the all-hands deck', 'Nov 17 · 4 moments shared', 1],
-    ['Case Study Finder', 'quote', 'linear-gradient(135deg,#f472b6,#C5A6E8)', 'A customer describes a clear win', 'Spots customers describing a clear win on a call, checks with the account owner, and sends the story to Marketing with the quote.', 'Marketing', '', 1],
-    ['Cascading Communication', 'cascade', 'linear-gradient(135deg,#38bdf8,#8e9eff)', 'Leadership makes a decision', 'Turns leadership decisions into a version for each team, and shows which teams it reached and which it didn’t.', 'Team leads, then leadership', 'Nov 12 · Q1 pricing change, 5 teams', 1],
-    ['Away Mode', 'moon', 'linear-gradient(135deg,#8e9eff,#4a5bff)', 'You’re busy or away', 'When you’re busy or away, your AI answers questions in Slack for you and hands back anything it can’t.', 'Whoever asked, then you', '', 1],
-    ['Welcome Back', 'wave', 'linear-gradient(135deg,#F59DA6,#8e9eff)', 'You’re back from time away', 'After time away, shows what changed in your Contexts, what was decided, and what’s waiting on you.', 'You', '', 1],
-    ['Action Nudges', 'bell', 'linear-gradient(135deg,#fbbf24,#f59e0b)', 'An action stops moving', 'Reminds owners of open actions before they go stale, and asks who should take the ones nobody owns.', 'The action owner', '', 1],
-    ['Meeting Prep', 'cal', 'linear-gradient(135deg,#34d399,#10b981)', 'Before each meeting', 'Before each meeting, a brief on who’s coming, where things stand, and anything you said you’d do.', 'Everyone in the meeting', '', 1],
-    ['Meeting Follow Up', 'send', 'linear-gradient(135deg,#38bdf8,#0ea5e9)', 'After each meeting', 'After each meeting, drafts the follow-up with the decisions and actions agreed, ready for you to send.', 'The meeting host', '', 1],
-    ['At-Risk Accounts', 'alert', 'linear-gradient(135deg,#FF7A4D,#ef4444)', 'Risk builds on an account', 'Flags accounts where issues are piling up, a champion has gone quiet, or a competitor keeps coming up.', 'The account owner', '', 1],
-    ['Rising Issues', 'rise', 'linear-gradient(135deg,#C5A6E8,#8e9eff)', 'Every Monday', 'Shows leadership which issues are growing across teams, with sources, so they can respond before it lands on their desk.', 'The leadership team', '', 1],
-    ['Sensitive Guard', 'shield', 'linear-gradient(135deg,#64748b,#334155)', 'Sensitive content appears', 'Catches pay, HR, legal or health content in shared Contexts and AIs, and pulls it back before anyone sees it.', 'Admins', '', 1]
-  ];
-  function e(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
-  var cur = 'All';
-  function render(){
-    var CAT = [
-      ['Assistant', ['Meeting Prep', 'Meeting Follow Up', 'Action Nudges', 'Away Mode', 'Welcome Back']],
-      ['Revenue', ['Sales to Customer Success Handover', 'At-Risk Accounts', 'Case Study Finder', 'Product Feedback Loop']],
-      ['Leadership', ['Rising Issues', 'Cascading Communication', 'Core Values Moments', 'Departing Employee Handover', 'Employee Onboarding']],
-      ['Governance', ['Sensitive Guard']]
-    ];
-    var byName = {}; A.forEach(function(a){ byName[a[0]] = a; });
-    root.querySelector('[data-ag-nav]').innerHTML = [['All', A.map(function(a){ return a[0]; })]].concat(CAT).map(function(c, i){ return (i === 1 ? '<div class="my-3 mx-2 border-t border-slate-200" aria-hidden="true"></div>' : '') + '<a class="sv' + (cur === c[0] ? ' on' : '') + '" data-ag-cat="' + c[0] + '">' + c[0] + '<span>' + c[1].length + '</span></a>'; }).join('');
-    root.querySelector('[data-ag-title]').textContent = cur === 'All' ? 'Jobs' : cur;
-    var show = cur === 'All' ? [['Suggested', ['Departing Employee Handover', 'Away Mode', 'Rising Issues']]].concat(CAT) : CAT.filter(function(c){ return c[0] === cur; });
-    root.querySelector('[data-ag-list]').innerHTML = show.map(function(c){
-      return '<div class="mt-8 first:mt-0">' + (cur === 'All' ? '<div class="mb-3 text-[11px] font-medium uppercase tracking-wider text-slate-400">' + c[0] + '</div>' : '') + '<div class="flex flex-col gap-3">' + c[1].map(function(n){ return card(byName[n]); }).join('') + '</div></div>';
-    }).join('');
+  const APL=['Sends automatically','Approve before sending'];
+  const AG=[{"n": "Commitment follow through", "d": "Follows up action items. Surfaces issues and decisions that get reopened.", "w": "41 Contexts", "r": 20, "jobs": [["Follows up action items until they are done", 0, "Ran 11 times this week", 0, "All teams", ["Dec 4", "Chased 4 overdue actions. 2 closed the same day."]], ["Surfaces issues that keep coming up across teams", 0, "Ran 6 times this week", 0, "All teams", ["Today", "Raised the export bug after 4 Support weeklies"]], ["Flags decisions that get reopened or reversed", 0, "Ran 3 times this week", 0, "All teams", ["Yesterday", "Custom reports: ruled out of scope on Oct 21, promised again on Nov 18"]]], "did": [["Today", "Raised the export bug after 4 Support weeklies", "It has come up every week since Nov 10 and is not on the engineering board."], ["Yesterday", "Flagged a reopened decision on custom reports", "Ruled out of the renewal scope on Oct 21. Promised to Globex again on Nov 18."], ["Dec 4", "Chased 4 overdue actions", "2 were closed the same day."]], "team": "Operations"}, {"n": "Product feedback loop", "d": "Closes the feedback loop from Sales and CS: bugs, feature requests, praise and complaints.", "w": "41 Contexts", "r": 16, "jobs": [["Sends bugs from customer and prospect calls to Product", 0, "Ran 4 times this week", 0, "Sales and CS → Product", ["Yesterday", "Sent the Globex CSV export bug"]], ["Groups feature requests and sizes them by revenue", 0, "Ran 7 times this week", 0, "Sales and CS → Product", ["Dec 3", "Custom reports: 7 accounts, $1.1M of renewals"]], ["Shares praise and complaints with the team that owns the feature", 0, "Ran 5 times this week", 0, "Sales and CS → Product", ["Dec 4", "Sent Figma's complaint that admin roles are too broad"]]], "did": [["Yesterday", "Sent the Globex CSV export bug to Product", "It drops custom fields. $240K account."], ["Dec 4", "Sent Figma's complaint that admin roles are too broad", "$60K deal. The second prospect to raise it."], ["Dec 3", "Told Product that custom reports are now the top request", "7 accounts. $1.1M of renewals."]], "team": "Product"}, {"n": "Build the sales playbook", "d": "Builds the sales playbook from real calls, with objection handling and competitor intelligence.", "w": "18 Prospects", "r": 6, "jobs": [["Builds objection handling from the answers that worked on calls", 0, "Updated 3 times this week", 0, "Sales", ["Dec 4", "Added \"admin roles are too broad\" and the answer that worked at Figma"]], ["Tracks which competitors come up, when and why", 0, "Updated 2 times this week", 0, "Sales", ["Dec 2", "A competitor came up in 8 of 14 second calls, mostly on reporting"]], ["Keeps the playbook current with what Product and CS know", 0, "Updated once this week", 0, "Product and CS → Sales", ["Yesterday", "Changed the SSO answer to mid January. It said Dec 1."]]], "did": [["Yesterday", "Changed the SSO answer in the playbook", "Product moved the date on Nov 20. The playbook still said Dec 1."], ["Dec 4", "Added a new objection: admin roles are too broad", "Raised by Figma. Includes the answer Daniel K. gave that moved the deal on."], ["Dec 2", "Updated competitor notes", "Named in 8 of 14 second calls, mostly on reporting. Never in a first call."]], "team": "Sales"}, {"n": "Plan check", "d": "Checks the work against the company plan. Flags goals that are drifting, blocked or not being worked on.", "w": "41 Contexts", "r": 5, "jobs": [["Flags goals that have stopped coming up in meetings", 0, "Ran 3 times this week", 0, "Leadership → all teams", ["Today", "Retention is the Q4 priority. It came up in 2 of the last 8 leadership meetings."]], ["Checks each goal against what customers are saying", 0, "Ran 4 times this week", 0, "Customers → Leadership", ["Dec 3", "The retention goal depends on custom reports. 7 accounts are still waiting."]], ["Flags goals that depend on a date another team has moved", 0, "Ran 2 times this week", 0, "Product → Sales", ["Yesterday", "The Q4 Sales target assumes SSO on Dec 1. Product moved it to mid January."]]], "did": [["Today", "Flagged that retention has dropped off the agenda", "It is the Q4 priority. It came up in 2 of the last 8 leadership meetings."], ["Yesterday", "Flagged a Sales goal that depends on a date that moved", "The Q4 target assumes SSO on Dec 1. Product moved it to mid January on Nov 20."], ["Dec 3", "Flagged a goal with no owner", "\"First value in 7 days\" has had no owner since kickoff. The median is 12 days."]], "team": "Leadership"}, {"n": "Process check", "d": "Checks that the processes you agreed on are happening. Flags the ones that get skipped.", "w": "41 Contexts", "r": 9, "jobs": [["Checks kickoff happens within 5 days of signature", 0, "Ran 6 times this week", 0, "Sales → CS", ["Dec 4", "The Initech handover is 2 days late."]], ["Checks every renewal price has an approver", 0, "Ran 3 times this week", 0, "Sales → Finance", ["Dec 2", "The Globex renewal has no approver. Deal desk does not cover renewals."]], ["Checks security reviews start at proposal", 0, "Ran 5 times this week", 0, "Sales → Support", ["Today", "3 renewals have a security review that has not started."]], ["Checks every top 20 account has a named exec sponsor", 0, "Ran once this week", 0, "CS → Leadership", ["Dec 1", "3 of the top 20 have no sponsor, including Hooli."]]], "did": [["Today", "Flagged 3 renewals with no security review", "The process says reviews start at proposal. None of the 3 has started."], ["Dec 4", "Flagged a late handover", "Initech closed on Nov 27. Kickoff is due within 5 days of signature."], ["Dec 2", "Found a process with a gap", "Deal desk approves new deals. Nobody approves renewal prices."]], "team": "Operations"}];
+  const RCR=[{"n": "Planning", "title": "Company planning", "to": "Leadership team", "runs": "Every quarter and every year", "runsL": "3 weeks before each quarter", "next": "Mar 10", "sent": "Dec 8", "per": "Q1 plan", "d": "Executes the annual and quarterly planning cadence, and cascades it down to teams and individuals.", "secs": [["How Q4 went", [["Retention", "Behind. $710K of renewals moved to at risk."], ["New business", "On track. 18 open deals and a Figma pilot."], ["Onboarding", "Behind. First value takes 12 days against a target of 7."]]], ["Proposed company goals for Q1", ["Renew the 3 at risk accounts. $710K.", "Ship custom reports. 7 accounts and $1.1M of renewals depend on it.", "Get first value to 7 days."]], ["Cascaded to teams", [["Product", "Custom reports in Q1. Okta SSO by mid January."], ["CS", "A named exec sponsor on every top 20 account."], ["Sales", "One SSO date on every call. No dates without Product."], ["Support", "Own security reviews, starting at proposal."]]], ["Cascaded to individuals", [["Sarah M.", "The Globex and Hooli renewals."], ["Priya S.", "Security questionnaires back within 5 days."]]]], "dc": ["Custom reports and dashboard themes cannot both fit in Q1. Which one?"]}, {"n": "Board", "title": "Board prep", "to": "Jared K.", "runs": "Before every board meeting", "runsL": "2 weeks before each board meeting", "next": "Feb 3", "sent": "Nov 4", "per": "November meeting", "d": "Drafts the board pack. Every number comes with the reason behind it and the evidence.", "secs": [["The numbers, and why", [["Revenue", "Up. Umbrella added 8 seats and Figma started a 20 seat pilot."], ["Retention", "$710K of renewals at risk. The same unanswered ask sits behind all three."], ["Pipeline", "18 open deals. 5 are waiting on the SSO date."]]], ["What changed since the last meeting", ["Okta SSO moved from Dec 1 to mid January.", "Pricing changes on Dec 15."]], ["Questions the board is likely to ask", ["Why is custom reports not on the Q1 roadmap?", "Who owns security reviews?", "What is the plan for Globex?"]], ["Actions from the last meeting", [["Done", "Exec sponsors named for 17 of the top 20 accounts."], ["Open", "The Support hiring plan."]]]], "dc": ["Put the Globex risk in the pack, or cover it in the room?"]}, {"n": "Month end", "title": "Month end", "to": "Finance lead", "next": "Dec 31", "sent": "Nov 28", "per": "November", "d": "Runs your month end checklist, written in plain English. Flags the exceptions and finds the reason for each.", "secs": [["Checklist", [["Done", "Revenue matched to billing for 21 of 23 customers."], ["Done", "Renewals due next month listed with an owner and a status."], ["Flagged", "2 invoices do not match what was agreed on calls."], ["Flagged", "1 discount has no approval."]]], ["Exceptions, and why", [["Globex", "Billed for 20 seats. The pilot was extended to 40 at no charge on Oct 22."], ["Acme", "A seat discount was offered in a Sales standup. It is not in the CRM."]]], ["Feeds", [["Finance monthly", "The context behind each revenue movement."], ["Product monthly", "Customer feedback against the roadmap."], ["Leadership monthly", "The top cross-functional issues."]]]], "dc": ["Honour the Acme discount, or correct it before invoicing?"]}, {"n": "Company", "title": "Weekly company update", "to": "COO", "toNote": " to review and send", "runs": "Every Friday", "runsL": "Every Friday", "next": "Dec 12", "sent": "Dec 5", "per": "Week of Dec 1", "d": "What happened across the company this week, on one page everyone can read.", "secs": [["Wins", [["Sales", "Figma started a 20 seat pilot at list price."], ["CS", "Umbrella asked about more seats after its QBR."]]], ["What changed", [["Product", "Okta SSO now ships mid January, not Dec 1."], ["Leadership", "Pricing changes on Dec 15."]]], ["Needs help", [["Support", "The Globex security questionnaire needs an owner."], ["CS", "Globex renews Dec 14 and is at risk."]]], ["Decided this week", ["One SSO date goes to every customer and prospect.", "Every sales call ends with a booked next step."]]], "dc": []}, {"n": "Finance", "to": "Finance lead", "d": "The context behind each customer revenue movement.", "secs": [["Went down", [["Hooli", "Down 12 seats. Their main user left on Oct 12 and logins fell 48%."], ["Acme", "Down 5 seats. The champion has been silent for 12 days since the QBR."]]], ["Went up", [["Umbrella", "Up 8 seats. Growth came through Support after two tickets were resolved in a day."], ["Figma", "New 20 seat pilot at list price."]]], ["At risk next month", [["Globex", "$240K renewal due Dec 14. The security review has not started."], ["3 accounts", "$710K in total. Globex, Hooli and Initech raised the same unanswered ask."]]], ["Promised on calls, not in billing", [["Globex", "Pilot extended to 40 seats at no charge on Oct 22. Billing still shows 20."]]]], "dc": ["Honour the old price on the 2 renewals quoted after the Dec 15 change was agreed?"]}, {"n": "Product", "to": "Jason M.", "d": "Are the features and bugs we are focused on matching customer feedback?", "secs": [["Asked for and on the roadmap", [["Okta SSO", "Raised in 9 deals and by 5 customers. Ships mid January."]]], ["Asked for and not on the roadmap", [["Custom reports", "7 accounts. $1.1M of renewals. Taken off Q1 on Nov 20."], ["CSV export fix", "3 accounts. Raised in 4 Support weeklies. No ticket exists."], ["Narrower admin roles", "2 prospects. $150K of pipeline."]]], ["On the roadmap and nobody asked", [["Dashboard themes", "Planned for Q1. No customer or prospect has mentioned it."]]]], "dc": ["Swap dashboard themes for custom reports in Q1?"]}, {"n": "Leadership", "to": "Leadership team", "d": "The top cross-functional issues across the company.", "secs": [["Top cross-functional issues", [["Product → Sales and CS", "The SSO date moved to mid January. 10 customers and prospects still expect Dec 1."], ["Sales and CS → Product", "Custom reports are promised to 7 accounts and are not on the roadmap. $1.1M of renewals."], ["Support → no owner", "Security reviews land in Support by default. 3 renewals are waiting."], ["Leadership → Support", "Pricing changes on Dec 15. Support has not been briefed."]]], ["What it cost this month", ["$710K of renewals moved to at risk.", "9 of 14 decisions stayed inside the team that made them."]]], "dc": ["Bring custom reports into Q1, or tell 7 accounts no.", "Name an owner for security reviews."]}, {"n": "All hands", "title": "All hands deck", "to": "Jared K.", "runs": "First Monday of the month", "runsL": "First Monday of each month", "next": "Jan 5", "sent": "Dec 1", "per": "December", "d": "Drafts the all hands deck: where we are, customer stories and the cross-team issues worth talking about.", "secs": [["Slide 1 · Where we are", ["23 customers and 18 open deals.", "$710K of renewals are at risk this quarter."]], ["Slide 2 · Customer stories", [["Umbrella", "First value in 6 days. Now asking about more seats."], ["Globex", "\"Setup took a day, not a month.\" Now at risk over custom reports."]]], ["Slide 3 · What customers are asking for", [["Custom reports", "7 accounts."], ["Okta SSO", "9 deals and 5 customers."], ["CSV export fix", "3 accounts."]]], ["Slide 4 · Where we dropped the ball", ["The SSO date moved and customers were not told for two weeks.", "Security reviews had no owner."]], ["Slide 5 · What we are changing", ["Product decisions are posted the same day.", "Security reviews start at proposal."]]], "dc": []}, {"n": "Investors", "title": "Investor update", "to": "Jared K.", "runs": "By the 5th of the month", "runsL": "By the 5th of each month", "next": "Jan 5", "sent": "Dec 4", "per": "November", "d": "Drafts the monthly investor update: highlights, lowlights, what customers are saying and where you need help.", "secs": [["Highlights", ["Figma signed a 20 seat pilot. Pendo is at proposal.", "Umbrella expanded by 8 seats, driven by Support."]], ["Lowlights", ["$710K of renewals are at risk. The same unanswered ask sits behind all three accounts.", "Okta SSO slipped from Dec 1 to mid January."]], ["What customers are saying", ["Custom reports is the top request: 7 accounts, $1.1M of renewals.", "\"Setup took a day, not a month.\" Dana L., Globex"]], ["Asks", ["Introductions to security and compliance advisers. Security reviews are slowing 3 renewals."]]], "dc": []}];
+  const TRG=[{"n": "Build sales proposal", "when": "When a prospect asks for a proposal", "d": "Drafts the proposal from what the prospect said on calls: their goals, the scope they asked for and the terms discussed.", "to": "The deal owner", "ap": 1, "runs": "Ran 3 times this month", "last": {"t": "Pendo · Sales proposal", "m": "Ready today for Daniel K.", "fid": "p1", "secs": [["What they want", ["Cut onboarding time for new customers. Their CFO asked for the ROI case.", "SSO in place before the pilot starts."]], ["Proposed scope", ["A 30 seat pilot for 60 days.", "Okta SSO from mid January, the date Product has confirmed."]], ["Terms discussed", ["List price. No discount before the technical call, per the Nov 4 decision."]], ["Check before sending", ["They were quoted SSO on Dec 1. This proposal uses the new date.", "A competitor came up on the second call, on reporting."]], ["Built from", ["4 calls and 9 emails, Nov 12 to Dec 8."]]]}}, {"n": "Handover and onboarding plan", "when": "When a deal closes", "d": "Writes the brief CS needs, then turns what was agreed in the sale into the onboarding plan.", "to": "The new account owner", "ap": 1, "runs": "Ran 2 times this month", "last": {"t": "Figma · Handover and onboarding plan", "m": "Ready today for Priya S.", "fid": "h1", "secs": [["What was promised", ["A 20 seat pilot at list price.", "SSO on Dec 1. Product has since moved it to mid January."]], ["Who matters", ["Ana R. is the champion. She asked for weekly check-ins.", "Their security lead joins from the next call."]], ["Still open", ["The security questionnaire is due Friday and has no owner."]], ["Onboarding plan", ["Week one: kickoff within 5 days and admin training.", "Request integration credentials at signature, not after.", "Week two: first report, against a target of 7 days."]], ["Built from", ["6 sales calls and 14 emails, Oct 30 to Dec 8."]]]}}, {"n": "QBR prep", "when": "2 weeks before a QBR", "d": "Prepares the QBR: what changed since the last one, what was promised, what is unresolved and what to raise.", "to": "The account owner", "ap": 0, "runs": "Ran 3 times this quarter", "last": {"t": "Umbrella · QBR prep", "m": "Sent Nov 26 to Sarah M.", "secs": [["Since the last QBR", ["Logins fell 35% in two weeks, then recovered after Support resolved two tickets in a day.", "Seat growth came through Support, not the champion."]], ["What we promised", ["A fix for the CSV export bug. Logged with no date.", "A named exec sponsor. Still open."]], ["Raise in the room", ["They asked Support about more seats twice. Bring an expansion offer."]], ["Seen at other accounts", ["Accounts with a named exec sponsor renewed on time, 5 out of 5."]]]}}];
+  const DONEL={p1:'Proposal sent to Daniel K.',h1:'Handover sent to Priya S.'};
+
+  const agNeed=a=>a.did.filter(x=>x[3]).length;
+  const agCard=(a,k)=>{const n=agNeed(a);return `<div class="agc" data-a="${k}"><div class="agt"><span class="agi"><svg><use href="#mk"/></svg></span><b>${a.n}</b>${n?`<span class="agn">${n} needs you</span>`:'<span class="ags"><i></i>Active</span>'}</div><div class="agdd">${a.d}</div><div class="agm agmm"><span>For ${a.team}</span><span>Across ${a.w}</span><span>${a.jobs.length} jobs</span><span>${a.r} results this week</span></div></div>`;};
+  const trgCard=(t,k)=>`<div class="agc" data-t="${k}"><div class="agt"><span class="agi"><svg><use href="#mk"/></svg></span><b>${t.n}</b><span class="agfq">${t.when}</span></div><div class="agdd">${t.d}</div><div class="agm agmm"><span>${APL[t.ap]}</span><span>${t.runs}</span><span>Sends to ${t.to[0].toLowerCase()+t.to.slice(1)}</span></div></div>`;
+  const recCard=(r,k)=>`<div class="agc" data-r="${k}"><div class="agt"><span class="agi"><svg><use href="#mk"/></svg></span><b>${r.title||r.n+' monthly'}</b></div><div class="agdd">${r.d}</div><div class="agm agmm"><span>${r.runs||'Last working day of the month'}</span><span>Next run ${r.next||'Dec 31'}</span><span>Sends to ${r.to}${r.toNote||''}</span></div></div>`;
+  const agList=lt=>`<div class="ah"><div><h3>Agents</h3></div></div><div class="agtabs"><span class="${lt==='rec'||lt==='trg'?'':'on'}" data-agl="on">Always on</span><span class="${lt==='trg'?'on':''}" data-agl="trg">Triggered</span><span class="${lt==='rec'?'on':''}" data-agl="rec">Operating rhythm</span></div><div class="agg">${lt==='rec'?RCR.map(recCard).join(''):lt==='trg'?TRG.map(trgCard).join(''):AG.map(agCard).join('')}</div>`;
+  const trgDet=k=>{const t=TRG[k], l=t.last;return `<div class="back" data-agback>‹ Agents</div><div class="ah agah"><div><h3>${t.n}</h3><div class="ags2">${t.d}</div></div></div>
+    <div class="agsch"><div><em>Starts</em>${t.when}</div><div><em>Sends to</em>${t.to}</div><div><em>Approval</em>${APL[t.ap]}</div><span class="tg"></span></div>
+    <div class="agsec">Latest</div>
+    <div class="agdoc"><div class="agdh"><b>${l.t}</b><span>${l.m}</span>${l.fid?`<span class="agbt"><span class="y" data-agok="${l.fid}">Approve</span><span>Edit</span></span>`:''}</div>
+      ${l.secs.map(x=>`<div class="agds"><em>${x[0]}</em>${x[1].map(y=>`<div class="agli">${y}</div>`).join('')}</div>`).join('')}</div>`;};
+  const recDet=k=>{const r=RCR[k], li=L=>L.map(x=>`<div class="agli">${x}</div>`).join('');return `<div class="back" data-agback>‹ Agents</div><div class="ah agah"><div><h3>${r.title||r.n+' monthly'}</h3><div class="ags2">${r.d}</div></div></div>
+    <div class="agsch"><div><em>Runs</em>${r.runsL||'Last working day of each month'}</div><div><em>Sends to</em>${r.to}${r.toNote||''}</div><div><em>Next run</em>${r.next||'Dec 31'}</div><span class="tg"></span></div>
+    <div class="agsec">Latest · ${r.per||'November'}</div>
+    <div class="agdoc"><div class="agdh"><b>${r.title||r.n+' monthly'} · ${r.per||'November'}</b><span>Sent ${r.sent||'Nov 28'} to ${r.to}</span></div>
+      ${r.secs.map(x=>`<div class="agds"><em>${x[0]}</em>${x[1].map(y=>Array.isArray(y)?`<div class="agli"><span class="agtag">${y[0]}</span>${y[1]}</div>`:`<div class="agli">${y}</div>`).join('')}</div>`).join('')}
+      ${r.dc.length?`<div class="agds agdc"><em>Needs a decision</em>${li(r.dc)}</div>`:''}</div>`;};
+  const agDet=(k,tab)=>{const a=AG[k], n=agNeed(a); tab=tab||'jobs';return `<div class="back" data-agback>‹ Agents</div><div class="ah agah"><div><h3>${a.n}</h3><div class="ags2">${a.d}</div></div></div>
+    <div class="agcmp"><svg><use href="#mk"/></svg><input type="text" placeholder="Describe what else you want this agent to do, in your own words"><button type="button">↑</button></div>
+    <div class="agtabs"><span class="${tab==='jobs'?'on':''}" data-agtab="jobs">Jobs</span><span class="${tab==='act'?'on':''}" data-agtab="act">Activity${n?`<em>${n}</em>`:''}</span></div>
+    ${tab==='jobs'?`<div class="aglist">${a.jobs.map(j=>`<div class="agrow${j[3]?' new':''}"><div><div class="agjt"><b>${j[0]}</b>${j[4]?`<span class="agtag">${j[4]}</span>`:''}</div><div class="agm"><span>${APL[j[1]]}</span><span>${j[2]}</span></div>${j[5]?`<div class="aglast${j[5][2]?' pend':''}"><i></i><em>${j[5][0]}</em>${j[5][1]}${j[5][2]?'<u>Needs you</u>':''}</div>`:''}</div><span class="tg"></span></div>`).join('')}</div>`
+    :`<div class="aglist">${a.did.map(x=>`<div class="agw${x[3]?' pend':''}"><span class="agtm">${x[0]}</span><div><b>${x[1]}</b><div class="agx">${x[2]}</div></div>${x[3]?`<span class="agbt"><span class="y" data-agok="${x[3]}">Approve</span><span>Edit</span></span>`:''}</div>`).join('')}</div>`}`;};
+  const agShow=d=>d.dataset.kind==='rec'?recDet(+d.dataset.k):d.dataset.kind==='trg'?trgDet(+d.dataset.k):agDet(+d.dataset.k,d.dataset.tab);
+
+  const ag=document.querySelector('#agents .agv'), L=ag.querySelector('.agl0'), D=ag.querySelector('.agd0');
+  const refresh=()=>{L.innerHTML=agList(ag.dataset.lt); if(ag.classList.contains('det')) D.innerHTML=agShow(D);};
+  function markDone(id){
+    AG.forEach(g=>{g.did.forEach(x=>{if(x[3]===id){x[0]='Just now'; x[1]=DONEL[id]; x[3]=null;}});});
+    TRG.forEach(t=>{if(t.last.fid===id){t.last.fid=null; t.last.m=DONEL[id]+' just now';}});
+    refresh();
   }
-  function card(a){
-      return '<div class="ag">'
-        + '<div class="ag-ic" style="background:' + a[2] + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + I[a[1]] + '</svg></div>'
-        + '<div class="flex-1 min-w-0">'
-        +   '<div class="text-[15px] font-semibold text-slate-900">' + e(a[0]) + '</div>'
-        +   '<p class="mt-1 text-[13.5px] leading-[1.55] text-slate-600">' + e(a[4]) + '</p>'
-        + '</div></div>';
-  }
-  root.addEventListener('click', function(ev){ var c = ev.target.closest('[data-ag-cat]'); if (c) { cur = c.getAttribute('data-ag-cat'); render(); } });
-  render();
+  function agAdd(){const inp=D.querySelector('.agcmp input'), v=inp&&inp.value.trim(); if(!v||D.dataset.kind!=='on') return; const k=+D.dataset.k;
+    AG[k].jobs.unshift([v[0].toUpperCase()+v.slice(1).replace(/\.$/,''),1,'Not run yet',1]); D.dataset.tab='jobs'; refresh(); AG[k].jobs[0][3]=0;}
+  ag.addEventListener('click',e=>{
+    const t=e.target.closest('.tg'); if(t){t.classList.toggle('off'); return;}
+    const ok=e.target.closest('[data-agok]'); if(ok){markDone(ok.dataset.agok); return;}
+    if(e.target.closest('[data-agback]')){ag.classList.remove('det'); return;}
+    if(e.target.closest('.agcmp button')){agAdd(); return;}
+    const tb=e.target.closest('[data-agtab]'); if(tb){D.dataset.tab=tb.dataset.agtab; D.innerHTML=agDet(+D.dataset.k,D.dataset.tab); return;}
+    const lt=e.target.closest('[data-agl]'); if(lt){ag.dataset.lt=lt.dataset.agl; L.innerHTML=agList(ag.dataset.lt); return;}
+    const c=e.target.closest('.agc'); if(c){const rc=c.dataset.r!==undefined, tc=c.dataset.t!==undefined; D.dataset.kind=rc?'rec':tc?'trg':'on'; D.dataset.k=rc?c.dataset.r:tc?c.dataset.t:c.dataset.a; D.dataset.tab='jobs'; D.innerHTML=agShow(D); ag.classList.add('det'); window.scrollTo(0,0);}
+  });
+  ag.addEventListener('keydown',e=>{if(e.target.matches('.agcmp input')&&e.key==='Enter') agAdd();});
+  refresh();
 })();
 </script>
 </body>
